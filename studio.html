@@ -1,0 +1,672 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Learning Studio</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#20343c;font:15px system-ui}header{padding:20px 28px;background:#123c42;color:white;display:flex;justify-content:space-between;align-items:center}header b{font-size:22px}small{color:#71838a}header small{color:#c2d9db}main{display:grid;grid-template-columns:280px 1fr;min-height:90vh}aside{background:white;border-right:1px solid #dbe4e7;padding:18px;overflow:auto}details{margin:12px 0}summary{font-weight:700;cursor:pointer;padding:8px}button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;background:#087e80;color:white;font:inherit}aside button{display:block;background:transparent;color:#40545d;text-align:left;width:100%;font-size:13px;padding:8px}aside button.active{background:#d9f1ee;color:#075e60;font-weight:700}article{padding:28px;max-width:1400px;width:100%;margin:auto;align-self:start}h1{font-size:30px;margin:8px 0}h2{font-size:18px;margin:0 0 12px}.panel{background:white;border:1px solid #dbe4e7;border-radius:12px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .panel{margin:0}textarea{width:100%;min-height:240px;background:#13282e;color:#d8f5ef;border:0;border-radius:8px;padding:14px;font:14px/1.6 monospace;tab-size:4}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f4;padding:12px;min-height:65px}canvas{width:100%;height:auto}input[type=range]{width:100%;accent-color:#087e80}.muted{color:#637981}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.secondary{background:#e7eeee;color:#23434a}progress{width:100%;accent-color:#087e80}a{color:#087e80}@media(max-width:850px){main{grid-template-columns:1fr}aside{max-height:250px}article{padding:14px}.grid{grid-template-columns:1fr}}
+
+article,.grid .panel{min-width:0;overflow-wrap:anywhere}
+#overview,#study,#practice,#match{line-height:1.5}
+#overview p{margin:4px 0}
+#study summary,#practice summary{padding-left:0;color:#075e60}
+#formula{white-space:pre-wrap;background:#e5f3f2;border-left:3px solid #087e80;padding:10px 14px;font-size:16px}
+#match input{width:7em;font:inherit;color:inherit;border:1px solid #71838a;border-radius:5px;padding:3px 6px}
+#match input:invalid{border-color:#9c3c1a}
+#rangeHelp{display:block;color:#9c3c1a}
+#expected{margin-top:6px;min-height:0}
+#practice details details{margin-left:16px}
+</style><header><div><b>AI Learning Studio</b><br><small>Engineering curriculum / Modules 02–07</small></div><span id="status">Python: not loaded</span></header><main><aside><b>Your curriculum</b><p id="progressText"></p><progress id="progress" aria-labelledby="progressText" max="32" value="0"></progress><div id="nav"></div></aside><article><p id="storageWarning" role="alert" hidden></p><small id="crumb"></small><h1 id="title" tabindex="-1"></h1>
+<div id="overview" hidden>
+  <p><strong>Objective</strong> · <span id="goal"></span></p>
+  <p><strong>Prerequisites</strong> · <span id="needs"></span></p>
+</div>
+<p id="theory"></p>
+<div id="study" hidden>
+  <div id="formula"></div>
+  <p id="analogy"></p>
+  <details id="reasoning">
+    <summary>Derivation and further reading</summary>
+    <p id="derivation"></p>
+    <a id="reading" href="https://mml-book.github.io/" target="_blank" rel="noreferrer"></a>
+  </details>
+</div>
+<div class="grid"><section class="panel"><h2>01 / Interactive lab</h2><p id="experiment"></p><canvas id="chart" width="640" height="300"></canvas><label id="param" for="slider"></label><input id="slider" type="range" min="0" max="100" value="50"><pre id="metric"></pre>
+<div id="match" hidden>
+  <label><code id="variable"></code> = <input id="exact" type="number" required aria-describedby="rangeHelp"></label>
+  <span id="rangeHelp" role="status"></span>
+  <p>Set the same value in Python to compare results. Lab controls leave your code unchanged.</p>
+</div></section><section class="panel"><h2>02 / Python workspace</h2><textarea id="code" aria-label="Python code" spellcheck="false"></textarea><div class="toolbar"><button id="run">▶ Run Python</button><button class="secondary" id="reset">Reset code</button><button class="secondary" id="stop">Stop</button></div><small>First run downloads Python and required packages. Internet required.</small><pre id="output">Output appears here.</pre>
+<div id="reference" hidden>
+  <strong>Expected starter output</strong> · <code id="startValue"></code>
+  <pre id="expected"></pre>
+  <details id="starter" hidden>
+    <summary>View starter code without resetting your draft</summary>
+    <pre id="starterCode"></pre>
+  </details>
+</div></section></div><section class="panel"><h2>03 / Practice challenge</h2><p id="challenge"></p>
+<div id="practice" hidden>
+  <p><strong>Check your work</strong> · <span id="verify"></span></p>
+  <details id="clue">
+    <summary>Hint</summary>
+    <p id="hint"></p>
+    <details id="answer">
+      <summary>Worked answer</summary>
+      <p id="solution"></p>
+    </details>
+  </details>
+</div><label><input type="checkbox" id="done"> I completed the exercise and can explain the result.</label><p><button id="next">Next lesson →</button></p></section></article></main><script>
+const curriculum=[["Mathematics", [
+  [
+    "Vectors and dot products",
+    "A vector records ordered components. The dot product adds their pairwise products. Dividing by the two lengths gives a unitless measure of direction from −1 to 1. A zero vector has no direction, so its cosine similarity is undefined.",
+    "Turn the orange unit vector counterclockwise from the teal east vector. Its horizontal projection shrinks to zero at 90° and points west at 180°.",
+    "import numpy as np\nangle_deg = 53.13\ntheta = np.deg2rad(angle_deg)\na = np.array([1., 0.])\nb = np.array([np.cos(theta), np.sin(theta)])\ndot = a @ b\nscale = np.linalg.norm(a) * np.linalg.norm(b)\nif not np.isfinite(scale) or scale == 0:\n    raise ValueError(\"Use finite, nonzero vectors\")\nprint(\"Dot product\", round(float(dot), 4))\nprint(\"Cosine\", round(float(dot / scale), 4))",
+    "A route matcher compares heading alone. Set the angle to 120°, then double b in Python before computing dot. Predict which score will change. Also check a 90° turn.",
+    {
+      "goal": "Compute a dot product and explain when cosine similarity ignores scale.",
+      "needs": "Coordinates, square roots and angles in degrees.",
+      "formula": "a · b = Σᵢ aᵢbᵢ     ‖a‖ = √(a · a)\ncos θ = (a · b) / (‖a‖ ‖b‖)",
+      "derivation": "Expand ‖a − b‖² to get ‖a‖² + ‖b‖² − 2a · b. The cosine rule for the same triangle gives a last term of −2‖a‖‖b‖ cos θ. Equating the two expressions gives the formula. With a = (1, 0) and b = (cos θ, sin θ), both lengths are 1, so only the east component contributes.",
+      "analogy": "Imagine walking while looking east. Walking twice as far north still makes no eastward progress. A step toward the west has a negative east component.",
+      "chapter": "3 · Analytic geometry",
+      "control": {
+        "name": "Angle",
+        "key": "angle_deg",
+        "unit": "°",
+        "min": 0,
+        "max": 360,
+        "step": 0.01,
+        "start": 53.13
+      },
+      "expected": "Dot product 0.6\nCosine 0.6",
+      "verify": "Record both scores before and after scaling. Explain their signs and check that a perpendicular turn gives zero to four decimal places.",
+      "hint": "Multiplying b by a positive number scales its length and the numerator in the same proportion.",
+      "solution": "At 120° the dot product and cosine are both −0.5. Insert b = 2 * b after defining b. The dot product becomes −1 and the cosine stays −0.5. At 90° both are zero up to floating-point error."
+    }
+  ],
+  [
+    "Matrices and transformations",
+    "A matrix acts on a column vector by taking a dot product with each row. In east–north coordinates a positive rotation turns counterclockwise about the origin. Python trigonometric functions take radians, so convert degrees first.",
+    "Rotate the teal 1 m square about its lower-left corner. The dashed outline stays fixed. Follow the orange point that starts at (1, 0) m.",
+    "import numpy as np\nangle_deg = 45\nt = np.deg2rad(angle_deg)\nc, s = np.cos(t), np.sin(t)\nR = np.array([[c, -s], [s, c]])\np = np.array([1., 0.])\nq = R @ p\nprint(\"Point (m)\", q.round(4))\nprint(\"Length (m)\", round(float(np.linalg.norm(q)), 4))",
+    "A survey tile was rotated twice by 45°. Compute the final location of its east marker, then undo both rotations. Compare the result with one 90° turn.",
+    {
+      "goal": "Apply a rotation to a point and verify that it preserves distances.",
+      "needs": "Vectors, dot products, sine and cosine.",
+      "formula": "θ = degrees × π / 180\nR(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]\np′ = R(θ)p     RᵀR = I",
+      "derivation": "The unit east and north vectors turn into (cos θ, sin θ) and (−sin θ, cos θ). Put those images in the two columns of R. They have length 1 and dot product 0, so RᵀR is the identity I. Thus ‖Rp‖² = pᵀRᵀRp = ‖p‖². The transpose Rᵀ undoes the turn.",
+      "analogy": "Pin a transparent map at a survey marker and turn the sheet. Each corner changes coordinates but keeps its distance from the pin.",
+      "chapter": "3 · Analytic geometry",
+      "control": {
+        "name": "Rotation",
+        "key": "angle_deg",
+        "unit": "°",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "start": 45
+      },
+      "expected": "Point (m) [0.7071 0.7071]\nLength (m) 1.0",
+      "verify": "Check the final coordinates and the distance to the pin. Use np.allclose to test that reversing both turns recovers p.",
+      "hint": "Leave the starter at 45°. Apply R to q once more. The @ operator multiplies matrices in NumPy.",
+      "solution": "Set end = R @ q. This gives (0, 1) m within rounding error, the same as one 90° turn. Its length is 1 m. np.allclose(R.T @ R.T @ end, p) returns True."
+    }
+  ],
+  [
+    "Eigenvectors and SVD",
+    "An eigenvector v is a nonzero direction that a square matrix scales by λ. A singular value decomposition (SVD) splits a matrix into orthonormal directions in U and V and a diagonal table Σ of stretch factors. It also works for rectangular matrices. It represents a matrix as a sum of rank-one layers, ordered by nonnegative singular values. Keeping r layers gives a rank-at-most-r approximation.",
+    "Reconstruct the synthetic tile [[3, 2], [2, 3]]. The bars show how much of each singular value is retained. Dropping the smaller layer removes the diagonal detail.",
+    "import numpy as np\nrank = 1\nA = np.array([[3., 2.], [2., 3.]])\nU, s, Vt = np.linalg.svd(A)\nB = (U[:, :rank] * s[:rank]) @ Vt[:rank]\nerror = np.linalg.norm(A - B, \"fro\")\nenergy = (s[:rank] @ s[:rank]) / (s @ s)\nprint(\"Reconstruction\", B.round(3))\nprint(\"Error\", round(float(error), 4))\nprint(f\"Energy {100*energy:.2f}%\")",
+    "A tile preview must keep at least 95% of the squared pixel values and have Frobenius error below 0.5. Which is the smallest acceptable rank?",
+    {
+      "goal": "Connect eigenvectors to singular directions and quantify the error of a low-rank approximation.",
+      "needs": "Matrix multiplication, transpose and vector length.",
+      "formula": "Av = λv     A = UΣVᵀ\nAᵣ = σ₁u₁v₁ᵀ + … + σᵣuᵣvᵣᵀ\n‖A − Aᵣ‖²_F = Σ (discarded σᵢ)²",
+      "derivation": "For A = [[3, 2], [2, 3]], multiplying (1, 1) and (1, −1) gives 5 and 1 times those vectors. Here A is symmetric with positive eigenvalues, so normalizing each vector by √2 gives both left and right singular directions. The first layer is 5/2 times the all-ones matrix. The layers are orthogonal, so summing squared discarded values gives squared Frobenius error, the sum of squared entry errors.",
+      "analogy": "A tiny grayscale tile has a common brightness layer and a diagonal pattern. The first layer keeps the overall brightness. The second restores the contrast between neighboring pixels.",
+      "chapter": "4 · Matrix decompositions",
+      "control": {
+        "name": "Retained rank",
+        "key": "rank",
+        "unit": "",
+        "min": 1,
+        "max": 2,
+        "step": 1,
+        "start": 1
+      },
+      "expected": "Reconstruction [[2.5 2.5]\n [2.5 2.5]]\nError 1.0\nEnergy 96.15%",
+      "verify": "Run both ranks. Record each reconstructed matrix, the retained energy and the error. Explain why the energy target alone gives a different decision.",
+      "hint": "Here energy means the sum of squared singular values. The squared error counts what you discard.",
+      "solution": "Rank 1 keeps 25/26 = 96.15% but has error 1. All four entries become 2.5. Rank 2 recovers [[3, 2], [2, 3]], keeps 100% and has error 0 to rounding precision. Only rank 2 meets both requirements."
+    }
+  ],
+  [
+    "Probability and distributions",
+    "A normal distribution describes a continuous variable with mean μ and standard deviation σ > 0. In this synthetic example the error X of a temperature sensor follows a normal distribution with μ = 0 °C and σ = 1 °C. Density is measured per degree. Integrating it over an interval gives a unitless probability.",
+    "Slide the cutoff across the bell curve. The shaded right tail represents errors above it. The plot spans −4 to 4 °C. The calculation includes the tail beyond the plot.",
+    "from math import erfc, sqrt, isfinite\ncutoff = 1\nmu, sigma = 0., 1.\nif sigma <= 0 or not all(map(isfinite, (mu, sigma, cutoff))):\n    raise ValueError(\"Use finite inputs and positive spread\")\nz = (cutoff - mu) / sigma\ntail = erfc(z / sqrt(2)) / 2\nprint(f\"z {z:.2f}\")\nprint(f\"Right tail {tail:.5f}\")",
+    "A monitoring team flags errors more than 2 °C in either direction. Estimate the expected number of flags in 1,000 readings under this model.",
+    {
+      "goal": "Standardize a threshold and interpret a normal tail probability as an area.",
+      "needs": "Fractions, inequalities and the idea of a mean.",
+      "formula": "z = (c − μ) / σ     φ(z) = exp(−z²/2) / √(2π)\nP(X > c) = ∫[z, ∞) φ(u) du = ½ erfc(z / √2)",
+      "derivation": "Subtract μ to center the error and divide by σ to count standard deviations. Substituting u = (x − μ)/σ in the area integral gives the standard normal density φ. Substituting u = √2 t gives the complementary error function erfc. Symmetry puts half the mass above the mean. Moving the cutoff right removes area.",
+      "analogy": "Line up a large batch of sensor errors from coldest to hottest. A threshold selects the fraction of readings beyond it, even when the curve at that point is quite low.",
+      "chapter": "6 · Probability and distributions",
+      "control": {
+        "name": "Cutoff",
+        "key": "cutoff",
+        "unit": " °C",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "start": 1
+      },
+      "expected": "z 1.00\nRight tail 0.15866",
+      "verify": "Use cutoffs of 2 and −2. Check that the two right tails sum to 1 within 0.00002, then report the two-sided probability and expected count.",
+      "hint": "At −2 the highlighted area is to the right. Take its complement to get the lower tail.",
+      "solution": "The right tails are 0.02275 and 0.97725. By symmetry the lower tail below −2 is also 0.02275. The two-sided probability is about 0.04550, or 45.5 expected flags per 1,000 readings. Actual counts vary."
+    }
+  ],
+  [
+    "Bayesian probability",
+    "Consider a synthetic flood detector. Let F mean a flooded tile and + mean a flag. Sensitivity P(+|F) is 0.90. The false-positive rate P(+|dry) is 0.05. The prior p is the flooded share before seeing a flag. The posterior P(F|+) is the flooded share among flagged tiles.",
+    "Change the flooded share while keeping both detector rates fixed. The two bars compare the prior and posterior probabilities on the same 0–1 scale.",
+    "prior_pct = 10\np = prior_pct / 100\nif not 0 <= p <= 1:\n    raise ValueError(\"Enter a percentage from 0 to 100\")\ntrue_flags = 0.90 * p\nfalse_flags = 0.05 * (1 - p)\nflags = true_flags + false_flags\nif flags == 0:\n    raise ValueError(\"No flagged tiles\")\nprint(f\"Flagged share {flags:.4f}\")\nprint(f\"Posterior {true_flags/flags:.4f}\")",
+    "Compare two synthetic surveys of 10,000 tiles, one with 1% flooded and one with 10%. Can a reviewer expect most flagged tiles to be flooded in each survey?",
+    {
+      "goal": "Use a base rate and detector error rates to estimate how often a flag is correct.",
+      "needs": "Percentages, conditional probabilities and complementary events.",
+      "formula": "P(+) = 0.90p + 0.05(1 − p)\nP(F|+) = P(+|F)p / P(+)",
+      "derivation": "Count the two disjoint ways a flag can occur. True flags contribute 0.90p of all tiles. False flags contribute 0.05(1 − p). Divide true flags by all flags to restrict attention to the flagged group. If there were no flags, this conditional probability would be undefined. The two fixed rates here keep the denominator positive.",
+      "analogy": "Sort survey cards into a flagged tray. Increasing the number of dry tiles creates more opportunities for false alarms, even when the detector itself stays the same.",
+      "chapter": "6 · Probability and distributions",
+      "control": {
+        "name": "Flooded tiles",
+        "key": "prior_pct",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "step": 0.1,
+        "start": 10
+      },
+      "expected": "Flagged share 0.1350\nPosterior 0.6667",
+      "verify": "Compute true flags, false flags and the fraction of flags that are correct for both surveys. Explain the change with detector rates held fixed.",
+      "hint": "Multiply the flooded and dry groups by their respective flag rates. Divide the true count by the sum of both counts.",
+      "solution": "At 1%, expect 90 true and 495 false flags. Only 90/585 ≈ 15.38% are correct. At 10%, expect 900 true and 450 false flags, so 66.67% are correct. Only the second survey has a majority of true flags."
+    }
+  ],
+  [
+    "Statistics and correlation",
+    "Pearson r measures linear association in paired observations. Centering removes the means. Normalizing removes the units, so r is the cosine of the angle between the centered vectors. Values near zero can still hide a nonlinear relationship. Correlation alone cannot establish causation.",
+    "Eight synthetic shifts last 1–8 hours. The line adds two deliveries per hour to a baseline of ten. The dots follow the fixed pattern (+, −, −, +, +, −, −, +). Increase the size of each deviation.",
+    "import numpy as np\namplitude = 4\nx = np.arange(1., 9.)\ne = np.array([1,-1,-1,1,1,-1,-1,1])\ny = 10 + 2*x + amplitude*e\nu, v = x - x.mean(), y - y.mean()\nscale = np.linalg.norm(u) * np.linalg.norm(v)\nif not np.isfinite(scale) or scale == 0:\n    raise ValueError(\"Both series must vary and be finite\")\nprint(f\"Mean deliveries {y.mean():.1f}\")\nprint(f\"Pearson r {np.corrcoef(x, y)[0,1]:.4f}\")",
+    "Compare a regular delivery route (A = 0) with a disrupted one (A = 8). Then replace y with np.full_like(x, 19) to model a fixed quota.",
+    {
+      "goal": "Compute Pearson correlation and identify when it cannot be interpreted.",
+      "needs": "Means, dot products and vector length.",
+      "formula": "u = x − mean(x)     v = y − mean(y)\nr = (u · v) / (‖u‖ ‖v‖)",
+      "derivation": "Divide sample covariance (u · v)/(n − 1) by the product of sample standard deviations. The factors of n − 1 cancel. A constant series makes a norm zero, so r has no value. Here y = 10 + 2x + Ae. The fixed pattern e has zero mean and u · e = 0. Raising A lengthens v without increasing u · v, so r falls.",
+      "analogy": "Longer shifts usually allow more deliveries. A detour or an unusually easy route can change the count for one shift. Several such changes can obscure the trend.",
+      "chapter": "6 · Probability and distributions",
+      "control": {
+        "name": "Deviation A",
+        "key": "amplitude",
+        "unit": " deliveries",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "start": 4
+      },
+      "expected": "Mean deliveries 19.0\nPearson r 0.7534",
+      "verify": "Report both correlations to four decimal places. Check that the mean stays the same. Explain why the quota case cannot be assigned a correlation of zero.",
+      "hint": "The positive and negative deviations cancel in the mean. Look at the length of y after centering the quota series.",
+      "solution": "Both means are 19. The regular route has r = 1.0000 and the disrupted one has r = 0.4971. The quota has no variation, so its centered norm is zero. The Python guard raises ValueError before division."
+    }
+  ],
+  [
+    "Derivatives and gradients",
+    "Let x be a signed position error in meters. The loss f(x) = x² has units m². Its derivative measures the local change in loss per meter. For multiple coordinates the gradient ∇f collects one partial derivative per coordinate, holding the others fixed.",
+    "Move along x² from −4 to 4 m. The orange tangent points downhill to the right for negative x and uphill for positive x. Compare its slope with a finite difference using h = 0.00001 m.",
+    "x = 3\nh = 1e-5\ndef f(t):\n    return t**2\n\nif h <= 0:\n    raise ValueError(\"Use a positive step\")\nslope = (f(x+h) - f(x-h)) / (2*h)\nprint(f\"Loss (m²) {f(x):.2f}\")\nprint(f\"Analytic slope (m) {2*x:.4f}\")\nprint(f\"Numerical slope (m) {slope:.4f}\")",
+    "A map pin is 2 m west of its target. Use x = −2 and predict the effect of a 0.1 m step east. Compare the tangent estimate with the actual change in loss.",
+    {
+      "goal": "Derive the slope of a quadratic loss and check it with a central difference.",
+      "needs": "Signed numbers, powers and the slope of a line.",
+      "formula": "[f(x + h) − f(x)] / h = 2x + h\nf′(x) = lim as h → 0 of (2x + h) = 2x\n∇(x² + y²) = (2x, 2y)",
+      "derivation": "For h ≠ 0 expand (x + h)² − x² = 2xh + h², then divide by h. Let h approach zero. A numerical check uses [f(x + h) − f(x − h)]/(2h). For this quadratic the h² terms cancel exactly in algebra. In floating-point arithmetic very small h can cause cancellation error.",
+      "analogy": "Imagine adjusting the eastward offset of a map pin. An eastward nudge lowers squared error when the pin lies west of its target. The same nudge raises the error when it lies east.",
+      "chapter": "5 · Vector calculus",
+      "control": {
+        "name": "Position error x",
+        "key": "x",
+        "unit": " m",
+        "min": -4,
+        "max": 4,
+        "step": 0.1,
+        "start": 3
+      },
+      "expected": "Loss (m²) 9.00\nAnalytic slope (m) 6.0000\nNumerical slope (m) 6.0000",
+      "verify": "Check the analytical and numerical slopes agree within 0.0001 m. Compute both loss changes in m² and explain the size of the difference.",
+      "hint": "Estimate the change with slope × step. For the actual change subtract f(x) from f(x + 0.1).",
+      "solution": "The slope is −4 m. The tangent predicts −0.40 m². The new loss is 3.61 m², so it actually changes by −0.39 m². The omitted quadratic term is 0.1² = 0.01 m²."
+    }
+  ],
+  [
+    "Gradient descent",
+    "Gradient descent subtracts a scaled derivative to reduce loss. Here x is a position error in meters, L = x² is the squared loss and η is a dimensionless learning rate. Each of ten steps uses the new position from the previous step.",
+    "Follow squared loss over steps 0–10 starting at 16 m². The vertical axis adjusts to fit the largest loss. Compare the first signed position with the final loss to detect overshoot.",
+    "rate = 0.15\nx = 4.\nfor step in range(1, 11):\n    x -= rate * 2*x\n    if step == 1:\n        print(f\"First position (m) {x:.2f}\")\nprint(f\"Final position (m) {x:.6g}\")\nprint(f\"Final loss (m²) {x*x:.6g}\")",
+    "Tune a position correction loop. Try η = 0.75, 1 and 1.1. Which rate crosses the target on every step yet gets closer? Find the rate that reaches the target in one step.",
+    {
+      "goal": "Predict whether a fixed learning rate converges, oscillates or diverges on a quadratic.",
+      "needs": "Derivatives, negative numbers and powers.",
+      "formula": "x₀ = 4 m     xₖ₊₁ = xₖ − η(2xₖ)\nxₖ = 4(1 − 2η)ᵏ     Lₖ = 16(1 − 2η)²ᵏ",
+      "derivation": "Factor x out of the update. Repeating the same multiplication produces a geometric sequence. Its magnitude shrinks when |1 − 2η| < 1, or 0 < η < 1. At η = 0.5 a single step reaches zero. Larger rates reverse the sign each step. At η = 1 the magnitude stays fixed and above 1 it grows. This bound depends on the curvature of this particular loss.",
+      "analogy": "Walk toward a marker by correcting a fraction of your remaining distance. A correction slightly larger than the distance crosses the marker but lands closer. A correction larger than twice the distance lands farther away.",
+      "chapter": "7 · Continuous optimization",
+      "control": {
+        "name": "Learning rate η",
+        "key": "rate",
+        "unit": " (unitless)",
+        "min": 0,
+        "max": 1.2,
+        "step": 0.01,
+        "start": 0.15
+      },
+      "expected": "First position (m) 2.80\nFinal position (m) 0.11299\nFinal loss (m²) 0.0127668",
+      "verify": "For each trial record x₁, L₁₀ and the multiplier 1 − 2η. Explain why a decreasing loss curve can hide sign changes.",
+      "hint": "A negative multiplier reverses direction. Compare its absolute value with 1. Squaring removes the sign.",
+      "solution": "At 0.75 the multiplier is −0.5, x₁ = −2 m and L₁₀ ≈ 0.00001526 m². At 1 they are −1, −4 m and 16 m². At 1.1 they are −1.2, −4.8 m and about 613.402 m². Only 0.75 crosses and converges. At 0.5 the multiplier is zero."
+    }
+  ]
+]], ["Data Processing", [["NumPy and vectorization", "Array operations apply calculations to many observations.", "Change the threshold applied to a synthetic raster.", "import numpy as np\na=np.arange(25).reshape(5,5)\nprint(np.where(a>12,a,0))", "Normalize the raster to 0\u20131."], ["Pandas and data cleaning", "Missing values and duplicates affect downstream analysis.", "Change the imputation value in a sample series.", "import pandas as pd\ns=pd.Series([1,None,3,3,5])\nprint(s.fillna(s.median()).drop_duplicates())", "Compare mean and median imputation."], ["Feature engineering", "Scaling and derived features improve representation.", "Change the scale of a feature.", "import numpy as np\nx=np.array([10,20,30,40])\nprint((x-x.mean())/x.std())", "Implement min-max scaling."], ["Training data pipelines", "Split data before fitting transformations to prevent leakage.", "Change the train/test split.", "import numpy as np\nx=np.arange(20)\ntrain,test=x[:15],x[15:]\nprint(train,test)\nprint((test-train.mean())/train.std())", "Use a chronological split for temperature data."]]], ["Machine Learning", [["Linear regression", "Regression predicts continuous targets by minimizing error.", "Adjust slope and observe residual error.", "import numpy as np\nx=np.arange(5)\ny=np.array([1,3,4,7,9])\na,b=np.polyfit(x,y,1)\nprint(a,b,np.mean((y-(a*x+b))**2))", "Fit a quadratic and compare error."], ["Logistic regression", "The sigmoid maps a score to a probability.", "Change the classification threshold.", "import numpy as np\nx=np.arange(-3,4)\np=1/(1+np.exp(-x))\nprint(p,p>=.5)", "Compare thresholds .3 and .7."], ["Decision trees and ensembles", "Trees partition features using decision rules; ensembles combine trees.", "Move a decision stump split.", "import numpy as np\nx=np.arange(8)\ny=np.array([0,0,0,1,0,1,1,1])\nfor t in range(1,8):\n print(t,np.mean((x>=t)!=y))", "Find the best split by error."], ["Clustering and PCA", "Clustering groups observations; PCA projects onto high variance directions.", "Move a cluster centroid and observe assignments.", "import numpy as np\nx=np.array([[0,1],[1,0],[8,9],[9,8]])\nc=np.array([[0,0],[9,9]])\nprint(((x[:,None]-c)**2).sum(2).argmin(1))\nprint(np.linalg.svd(x-x.mean(0))[1])", "Update centroids from assigned points."], ["Model evaluation", "Precision and recall capture different classification errors.", "Change threshold and compare precision and recall.", "import numpy as np\ny=np.array([0,0,1,1,1])\np=np.array([.1,.6,.4,.8,.9])>=.5\ntp=sum(p & (y==1))\nprint(tp/sum(p),tp/sum(y))", "Calculate F1 score."]]], ["Deep Learning", [["Neural networks", "Neurons combine weighted inputs with nonlinear activations.", "Change a neuron weight to observe activation.", "import numpy as np\nx=np.array([1.,2.])\nw=np.array([.5,-.2])\nprint(max(0,x@w))", "Compare ReLU and sigmoid."], ["Backpropagation", "Chain rule propagates loss gradients through layers.", "Change a weight and observe loss.", "w=2.; x=3.; y=9.\np=w*x\nprint((p-y)**2,2*(p-y)*x)", "Update weight using the gradient."], ["CNN", "Convolution applies a shared kernel to local neighborhoods.", "Change edge kernel strength on a synthetic image.", "import numpy as np\na=np.arange(25).reshape(5,5)\nk=np.array([[-1,0,1]]*3)\nprint([[np.sum(a[i:i+3,j:j+3]*k) for j in range(3)] for i in range(3)])", "Try a blur kernel."], ["Image segmentation", "Segmentation assigns a class to each pixel.", "Change a pixel classification threshold.", "import numpy as np\np=np.array([[.1,.8],[.6,.4]])\ny=np.array([[0,1],[1,0]])\nm=p>.5\nprint(m, (m & y.astype(bool)).sum()/(m | y.astype(bool)).sum())", "Compute IoU at another threshold."], ["RNN and LSTM", "Recurrent state summarizes earlier sequence inputs; LSTM uses gates.", "Change the retained state fraction.", "h=0\nfor x in [1,0,0,1,0]:\n h=.8*h+x\n print(h)", "Compare short and long memory."], ["Transformer and attention", "Attention weights values using query-key similarity.", "Change query strength and inspect attention weights.", "import numpy as np\nq=np.array([1.,0.]); k=np.array([[1.,0.],[0.,1.],[-1.,0.]])\ns=k@q/np.sqrt(2)\na=np.exp(s-s.max()); print(a/a.sum())", "Change the query direction."]]], ["AI Backend", [["Model serving", "Inference services validate inputs and return predictions.", "Change input to a toy inference function.", "def predict(payload):\n x=float(payload[\"feature\"])\n return {\"prediction\":2*x+1,\"model_version\":\"1\"}\nprint(predict({\"feature\":3}))", "Reject invalid input."], ["Inference optimization", "Batching amortizes fixed request overhead.", "Change batch size to compare estimated throughput.", "for b in [1,4,16,32]:\n latency=10+2*b\n print(b,1000*b/latency)", "Compare throughput and latency tradeoffs."], ["Model versioning", "Versioned artifacts and metrics support reproducibility.", "Change candidate model error to decide whether to promote it.", "models={\"v1\":.2,\"v2\":.15}\nprint(min(models,key=models.get))", "Add a latency acceptance gate."]]], ["Generative AI", [["LLM and tokenization", "Tokenizers convert text into discrete IDs. This example uses toy whitespace tokens, not a production tokenizer.", "Change token budget and inspect retained tokens.", "text=\"urban heat intelligence uses satellite data\"\nvocab={w:i for i,w in enumerate(dict.fromkeys(text.split()))}\nprint([vocab[w] for w in text.split()])", "Encode and decode another sentence."], ["Embeddings", "Embeddings represent meaning as vectors; this lab uses hand-built toy features.", "Change query feature weights.", "import numpy as np\nd=np.array([[1,0],[0,1],[1,1]])\nq=np.array([1.,.2])\nprint(d@q/(np.linalg.norm(d,axis=1)*np.linalg.norm(q)))", "Rank documents by cosine similarity."], ["Vector search", "Nearest neighbor search ranks vectors by distance.", "Move query position to change nearest neighbor.", "import numpy as np\nd=np.array([[0,0],[1,2],[4,3]])\nq=np.array([1,1])\nprint(np.argsort(np.linalg.norm(d-q,axis=1)))", "Return top two neighbors."], ["RAG", "Retrieval supplies relevant evidence to a generator. This lab demonstrates retrieval only, not live LLM generation.", "Change top-k to inspect selected evidence.", "docs=[\"urban heat satellite data\",\"tree shade reduces exposure\",\"ocean salinity\"]\nq=set(\"urban heat shade\".split())\nprint(sorted(docs,key=lambda d:len(q & set(d.split())),reverse=True)[:2])", "Add source IDs to retrieved evidence."], ["Fine-tuning and LoRA", "LoRA adds a low-rank update to frozen weights.", "Change update rank and compare parameter counts.", "import numpy as np\nW=np.eye(4); A=np.ones((4,1)); B=np.ones((1,4))*.1\nprint(W+A@B)\nprint(A.size+B.size,W.size)", "Compare rank one and rank two."], ["Evaluation and safety", "Evaluate groundedness and abstention separately from fluency.", "Change acceptance threshold on toy evaluation scores.", "scores=[.2,.6,.8,.95]\nprint([\"answer\" if s>=.8 else \"abstain\" for s in scores])", "Measure coverage at different thresholds."]]]];const lessons=curriculum.flatMap(([m,ls],i)=>ls.map((l,j)=>({m,i,j,l})));const $=id=>document.getElementById(id);let current=0,worker;
+const doneKey='ai-studio-done', draftKey='ai-studio-drafts';
+const unsaved=new Set();
+function warnStorage(key){
+  unsaved.add(key);
+  $('storageWarning').hidden=false;
+  $('storageWarning').textContent='Storage unavailable, invalid or changed in another tab. Changes may be temporary. Copy your edits before reloading.';
+}
+function read(key,fallback){
+  if(unsaved.has(key))return fallback;
+  try{
+    const raw=localStorage.getItem(key);
+    if(raw===null)return key===doneKey?[]:{};
+    const data=JSON.parse(raw);
+    if(key===doneKey ? Array.isArray(data)&&data.every(Number.isInteger)
+       : data && typeof data==='object'&&!Array.isArray(data)&&Object.values(data).every(s=>typeof s==='string'))return data;
+  }catch{}
+  warnStorage(key);
+  return fallback;
+}
+function save(key,data){
+  if(unsaved.has(key))return;
+  try{localStorage.setItem(key,JSON.stringify(data))}catch{warnStorage(key)}
+}
+let completed=read(doneKey,[]), drafts=read(draftKey,{});
+function editDraft(reset=false){
+  // Merge changes to other lessons. Keep a conflicting edit in memory only.
+  const latest=read(draftKey,drafts);
+  if(latest[current]!==drafts[current])warnStorage(draftKey);
+  else drafts=latest;
+  if(reset)delete drafts[current];
+  else drafts[current]=$('code').value;
+  save(draftKey,drafts);
+}
+function nav(){const refocus=$('nav').contains(document.activeElement);let k=0;$('nav').replaceChildren();curriculum.forEach(([m,ls],i)=>{let d=document.createElement('details');d.open=i===lessons[current].i;let s=document.createElement('summary');s.textContent=`0${i+2} / ${m}`;d.append(s);ls.forEach(l=>{let n=k++,b=document.createElement('button');b.textContent=(completed.includes(n)?'✓ ':'')+l[0];b.className=n===current?'active':'';b.onclick=()=>load(n);d.append(b)});$('nav').append(d)});$('progress').max=lessons.length;$('progress').value=completed.length;$('progressText').textContent=`${completed.length} / ${lessons.length} lessons completed`;if(refocus)$('nav').querySelector('.active').focus()}
+// Mathematics adds an optional guide to the existing five lesson fields.
+function showGuide(guide){
+  for(const id of ['overview','study','match','reference','practice'])$(id).hidden=!guide;
+  for(const id of ['reasoning','clue','answer','starter'])$(id).open=false;
+  const {min,max,step,start}=guide?.control??{min:0,max:100,step:1,start:50};
+  Object.assign($('slider'),{min,max,step,value:start});
+  if(!guide)return;
+  for(const id of ['goal','needs','formula','derivation','analogy','expected','verify','hint','solution'])
+    $(id).textContent=guide[id];
+  $('reading').textContent='Mathematics for Machine Learning, chapter '+guide.chapter;
+  $('variable').textContent=guide.control.key;
+  $('startValue').textContent=guide.control.key+' = '+start;
+  $('starterCode').textContent=lessons[current].l[3];
+  $('starter').hidden=$('code').value===lessons[current].l[3];
+  Object.assign($('exact'),{min,max,step,value:start});
+  $('rangeHelp').textContent='';
+}
+function load(n){
+  if($('run').disabled)stopPython();
+  current=n;
+  const {m,i,l}=lessons[n];
+  $('crumb').textContent=`MODULE ${i+2} / ${m}`;
+  ['title','theory','experiment'].forEach((id,j)=>$(id).textContent=l[j]);
+  $('code').rows=l[5]?l[3].split('\n').length:2;
+  $('code').value=drafts[n]??l[3];
+  $('challenge').textContent=l[4];
+  $('done').checked=completed.includes(n);
+  $('output').textContent='Output appears here.';
+  showGuide(l[5]);
+  nav();
+  draw();
+}
+$('code').oninput=()=>{
+  editDraft();
+  $('starter').hidden=$('code').value===lessons[current].l[3];
+};
+$('reset').onclick=()=>{
+  $('code').value=lessons[current].l[3];
+  $('starter').hidden=true;
+  editDraft(true);
+};
+$('done').onchange=()=>{
+  completed=read(doneKey,completed).filter(n=>n!==current);
+  if($('done').checked)completed.push(current);
+  save(doneKey,completed);
+  nav();
+};
+$('next').onclick=()=>{
+  load((current+1)%lessons.length);
+  $('title').focus({preventScroll:true});
+  $('crumb').scrollIntoView({block:'start'});
+};
+function syncExactValue(){
+  if(lessons[current].l[5]){
+    $('exact').value=$('slider').value;
+    $('rangeHelp').textContent='';
+  }
+}
+$('slider').onfocus=syncExactValue;
+$('slider').oninput=()=>{syncExactValue();draw()};
+$('exact').oninput=({target})=>{
+  if(!target.validity.valid){
+    $('rangeHelp').textContent=`Use ${target.min} to ${target.max} in steps of ${target.step}. The plot keeps the last valid value.`;
+    return;
+  }
+  $('rangeHelp').textContent='';
+  $('slider').value=target.value;
+  draw();
+};
+
+// Area of the standard normal right tail. Simpson integration to 9
+// is sufficient for the five displayed decimals on [−3, 3].
+function normalDensity(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function rightTail(z){
+  const steps=256, h=(9-z)/steps;
+  let sum=normalDensity(z)+normalDensity(9);
+  for(let i=1;i<steps;i++)sum+=(i%2?4:2)*normalDensity(z+i*h);
+  return sum*h/3;
+}
+
+function drawMath(c,index,value,bars){
+  const teal='#087e80',orange='#af5725',gray='#9aafb7';
+  const clean=x=>Math.abs(x)<1e-12?0:x;
+  function stroke(points,color,width=3){
+    c.beginPath();
+    points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+    c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  function dot([x,y],color){
+    c.beginPath();c.arc(x,y,7,0,2*Math.PI);c.fillStyle=color;c.fill();
+  }
+  // Numeric axes for plots with a nonnegative vertical range.
+  function axes(left,right,top){
+    const point=(x,y)=>[112+478*(x-left)/(right-left),242-204*y/top];
+    c.font=Math.max(17,Math.ceil(12*640/c.canvas.clientWidth))+'px system-ui';
+    c.fillStyle='#20343c';c.textAlign='right';
+    for(const y of [0,top/2,top]){
+      const a=point(left,y);
+      stroke([a,point(right,y)],y===0?gray:'#dce6e8',2);
+      c.fillText(String(y),a[0]-10,a[1]+8,96);
+    }
+    c.textAlign='center';
+    for(const x of [left,(left+right)/2,right])c.fillText(String(x),point(x,0)[0],282);
+    return point;
+  }
+  switch(index){
+    case 0:
+    case 1:{
+      const angle=value*Math.PI/180, x=clean(Math.cos(angle)), y=clean(Math.sin(angle));
+      const point=(a,b)=>[320+92*a,150-92*b];
+      const origin=point(0,0),end=point(x,y);
+      stroke([point(-2,0),point(2,0)],gray,2);
+      stroke([point(0,-1.5),point(0,1.5)],gray,2);
+      if(index===0){
+        c.beginPath();c.arc(...origin,92,0,2*Math.PI);c.strokeStyle='#c8d9db';c.stroke();
+        c.setLineDash([6,5]);stroke([end,point(x,0)],gray);c.setLineDash([]);
+        stroke([origin,point(1,0)],teal,7);
+        stroke([origin,end],orange,4);dot(end,orange);
+        return 'Dot product '+x.toFixed(4)+'\nCosine '+x.toFixed(4);
+      }
+      c.setLineDash([7,5]);
+      stroke([origin,point(1,0),point(1,1),point(0,1),origin],gray);
+      c.setLineDash([]);
+      stroke([origin,end,point(x-y,y+x),point(-y,x),origin],teal,4);
+      dot(end,orange);
+      return `Point (m) [${x.toFixed(4)} ${y.toFixed(4)}]\nLength (m) ${Math.hypot(x,y).toFixed(1)}`;
+    }
+    case 2:{
+      // A = 5 uuᵀ + vvᵀ for normalized u ∝ (1,1) and v ∝ (1,−1).
+      const second=value===2?1:0;
+      const diagonal=(5+second)/2,off=(5-second)/2;
+      const error=Math.hypot(3-diagonal,2-off,2-off,3-diagonal);
+      const energy=100*(25+second**2)/26;
+      bars([5,second],['σ₁ kept','σ₂ kept']);
+      return `Reconstruction [[${diagonal} ${off}]\n [${off} ${diagonal}]]\nError ${error.toFixed(1)}\nEnergy ${energy.toFixed(2)}%`;
+    }
+    case 3:{
+      const point=axes(-4,4,.4);
+      const curve=Array.from({length:161},(_,i)=>i/20-4);
+      const density=x=>point(x,normalDensity(x));
+      c.beginPath();c.moveTo(...point(value,0));c.lineTo(...density(value));
+      for(const x of curve)if(x>value)c.lineTo(...density(x));
+      c.lineTo(...point(4,0));c.fillStyle='#aadfda';c.fill();
+      stroke(curve.map(density),teal,4);
+      stroke([point(value,0),point(value,.4)],orange,3);
+      return `z ${value.toFixed(2)}\nRight tail ${rightTail(value).toFixed(5)}`;
+    }
+    case 4:{
+      const prior=value/100,trueFlags=.9*prior,flags=trueFlags+.05*(1-prior);
+      const posterior=trueFlags/flags; // Both rates are positive for all allowed priors.
+      bars([prior,posterior],['Prior','Posterior']);
+      return `Flagged share ${flags.toFixed(4)}\nPosterior ${posterior.toFixed(4)}`;
+    }
+    case 5:{
+      const point=axes(0,9,36);
+      const y=[1,-1,-1,1,1,-1,-1,1].map((e,i)=>10+2*(i+1)+value*e);
+      const mean=y.reduce((s,a)=>s+a,0)/y.length;
+      stroke([point(1,12),point(8,26)],teal,4);
+      let uv=0,uu=0,vv=0;
+      y.forEach((a,i)=>{
+        dot(point(i+1,a),orange);
+        const u=i+1-4.5,v=a-mean;
+        uv+=u*v;uu+=u*u;vv+=v*v;
+      });
+      const scale=Math.sqrt(uu*vv);
+      return 'Mean deliveries '+mean.toFixed(1)+'\nPearson r '+(scale?(uv/scale).toFixed(4):'N/A');
+    }
+    case 6:{
+      const point=axes(-4,4,16),x=value,h=1e-5;
+      const square=t=>t*t;
+      const numerical=(square(x+h)-square(x-h))/(2*h);
+      const tangent=t=>point(t,x*x+2*x*(t-x));
+      stroke(Array.from({length:81},(_,i)=>point(i/10-4,square(i/10-4))),teal,4);
+      stroke([tangent(Math.max(-4,x-1)),tangent(Math.min(4,x+1))],orange,4);
+      dot(point(x,x*x),orange);
+      return `Loss (m²) ${square(x).toFixed(2)}\nAnalytic slope (m) ${(2*x).toFixed(4)}\nNumerical slope (m) ${numerical.toFixed(4)}`;
+    }
+    case 7:{
+      let x=4;
+      const loss=[x*x];
+      for(let i=0;i<10;i++){x-=value*2*x;loss.push(x*x)}
+      const point=axes(0,10,Math.ceil(Math.max(...loss)/2)*2);
+      const steps=loss.map((l,i)=>point(i,l));
+      stroke(steps,teal,4);
+      for(const step of steps)dot(step,orange);
+      const significant=n=>Number(n.toPrecision(6));
+      return `First position (m) ${(4-8*value).toFixed(2)}\nFinal position (m) ${significant(x)}\nFinal loss (m²) ${significant(x*x)}`;
+    }
+  }
+}
+function draw(){
+  const guide=lessons[current].l[5],c=$('chart').getContext('2d');
+  const {width:w,height:h}=c.canvas;
+  c.clearRect(0,0,w,h);
+  if(!guide){
+    c.lineWidth=1;c.strokeStyle='#dce6e8';
+    for(let i=0;i<6;i++){
+      c.beginPath();c.moveTo(40,30+i*45);c.lineTo(610,30+i*45);c.stroke();
+    }
+  }
+  let vals=[],labels=[],p='',msg='';
+  const bars=(v,l)=>{vals=v;labels=l};
+  const line=v=>{
+    const lo=Math.min(...v,0),hi=Math.max(...v,1);
+    c.strokeStyle='#087e80';c.lineWidth=3;c.beginPath();
+    v.forEach((a,i)=>{
+      const x=45+i*550/Math.max(1,v.length-1),y=250-210*(a-lo)/(hi-lo);
+      i?c.lineTo(x,y):c.moveTo(x,y);
+    });
+    c.stroke();
+  };
+  const f=x=>x.toFixed(3);
+  const value=$('slider').valueAsNumber,t=value/100;
+  if(guide){
+    p=guide.control.name+': '+value+guide.control.unit;
+    msg=drawMath(c,current,value,bars);
+  }else switch(current){
+case 8:{let q=Math.round(t*24);p='Raster threshold: '+q;for(let i=0;i<25;i++){c.fillStyle=i>q?'#087e80':'#dce6e8';c.fillRect(210+i%5*43,25+Math.floor(i/5)*43,40,40)}msg='Retained pixels: '+(24-q);break}
+case 9:p='Imputation: '+f(t*5);bars([1,t*5,3,3,5],['1','missing','3','4','5']);msg='Missing value replaced';break;
+case 10:p='Scale: '+f(t*3);bars([10,20,30,40].map(x=>x*t*3),['A','B','C','D']);msg='Feature values multiplied by scale';break;
+case 11:{let n=1+Math.floor(t*18);p='Training samples: '+n;bars([n,20-n],['Train','Test']);msg=n===1?'One training value has zero standard deviation. Do not divide by it.':'Fit preprocessing only on train.';break}
+case 12:{let a=4*t;p='Slope (intercept 1): '+f(a);line([0,1,2,3,4].map(x=>a*x+1));msg='MSE: '+f([1,3,4,7,9].reduce((s,y,x)=>s+(y-a*x-1)**2,0)/5);break}
+case 13:{
+  const scores=[-3,-2,-1,0,1,2,3].map(x=>1/(1+Math.exp(-x)));
+  const count=scores.filter(score=>score>=t).length;
+  p='Threshold: '+f(t);bars([count,scores.length-count],['Positive','Negative']);
+  msg='Predicted positives: '+count;break
+}
+case 14:{let n=Math.round(t*8),y=[0,0,0,1,0,1,1,1];p='Split: '+n;bars([n,8-n],['Left','Right']);msg='Error: '+f(y.filter((v,i)=>v!==+(i>=n)).length/8);break}
+case 15:{let a=t*10;p='Centroid x (1D): '+f(a);let n=[0,1,8,9].filter(x=>Math.abs(x-a)<Math.abs(x-9)).length;bars([n,4-n],['Cluster A','Cluster B']);msg='Nearest centroid assignments';break}
+case 16:{
+  const ps=[.1,.6,.4,.8,.9],ys=[0,0,1,1,1],pred=ps.map(x=>x>=t);
+  const count=pred.filter(Boolean).length,tp=pred.filter((v,i)=>v&&ys[i]).length;
+  p='Threshold: '+f(t);bars([count?tp/count:null,tp/3],['Precision','Recall']);
+  msg='Predicted positives: '+count+(count?'':' (precision N/A)');break
+}
+case 17:{
+  const a=4*t-2,z=a-0.2*2;
+  p='First weight: '+f(a);bars([Math.max(0,z),1/(1+Math.exp(-z))],['ReLU','Sigmoid']);
+  msg='Weighted sum: '+f(z);break
+}
+case 18:{let a=5*t;p='Weight: '+f(a);bars([(3*a-9)**2,Math.abs(6*(3*a-9))],['Loss','|Gradient|']);msg='Signed gradient: '+f(6*(3*a-9));break}
+case 19:p='Kernel strength: '+f(t*2);bars(Array(9).fill(6*t*2),['1','2','3','4','5','6','7','8','9']);msg='Horizontal gradient: '+f(12*t);break;
+case 20:{let a=[.1,.8,.6,.4],y=[0,1,1,0],m=a.map(v=>v>t);p='Mask threshold: '+f(t);m.forEach((v,i)=>{c.fillStyle=v?'#087e80':'#dce6e8';c.fillRect(230+i%2*90,45+Math.floor(i/2)*90,85,85)});msg='IoU: '+f(m.filter((v,i)=>v&&y[i]).length/m.filter((v,i)=>v||y[i]).length);break}
+case 21:{let h=0;p='State retention: '+f(t);line([1,0,0,1,0].map(x=>h=t*h+x));msg='Final state: '+f(h);break}
+case 22:{let q=4*t-2,a=[q,0,-q].map(x=>Math.exp(x/Math.sqrt(2))),s=a.reduce((x,y)=>x+y);p='Query strength: '+f(q);bars(a.map(x=>x/s),['Key A','Key B','Key C']);msg='Attention weights sum to 1';break}
+case 23:p='Feature: '+f(t*10);bars([t*10,2*t*10+1],['Input','Prediction']);msg='Prediction: '+f(2*t*10+1);break;
+case 24:{let b=1+Math.round(t*63),l=10+2*b;p='Batch size: '+b;bars([1000*b/l],['Items/sec']);msg='Batch latency: '+l+' ms';break}
+case 25:p='Candidate error: '+f(t*.4);bars([.2,t*.4],['Current','Candidate']);msg=t*.4<.2?'Promote candidate (toy rule)':'Retain current';break;
+case 26:{let words='urban heat intelligence uses satellite data'.split(' '),n=Math.round(t*6);p='Token budget: '+n;bars([n,6-n],['Retained','Dropped']);msg=words.slice(0,n).join(' ')||'(no tokens)';break}
+case 27:p='Query feature B: '+f(t);bars([1,t,(1+t)/Math.sqrt(2)].map(x=>x/Math.sqrt(1+t*t)),['Doc A','Doc B','Doc C']);msg='Toy cosine similarities';break;
+case 28:{let q=4*t;p='Query x: '+f(q);let d=[[0,0],[1,2],[4,3]].map(([x,y])=>Math.hypot(x-q,y-1));bars(d,['A','B','C']);msg='Nearest: '+['A','B','C'][d.indexOf(Math.min(...d))];break}
+case 29:{let k=1+Math.round(t*2);p='Top k: '+k;bars([2,1,0].slice(0,k),['Heat','Shade','Ocean'].slice(0,k));msg=['urban heat satellite data','tree shade reduces exposure','ocean salinity'].slice(0,k).join('\n');break}
+case 30:{let r=1+Math.round(t*3);p='Rank: '+r;bars([16,8*r],['Full','LoRA']);msg='Toy 4×4 matrix parameter counts';break}
+case 31:p='Acceptance threshold: '+f(t);bars([[.2,.6,.8,.95].filter(x=>x>=t).length,[.2,.6,.8,.95].filter(x=>x<t).length],['Answer','Abstain']);msg='Toy evaluation scores';break;
+}
+if(vals.length){
+  const max=Math.max(...vals,1),bw=480/vals.length;
+  c.font=Math.max(16,Math.ceil(13*w/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  const values=vals.map(v=>v===null?'N/A':String(+f(v)));
+  c.canvas.setAttribute('aria-label',labels.map((label,i)=>label+' '+values[i]).join(', '));
+  vals.forEach((v,i)=>{
+    const x=65+i*bw,bh=200*(v??0)/max;
+    c.fillStyle='#087e80';c.fillRect(x,245-bh,bw*.65,bh);
+    c.fillStyle='#20343c';
+    // The CNN's nine equal responses share a readout below the plot.
+    if(current!==19 || c.measureText(values[i]).width<=bw-8)
+      c.fillText(values[i],x+bw*.325,238-bh,bw-4);
+    c.fillText(labels[i]||'',x+bw*.325,282,bw-4)
+  })
+}else c.canvas.setAttribute('aria-label',p+' '+msg);
+$('param').textContent=p;$('slider').setAttribute('aria-valuetext',p);$('metric').textContent=msg
+}
+$('chart').addEventListener('contextrestored',draw);
+window.addEventListener('resize',draw);
+const workerCode=String.raw`
+let py;
+onmessage=async e=>{
+  if(!py){
+    try{
+      postMessage({status:'Downloading Python…'});
+      const indexURL='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+      importScripts(indexURL+'pyodide.js');
+      py=await loadPyodide({indexURL});
+    }catch(err){
+      postMessage({fatal:'Could not load Python. Check access to cdn.jsdelivr.net and retry.\n'+err});
+      return;
+    }
+  }
+  postMessage({status:'Loading packages / running…'});
+  let out='';
+  const decoder=new TextDecoder();
+  function write(bytes){
+    out+=decoder.decode(bytes,{stream:true});
+    return bytes.length;
+  }
+  try{
+    py.setStdout({write});
+    py.setStderr({write});
+    await py.loadPackagesFromImports(e.data);
+    const globals=py.toPy({});
+    let result;
+    try{
+      result=await py.runPythonAsync(e.data,{globals});
+    }finally{
+      globals.destroy();
+      // Flush prints without a newline before the next run changes the handlers.
+      py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()");
+      out+=decoder.decode();
+    }
+    if(result!=null){
+      try{out+=String(result)}finally{result.destroy?.()}
+    }
+    postMessage({out:out.replace(/\n$/,'')||'Completed (no printed output).'});
+  }catch(err){
+    postMessage({out:out+(out&&!out.endsWith('\n')?'\n':'')+err, error:true});
+  }
+};`;
+function stopPython(){
+  if(worker){
+    worker.onmessage=worker.onerror=null;
+    worker.terminate();
+    worker=null;
+  }
+  $('run').disabled=false;
+  $('status').textContent='Python stopped';
+  $('output').textContent='Execution stopped.';
+}
+function runtimeFailed(message){
+  stopPython();
+  $('status').textContent='Runtime error';
+  $('output').textContent=message;
+}
+$('run').onclick=()=>{
+  $('run').disabled=true;
+  $('output').textContent='Running…';
+  try{
+    if(!worker){
+      const url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));
+      try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+      worker.onmessage=({data})=>{
+        if(data.fatal){runtimeFailed(data.fatal);return}
+        if(data.status){$('status').textContent=data.status;return}
+        $('output').textContent=data.out;
+        $('status').textContent=data.error?'Python error':'Python ready';
+        $('run').disabled=false;
+      };
+      worker.onerror=e=>{
+        e.preventDefault();
+        runtimeFailed(e.message||'Runtime failed. Check internet access and try again.');
+      };
+    }
+    worker.postMessage($('code').value);
+  }catch(err){runtimeFailed(String(err))}
+};
+$('stop').onclick=stopPython;
+load(0);
+</script></html>
