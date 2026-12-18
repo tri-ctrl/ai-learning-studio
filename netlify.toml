@@ -1,0 +1,16 @@
+# AI Learning Studio is a single static HTML file — no build step needed.
+[build]
+  publish = "."
+  command = ""
+
+# Serve the app at the site root (there is no index.html).
+[[redirects]]
+  from = "/"
+  to = "/studio.html"
+  status = 200
+
+# Always fetch the latest version of the app after a deploy.
+[[headers]]
+  for = "/studio.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
