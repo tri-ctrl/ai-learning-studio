@@ -11,6 +11,16 @@ article,.grid .panel{min-width:0;overflow-wrap:anywhere}
 #rangeHelp{display:block;color:#9c3c1a}
 #expected{margin-top:6px;min-height:0}
 #practice details details{margin-left:16px}
+#projectButton{margin:12px 0 4px;font-size:15px;font-weight:700;color:#075e60;border:1px solid #087e80}
+#exerciseCheck{background:#f3f6f8;border-left:3px solid #087e80;padding:12px 14px;margin:16px 0}
+#question{display:block;font-weight:600}
+#precision{display:block;margin:3px 0 10px;color:#40545d}
+#response{width:10em;max-width:100%;padding:8px;font:inherit;font-size:16px;color:inherit;border:1px solid #637981;border-radius:6px}
+#feedback:not(:empty){margin-top:10px;color:#075e60}
+#exerciseCheck:has([aria-invalid=true]) #feedback{color:#903713}
+#response[aria-invalid=true]{border-color:#903713}
+article small{color:#50666e}
+:where(button,summary,input,textarea):focus-visible{outline:3px solid #075e60;outline-offset:2px}
 header{gap:12px;flex-wrap:wrap}
 #status{margin-left:auto}
 #languages{display:flex;gap:3px;padding:3px;border:1px solid #80b6b9;border-radius:9px}
@@ -26,7 +36,7 @@ header{gap:12px;flex-wrap:wrap}
 <div id="languages" role="group" aria-label="Language">
   <button type="button" lang="en" aria-label="English (EN)" aria-pressed="true" title="English">EN</button>
   <button type="button" lang="vi" aria-label="Tiếng Việt (VI)" aria-pressed="false" title="Tiếng Việt">VI</button>
-</div></header><main><aside><b data-vi="Chương trình học">Your curriculum</b><p id="progressText"></p><progress id="progress" aria-labelledby="progressText" max="32" value="0"></progress><div id="nav"></div></aside><article><p id="storageWarning" role="alert" hidden data-vi="Không thể lưu, dữ liệu không hợp lệ hoặc đã thay đổi ở thẻ khác. Các thay đổi có thể chỉ được giữ tạm thời. Hãy sao chép nội dung đã sửa trước khi tải lại trang.">Storage unavailable, invalid or changed in another tab. Changes may be temporary. Copy your edits before reloading.</p><small id="crumb"></small><h1 id="title" tabindex="-1"></h1>
+</div></header><main><aside><b data-vi="Chương trình học">Your curriculum</b><p id="progressText"></p><progress id="progress" aria-labelledby="progressText" max="32" value="0"></progress><button id="projectButton" type="button" data-vi="Dự án cuối khóa GIS">GIS capstone</button><div id="nav"></div></aside><article><p id="storageWarning" role="alert" hidden data-vi="Không thể lưu, dữ liệu không hợp lệ hoặc đã thay đổi ở thẻ khác. Các thay đổi có thể chỉ được giữ tạm thời. Hãy sao chép nội dung đã sửa trước khi tải lại trang.">Storage unavailable, invalid or changed in another tab. Changes may be temporary. Copy your edits before reloading.</p><small id="crumb"></small><h1 id="title" tabindex="-1"></h1>
 <div id="overview" hidden>
   <p><strong data-vi="Mục tiêu">Objective</strong> · <span id="goal"></span></p>
   <p><strong data-vi="Kiến thức cần có">Prerequisites</strong> · <span id="needs"></span></p>
@@ -57,6 +67,16 @@ header{gap:12px;flex-wrap:wrap}
 </div></section></div><section class="panel"><h2 data-vi="03 / Bài tập thực hành">03 / Practice challenge</h2><p id="challenge"></p>
 <div id="practice" hidden>
   <p><strong data-vi="Tự kiểm tra">Check your work</strong> · <span id="verify"></span></p>
+  <form id="exerciseCheck" autocomplete="off">
+    <label id="question" for="response"></label>
+    <small id="precision"></small>
+    <div class="toolbar">
+      <input id="response" type="text" maxlength="32" spellcheck="false" aria-describedby="precision feedback">
+      <button type="submit" id="check" data-vi="Kiểm tra kết quả">Check answer</button>
+      <button type="button" id="clearCheck" class="secondary" data-vi="Xóa câu trả lời">Reset answer</button>
+    </div>
+    <div id="feedback" role="status" aria-atomic="true"></div>
+  </form>
   <details id="clue">
     <summary data-vi="Gợi ý">Hint</summary>
     <p id="hint"></p>
@@ -65,7 +85,7 @@ header{gap:12px;flex-wrap:wrap}
       <p id="solution"></p>
     </details>
   </details>
-</div><label><input type="checkbox" id="done"> <span data-vi="Tôi đã hoàn thành bài tập và có thể giải thích kết quả.">I completed the exercise and can explain the result.</span></label><p><button id="next" data-vi="Bài tiếp theo →">Next lesson →</button></p></section></article></main><script>
+</div><label id="completion"><input type="checkbox" id="done"> <span data-vi="Tôi đã hoàn thành bài tập và có thể giải thích kết quả.">I completed the exercise and can explain the result.</span></label><p><button id="next"></button></p></section></article></main><script>
 const curriculum=[["Mathematics", [
   [
     "Vectors and dot products",
@@ -440,7 +460,715 @@ const curriculum=[["Mathematics", [
       "solution": "At day 5 there are 4 observations in 5 training rows and 2 in 3 test rows. The fill stays 20/4 = 5 mm after editing day 8. The leaky result jumps from 56/6 ≈ 9.33 to 86/6 ≈ 14.33 mm. At day 6 there are 5 observations in 6 training rows and 1 in 2 test rows. The new training fill is 30/5 = 6 mm."
     }
   ]
-]], ["Machine Learning", [["Linear regression", "Regression predicts continuous targets by minimizing error.", "Adjust slope and observe residual error.", "import numpy as np\nx=np.arange(5)\ny=np.array([1,3,4,7,9])\na,b=np.polyfit(x,y,1)\nprint(a,b,np.mean((y-(a*x+b))**2))", "Fit a quadratic and compare error."], ["Logistic regression", "The sigmoid maps a score to a probability.", "Change the classification threshold.", "import numpy as np\nx=np.arange(-3,4)\np=1/(1+np.exp(-x))\nprint(p,p>=.5)", "Compare thresholds .3 and .7."], ["Decision trees and ensembles", "Trees partition features using decision rules; ensembles combine trees.", "Move a decision stump split.", "import numpy as np\nx=np.arange(8)\ny=np.array([0,0,0,1,0,1,1,1])\nfor t in range(1,8):\n print(t,np.mean((x>=t)!=y))", "Find the best split by error."], ["Clustering and PCA", "Clustering groups observations; PCA projects onto high variance directions.", "Move a cluster centroid and observe assignments.", "import numpy as np\nx=np.array([[0,1],[1,0],[8,9],[9,8]])\nc=np.array([[0,0],[9,9]])\nprint(((x[:,None]-c)**2).sum(2).argmin(1))\nprint(np.linalg.svd(x-x.mean(0))[1])", "Update centroids from assigned points."], ["Model evaluation", "Precision and recall capture different classification errors.", "Change threshold and compare precision and recall.", "import numpy as np\ny=np.array([0,0,1,1,1])\np=np.array([.1,.6,.4,.8,.9])>=.5\ntp=sum(p & (y==1))\nprint(tp/sum(p),tp/sum(y))", "Calculate F1 score."]]], ["Deep Learning", [["Neural networks", "Neurons combine weighted inputs with nonlinear activations.", "Change a neuron weight to observe activation.", "import numpy as np\nx=np.array([1.,2.])\nw=np.array([.5,-.2])\nprint(max(0,x@w))", "Compare ReLU and sigmoid."], ["Backpropagation", "Chain rule propagates loss gradients through layers.", "Change a weight and observe loss.", "w=2.; x=3.; y=9.\np=w*x\nprint((p-y)**2,2*(p-y)*x)", "Update weight using the gradient."], ["CNN", "Convolution applies a shared kernel to local neighborhoods.", "Change edge kernel strength on a synthetic image.", "import numpy as np\na=np.arange(25).reshape(5,5)\nk=np.array([[-1,0,1]]*3)\nprint([[np.sum(a[i:i+3,j:j+3]*k) for j in range(3)] for i in range(3)])", "Try a blur kernel."], ["Image segmentation", "Segmentation assigns a class to each pixel.", "Change a pixel classification threshold.", "import numpy as np\np=np.array([[.1,.8],[.6,.4]])\ny=np.array([[0,1],[1,0]])\nm=p>.5\nprint(m, (m & y.astype(bool)).sum()/(m | y.astype(bool)).sum())", "Compute IoU at another threshold."], ["RNN and LSTM", "Recurrent state summarizes earlier sequence inputs; LSTM uses gates.", "Change the retained state fraction.", "h=0\nfor x in [1,0,0,1,0]:\n h=.8*h+x\n print(h)", "Compare short and long memory."], ["Transformer and attention", "Attention weights values using query-key similarity.", "Change query strength and inspect attention weights.", "import numpy as np\nq=np.array([1.,0.]); k=np.array([[1.,0.],[0.,1.],[-1.,0.]])\ns=k@q/np.sqrt(2)\na=np.exp(s-s.max()); print(a/a.sum())", "Change the query direction."]]], ["AI Backend", [["Model serving", "Inference services validate inputs and return predictions.", "Change input to a toy inference function.", "def predict(payload):\n x=float(payload[\"feature\"])\n return {\"prediction\":2*x+1,\"model_version\":\"1\"}\nprint(predict({\"feature\":3}))", "Reject invalid input."], ["Inference optimization", "Batching amortizes fixed request overhead.", "Change batch size to compare estimated throughput.", "for b in [1,4,16,32]:\n latency=10+2*b\n print(b,1000*b/latency)", "Compare throughput and latency tradeoffs."], ["Model versioning", "Versioned artifacts and metrics support reproducibility.", "Change candidate model error to decide whether to promote it.", "models={\"v1\":.2,\"v2\":.15}\nprint(min(models,key=models.get))", "Add a latency acceptance gate."]]], ["Generative AI", [["LLM and tokenization", "Tokenizers convert text into discrete IDs. This example uses toy whitespace tokens, not a production tokenizer.", "Change token budget and inspect retained tokens.", "text=\"urban heat intelligence uses satellite data\"\nvocab={w:i for i,w in enumerate(dict.fromkeys(text.split()))}\nprint([vocab[w] for w in text.split()])", "Encode and decode another sentence."], ["Embeddings", "Embeddings represent meaning as vectors; this lab uses hand-built toy features.", "Change query feature weights.", "import numpy as np\nd=np.array([[1,0],[0,1],[1,1]])\nq=np.array([1.,.2])\nprint(d@q/(np.linalg.norm(d,axis=1)*np.linalg.norm(q)))", "Rank documents by cosine similarity."], ["Vector search", "Nearest neighbor search ranks vectors by distance.", "Move query position to change nearest neighbor.", "import numpy as np\nd=np.array([[0,0],[1,2],[4,3]])\nq=np.array([1,1])\nprint(np.argsort(np.linalg.norm(d-q,axis=1)))", "Return top two neighbors."], ["RAG", "Retrieval supplies relevant evidence to a generator. This lab demonstrates retrieval only, not live LLM generation.", "Change top-k to inspect selected evidence.", "docs=[\"urban heat satellite data\",\"tree shade reduces exposure\",\"ocean salinity\"]\nq=set(\"urban heat shade\".split())\nprint(sorted(docs,key=lambda d:len(q & set(d.split())),reverse=True)[:2])", "Add source IDs to retrieved evidence."], ["Fine-tuning and LoRA", "LoRA adds a low-rank update to frozen weights.", "Change update rank and compare parameter counts.", "import numpy as np\nW=np.eye(4); A=np.ones((4,1)); B=np.ones((1,4))*.1\nprint(W+A@B)\nprint(A.size+B.size,W.size)", "Compare rank one and rank two."], ["Evaluation and safety", "Evaluate groundedness and abstention separately from fluency.", "Change acceptance threshold on toy evaluation scores.", "scores=[.2,.6,.8,.95]\nprint([\"answer\" if s>=.8 else \"abstain\" for s in scores])", "Measure coverage at different thresholds."]]]];const lessons=curriculum.flatMap(([m,ls],i)=>ls.map((l,j)=>({m,i,j,l})));const $=id=>document.getElementById(id);let current=0,worker;
+]], ["Machine Learning", [
+  [
+    "Linear regression",
+    "Five synthetic deliveries cover 0, 1, 2, 3 and 4 km in 1, 3, 4, 7 and 9 minutes. With distance x and time y, the slope m estimates minutes per extra kilometre. The intercept b estimates time at zero distance. A residual is observed time minus predicted time. Ordinary least squares chooses m and b to minimize the mean squared residual (MSE). Squaring gives large misses more weight.",
+    "Rotate the orange trial line about the mean point. The dashed teal line is the least-squares fit. Vertical gaps from the dots to the trial line are residuals. Watch the intercept adjust as you change the slope.",
+    "import numpy as np\nslope = 1.5\nkm = np.arange(5, dtype=float)\nminutes = np.array([1., 3., 4., 7., 9.])\nif (km.shape != minutes.shape or km.size < 2\n        or not np.isfinite([km, minutes]).all()\n        or not 0 <= slope <= 4):\n    raise ValueError(\"Check distances, times and slope\")\n\nx = km - km.mean()\ny = minutes - minutes.mean()\nif x @ x == 0:\n    raise ValueError(\"Need two distinct distances\")\nbest = (x @ y) / (x @ x)\n\ndef evaluate(m):\n    b = minutes.mean() - m * km.mean()\n    residual = minutes - (m * km + b)\n    return b, np.mean(residual ** 2)\n\nb, mse = evaluate(slope)\nfit_b, fit_mse = evaluate(best)\nprint(f\"Trial intercept (min) {b:.2f}\")\nprint(f\"Trial MSE (min²) {mse:.3f}\")\nprint(f\"Fitted slope (min/km) {best:.2f}\")\nprint(f\"Fitted intercept (min) {fit_b:.2f}\")\nprint(f\"Fitted MSE (min²) {fit_mse:.3f}\")",
+    "Find the slope that minimizes training MSE. A sixth delivery took 11 minutes over 5 km. Without refitting, compare its absolute prediction error at the fitted slope and at 1.5 min/km. Then change the last training time from 9 to 14 minutes in Python and refit.",
+    {
+      "goal": "Fit a line to delivery times and measure the cost of choosing a different slope.",
+      "needs": "Means, squared differences and the equation of a straight line.",
+      "formula": "ŷᵢ = m xᵢ + b     b = ȳ − m x̄\nMSE = Σ(yᵢ − ŷᵢ)² / n\nm* = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)²",
+      "derivation": "At any trial slope, setting the derivative with respect to b to zero makes the residuals sum to zero. This places the line through the mean point (x̄, ȳ). Substituting b leaves centered differences. Differentiating again with respect to m gives the fitted slope m*. If all distances are equal, the denominator is zero and the slope cannot be identified.",
+      "analogy": "A courier spends time packing even for a pickup at the shop. Packing contributes a fixed delay, while travel adds minutes per kilometre.",
+      "verify": "Report both original predictions and errors. Give the new fitted slope and intercept and explain why the distant observation changes the slope.",
+      "hint": "Use the matching intercept for each slope. Try print(abs(11 - (5 * best + fit_b))). Inspect the factor xᵢ − x̄ in the numerator.",
+      "solution": "The fit gives m = 2, b = 0.8 and MSE = 0.160 min². At 5 km it predicts 10.8 minutes, off by 0.2. The trial gives b = 1.8 and predicts 9.3, off by 1.7. The edit raises the fitted slope to 3 and lowers b to −0.2. The last distance is 2 km above the mean, so the extra five minutes add 10 to the slope numerator. One new trip cannot establish general performance.",
+      "sources": [
+        [
+          "Scikit-learn · Ordinary least squares",
+          "https://scikit-learn.org/stable/modules/linear_model.html#ordinary-least-squares"
+        ]
+      ],
+      "control": {
+        "name": "Trial slope",
+        "key": "slope",
+        "unit": " min/km",
+        "min": 0,
+        "max": 4,
+        "step": 0.1,
+        "start": 1.5
+      },
+      "expected": "Trial intercept (min) 1.80\nTrial MSE (min²) 0.660\nFitted slope (min/km) 2.00\nFitted intercept (min) 0.80\nFitted MSE (min²) 0.160"
+    }
+  ],
+  [
+    "Logistic regression",
+    "Seven synthetic sensors have standardized signals x from −3 to 3. Logistic regression maps a linear score z to a probability p of a fault. Training typically learns the weight w and bias b by minimizing log loss on labeled data. Here we fix w = 1 and b = 0 to study inference. The threshold τ controls which sensors get an alert. Raising it can only remove alerts or leave them unchanged.",
+    "Move the horizontal line across the sigmoid. Filled dots trigger alerts, open dots do not. Read the seven decisions from left to right and check the dot exactly on the line at τ = 0.50.",
+    "import numpy as np\nthreshold = 0.5\nx = np.arange(-3, 4, dtype=float)\nweight, bias = 1., 0.\nz = weight * x + bias\nif not 0 <= threshold <= 1 or not np.isfinite(z).all():\n    raise ValueError(\"Need finite scores and a threshold in [0, 1]\")\n\n# Both branches avoid exponentiating large positive numbers.\ne = np.exp(-np.abs(z))\np = np.where(z >= 0, 1 / (1 + e), e / (1 + e))\nalerts = p >= threshold\nprint(\"p\", *(f\"{v:.3f}\" for v in p))\nprint(\"Alerts\", *alerts.astype(int))\nprint(\"Alert count\", alerts.sum())",
+    "Compare the sensors selected at 0.30, 0.50 and 0.70. At 0.50, change bias to −1 in Python. Which sensors still trigger an alert?",
+    {
+      "goal": "Separate the probability a model assigns from the decision to issue an alert.",
+      "needs": "Linear functions, exponents, probabilities and binary labels.",
+      "formula": "z = wx + b     p = 1 / (1 + exp(−z))\nAlert = 1 if p ≥ τ, else 0",
+      "derivation": "The odds p/(1 − p) equal exp(z). At z = 0 the odds are 1 and p = 0.5. Increasing z by one multiplies the odds by e. For negative z, multiplying top and bottom by exp(z) avoids very large exponentials. Decisions use unrounded probabilities.",
+      "analogy": "A dispatcher can raise the inspection threshold on a busy day. The same readings then produce fewer calls without changing the fault estimates.",
+      "verify": "Give each alert count, identify the first selected x and explain which edit changed the probabilities.",
+      "hint": "Compare p at x = −1, 0 and 1 with each cutoff. For the bias edit, solve x − 1 ≥ 0.",
+      "solution": "At 0.30 and 0.50 the first selected x is 0, giving four alerts. At 0.70 it is 1, giving three. Threshold changes leave p fixed. With bias −1, every score drops by one and the probabilities fall. Signals 1, 2 and 3 now reach 0.50. True fault labels would be needed to judge the decisions.",
+      "sources": [
+        [
+          "Google · The sigmoid function",
+          "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function"
+        ]
+      ],
+      "control": {
+        "name": "Alert threshold",
+        "key": "threshold",
+        "unit": "",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "start": 0.5
+      },
+      "expected": "p 0.047 0.119 0.269 0.500 0.731 0.881 0.953\nAlerts 0 0 0 1 1 1 1\nAlert count 4"
+    }
+  ],
+  [
+    "Decision trees and ensembles",
+    "A decision stump is a tree with one split and two leaves. On eight synthetic depth readings, predict 1 (inspect) at or above s cm and 0 below. Keep these leaf labels fixed and search the seven splits with data on both sides. We minimize the fraction of mistakes directly. Larger trees often choose splits by how much they reduce class impurity.",
+    "Columns give depths from 0 to 7 cm. Compare the true inspection labels, the movable stump and the vote. Orange cells are mistakes. The divider shows the split just before the first depth predicted positive by the stump.",
+    "import numpy as np\nsplit_cm = 4\ndepth = np.arange(8)\ny = np.array([0, 0, 0, 1, 0, 1, 1, 1])\ncuts = range(1, 8)\nif not isinstance(split_cm, int) or split_cm not in cuts:\n    raise ValueError(\"Choose an integer split from 1 to 7 cm\")\nif y.shape != depth.shape or not np.isin(y, [0, 1]).all():\n    raise ValueError(\"Need one binary label per depth\")\n\ndef stump(cut):\n    return (depth >= cut).astype(int)\n\ndef error(pred):\n    return np.mean(pred != y)\n\nsingle = stump(split_cm)\nvote = (stump(3) + single + stump(5) >= 2).astype(int)\nerrors = {c: error(stump(c)) for c in cuts}\nminimum = min(errors.values())\nbest = [c for c in cuts if errors[c] == minimum]\nprint(\"Stump\", *single)\nprint(\"Vote\", *vote)\nprint(f\"Stump error {error(single):.3f}\")\nprint(f\"Vote error {error(vote):.3f}\")\nprint(\"Best splits (cm)\", *best)\nprint(f\"Minimum error {minimum:.3f}\")",
+    "Find every split with minimum training error. Compare the single tree and the vote at s = 1 and s = 4. Can this vote beat the best stump on these rows?",
+    {
+      "goal": "Search for the best one-split classifier and test whether voting reduces its training error.",
+      "needs": "Binary labels, comparisons, fractions and majority votes.",
+      "formula": "hₛ(x) = 1 if x ≥ s, else 0     Error = mistakes / 8\nVote = 1 if h₃(x) + hₛ(x) + h₅(x) ≥ 2, else 0",
+      "derivation": "The ensemble takes three votes, one each for cutoffs 3, s and 5. Each cutoff starts voting 1 when the depth reaches it. The second vote arrives at the middle cutoff, even when two rules coincide. This explains why a poor extreme split can be outvoted. Identical mistakes can persist across the ensemble.",
+      "analogy": "Three inspectors use different depth limits. Two signatures trigger an inspection. Two inspectors following the same rule always vote together.",
+      "verify": "List the best cutoffs and the depths they misclassify. Count mistakes for both methods at 1 and 4 cm and explain any tie.",
+      "hint": "Look at the adjacent labels at 3 and 4 cm. Sort the three cutoffs and write down when the second rule switches on.",
+      "solution": "Splits 3 and 5 each miss one row (4 and 3 cm respectively), giving 1/8. At s = 1 the stump misses 1, 2 and 4 cm. Voting acts like split 3 and misses only 4 cm. At s = 4 both miss 3 and 4 cm. The vote is itself a single threshold, so it cannot beat the best threshold. These are training errors only.",
+      "sources": [
+        [
+          "Scikit-learn · Decision tree splits",
+          "https://scikit-learn.org/stable/modules/tree.html#mathematical-formulation"
+        ],
+        [
+          "Scikit-learn · Majority voting",
+          "https://scikit-learn.org/stable/modules/ensemble.html#majority-class-labels-majority-hard-voting"
+        ]
+      ],
+      "control": {
+        "name": "Stump split",
+        "key": "split_cm",
+        "unit": " cm",
+        "min": 1,
+        "max": 7,
+        "step": 1,
+        "start": 4
+      },
+      "expected": "Stump 0 0 0 0 1 1 1 1\nVote 0 0 0 0 1 1 1 1\nStump error 0.250\nVote error 0.250\nBest splits (cm) 3 5\nMinimum error 0.125"
+    }
+  ],
+  [
+    "Clustering and PCA",
+    "Six synthetic pickup sites need two depots. K-means assigns each point to its nearest center, then moves each center to its group mean. Repeating these steps can lead to different local solutions. Principal component analysis (PCA) instead finds directions of high variance in all the centered points. Projecting onto the first direction (PC1) gives one coordinate per site.",
+    "Start with A at (0, 0) and B at (b, b) km. Move B along the dashed PC1 line. Squares mark starting centers. Dots use their assigned center’s color. Ties go to A. The readout follows Python’s point order and shows the updated centers before reassignment.",
+    "import numpy as np\nb_km = 9\npoints = np.array([[0, 1], [1, 0], [3, 4],\n                   [4, 3], [8, 9], [9, 8]], dtype=float)\nif (not 0 <= b_km <= 10 or not np.isfinite(points).all()\n        or points.shape[0] < 2):\n    raise ValueError(\"Check points and starting center\")\n\ncenters = np.array([[0., 0.], [b_km, b_km]])\ndist2 = ((points[:, None] - centers) ** 2).sum(axis=2)\ngroup = dist2.argmin(axis=1)  # A wins ties\nupdated = centers.copy()\nfor j in range(2):\n    members = points[group == j]\n    if len(members):\n        updated[j] = members.mean(axis=0)\nafter = ((points - updated[group]) ** 2).sum()\n\n# PCA uses all centered points, independent of the groups.\ndata = points - points.mean(axis=0)\ns = np.linalg.svd(data, compute_uv=False)\nif s[0] == 0:\n    raise ValueError(\"PCA needs variation\")\nshare = s[0]**2 / (s @ s)\nprint(\"Groups\", *(\"AB\"[j] for j in group))\nfor name, (x, y) in zip(\"AB\", updated):\n    print(f\"New {name} (km) {x:.2f} {y:.2f}\")\nprint(f\"SSE before (km²) {dist2.min(axis=1).sum():.2f}\")\nprint(f\"SSE after (km²) {after:.2f}\")\nprint(f\"PC1 variance share {share:.2%}\")",
+    "Compare b = 6 and b = 9. Both start with the same SSE. Which gives the lower SSE after one update? Try b = 0 and explain the empty group. Which two sites near the origin have the same PC1 projection?",
+    {
+      "goal": "Perform one two-dimensional K-means update and explain what the first principal component preserves.",
+      "needs": "Coordinates in km, squared Euclidean distance, means and singular values.",
+      "formula": "d² = (x − cₓ)² + (y − cᵧ)²     SSE = sum of squared distances to assigned centers\nPC1 variance share = σ₁² / (σ₁² + σ₂²)",
+      "derivation": "With assignments fixed, moving a center away from the group mean adds the group size times the squared displacement to SSE. We report SSE before and after one update, keeping an empty center in place. The centered data matrix has singular values σ₁ ≥ σ₂. Squaring them gives the sums of squares along the principal directions. Here swapping x and y preserves the points and their covariance is positive, so PC1 follows the diagonal. The share stays fixed when a depot moves.",
+      "analogy": "Moving a depot changes which team visits a site. Marking every site by its position along one diagonal road compresses the map but loses each site’s offset from that road.",
+      "verify": "Give both pairs of updated centers and both final SSE values. Explain why the PC1 share is unchanged and why the empty center remains finite.",
+      "hint": "For b > 0, expand the two squared distances. A wins when x + y ≤ b. A diagonal projection depends on x + y too.",
+      "solution": "Both start at 54 km². For b = 6 the means are (0.5, 0.5) and (6, 6), giving 53 km². For b = 9 they are (2, 2) and (8.5, 8.5), giving 21 km². At zero every site ties, so B keeps (0, 0) without dividing by zero. The sites stay fixed, so PC1 still captures 97.76% of their variance. Points (0, 1) and (1, 0) project to the same place.",
+      "sources": [
+        [
+          "Scikit-learn · K-means",
+          "https://scikit-learn.org/stable/modules/clustering.html#k-means"
+        ],
+        [
+          "Scikit-learn · Principal component analysis",
+          "https://scikit-learn.org/stable/modules/decomposition.html#principal-component-analysis-pca"
+        ]
+      ],
+      "control": {
+        "name": "Center B coordinate",
+        "key": "b_km",
+        "unit": " km",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "start": 9
+      },
+      "expected": "Groups A A A A B B\nNew A (km) 2.00 2.00\nNew B (km) 8.50 8.50\nSSE before (km²) 54.00\nSSE after (km²) 21.00\nPC1 variance share 97.76%"
+    }
+  ],
+  [
+    "Model evaluation",
+    "Five synthetic validation cases have scores [0.1, 0.6, 0.4, 0.8, 0.9] and fault labels [0, 0, 1, 1, 1]. Alert when the score reaches the threshold. TP and FP count correct and false alerts. FN and TN count missed faults and correct negatives. Precision asks what share of alerts are real faults. Recall asks what share of faults we catch. F1 is their harmonic mean when both are positive.",
+    "Compare the bars on a 0–1 scale. Move the threshold just above 0.40, then just above 0.60. Use the counts to explain why removing an alert can either lower or raise precision.",
+    "import numpy as np\nthreshold = 0.5\nscores = np.array([.1, .6, .4, .8, .9])\ny = np.array([0, 0, 1, 1, 1])\nif (not 0 <= threshold <= 1 or scores.shape != y.shape\n        or not np.isin(y, [0, 1]).all()\n        or not ((0 <= scores) & (scores <= 1)).all()):\n    raise ValueError(\"Check scores, threshold and binary labels\")\n\nalert = scores >= threshold\nactual = y == 1\ntp = int(sum(alert & actual))\nfp = int(sum(alert & ~actual))\nfn = int(sum(~alert & actual))\ntn = int(sum(~alert & ~actual))\n\ndef ratio(a, b):\n    return f\"{a / b:.3f}\" if b else \"N/A\"\n\nprint(\"TP FP FN TN\", tp, fp, fn, tn)\nprint(\"Precision\", ratio(tp, tp + fp))\nprint(\"Recall\", ratio(tp, tp + fn))\nprint(\"F1\", ratio(2 * tp, 2 * tp + fp + fn))",
+    "A missed fault costs five visits and a false alarm costs one. Compare thresholds 0.40, 0.50 and 0.70. Which minimizes this cost? Then raise the threshold to 1 and interpret the missing precision.",
+    {
+      "goal": "Compute precision, recall and F1, then choose a threshold using the costs of missed faults and false alarms.",
+      "needs": "Thresholds, binary labels, proportions and a separate validation set.",
+      "formula": "Precision = TP / (TP + FP)     Recall = TP / (TP + FN)\nF1 = 2TP / (2TP + FP + FN)",
+      "derivation": "Substitute precision P and recall R into 2PR/(P + R) to get the count formula. It also gives F1 = 0 when TP is zero and there is a mistake. Each fraction displays N/A if its own denominator is zero. Lowering the threshold can recover a missed fault or introduce a false alarm. Choose a rule on validation data, then evaluate it once on an untouched test set.",
+      "analogy": "A technician asks how many visits found a fault. The maintenance lead asks how many faults got a visit. The two questions have different denominators.",
+      "verify": "List the three costs and F1 scores. Justify your choice using FP and FN, then distinguish an undefined rate from zero.",
+      "hint": "Add print(fp + 5 * fn) in Python. A score equal to the threshold triggers an alert. Count how many alerts remain above 0.90.",
+      "solution": "At 0.40 there is one false alarm and no miss, so cost is 1 and F1 is 0.857. At 0.50 one of each costs 6 and F1 is 0.667. At 0.70 only a miss remains, costing 5 with F1 of 0.800. Choose 0.40 among these options. At 1 there are no alerts, so precision is undefined. All three faults are missed, giving zero recall and F1.",
+      "sources": [
+        [
+          "Scikit-learn · Precision, recall and F-measures",
+          "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-and-f-measures"
+        ]
+      ],
+      "control": {
+        "name": "Alert threshold",
+        "key": "threshold",
+        "unit": "",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "start": 0.5
+      },
+      "expected": "TP FP FN TN 2 1 1 1\nPrecision 0.667\nRecall 0.667\nF1 0.667"
+    }
+  ]
+]], ["Deep Learning", [
+  [
+    "Neural networks",
+    "A neuron multiplies each input by its weight, adds a bias b and applies an activation function. A layer collects several such outputs. Stacking layers with only linear maps and biases still gives one affine map. Nonlinear activations let the response change slope. Here the inputs are two unitless sensor readings, x = (1, 2), with weights (w₁, −0.2) and b = 0.",
+    "Move the first weight across 0.4. Compare the two bars for the same net input z. Read the numbers above the bars because the vertical scale expands when ReLU exceeds 1.",
+    "import math\nimport numpy as np\n\nw1 = 0.5\nx = np.array([1., 2.])\nweights = np.array([w1, -0.2])\nbias = 0.\nif not -2 <= w1 <= 2:\n    raise ValueError(\"Choose w1 from -2 to 2\")\n\nz = float(x @ weights + bias)\nif not math.isfinite(z):\n    raise ValueError(\"Need a finite neuron input\")\nrelu = max(0., z)\ne = math.exp(-abs(z))\nsigmoid = 1 / (1 + e) if z >= 0 else e / (1 + e)\nprint(f\"Net input {z:.3f}\")\nprint(f\"ReLU {relu:.3f}\")\nprint(f\"Sigmoid {sigmoid:.3f}\")",
+    "Compare w₁ = 0, 0.4 and 2. Then set bias = 0.4 in Python. At what weight does the new net input cross zero?",
+    {
+      "goal": "Trace two inputs through one neuron and find the weight where ReLU starts passing a signal.",
+      "needs": "Dot products, signed numbers and the sigmoid function.",
+      "formula": "z = w₁x₁ + w₂x₂ + b     ReLU(z) = max(0, z)\nσ(z) = 1 / (1 + exp(−z))",
+      "derivation": "The second sensor contributes −0.4, so z = w₁ − 0.4. ReLU returns zero for z ≤ 0 and follows z above zero. Sigmoid passes smoothly through 0.5 at zero and flattens toward 0 and 1. Its bounded output alone gives no guarantee of a calibrated probability.",
+      "analogy": "Imagine a scale with a tare setting. ReLU hides any negative reading after the tare is subtracted. A sigmoid dial moves gradually between two stops.",
+      "verify": "Report both activations at each original weight. Give the new crossing and explain why only one output can exceed 1.",
+      "hint": "Solve w₁ − 0.4 + b = 0. Check what happens for a weight just above the solution.",
+      "solution": "The pairs (ReLU, sigmoid) are (0, 0.401), (0, 0.500) and (1.600, 0.832). ReLU has no upper bound. The added bias cancels the second contribution, so z = w₁ and ReLU turns positive above 0.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Multilayer perceptrons",
+          "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+        ]
+      ],
+      "control": {
+        "name": "First weight",
+        "key": "w1",
+        "unit": " (unitless)",
+        "min": -2,
+        "max": 2,
+        "step": 0.1,
+        "start": 0.5
+      },
+      "expected": "Net input 0.100\nReLU 0.100\nSigmoid 0.525"
+    }
+  ],
+  [
+    "Backpropagation",
+    "For one unitless training example, x = 2 and target y = 9. The hidden neuron uses weight w and no bias. Its output feeds a fixed multiplier v = 1.5. A forward pass computes prediction and loss. Backpropagation works backward from that loss to find its derivative with respect to w. The optimizer then changes w.",
+    "The curve shows loss L versus w. The orange ring marks the starting point and the teal dot shows one update at rate 0.05. Compare the flat region with the two sides of the minimum.",
+    "import math\n\nweight = 2\nx, target, v = 2., 9., 1.5\nrate = 0.05\nif (not -1 <= weight <= 5 or not 0 <= rate <= 1\n        or not all(map(math.isfinite, [x, target, v]))):\n    raise ValueError(\"Check weight, rate and training example\")\n\ndef loss(w):\n    prediction = v * max(0., w * x)\n    return (prediction - target) ** 2\n\nz = weight * x\nprediction = v * max(0., z)\nd_pred = 2 * (prediction - target)\nd_hidden = d_pred * v\ngrad = d_hidden * x if z > 0 else 0.\nupdated = weight - rate * grad\nprint(f\"Prediction {prediction:.3f}\")\nprint(f\"Loss {loss(weight):.3f}\")\nprint(f\"Gradient {grad:.3f}\")\nprint(f\"New weight {updated:.3f}\")\nprint(f\"New loss {loss(updated):.4f}\")",
+    "Try w = −0.5, 2 and 3. With w = 2, change rate to 0.12 in Python. Does a step in the downhill direction always reduce loss?",
+    {
+      "goal": "Use the chain rule through a ReLU and predict how one gradient descent step changes loss.",
+      "needs": "ReLU, derivatives of squares and gradient descent.",
+      "formula": "z = wx     h = ReLU(z)     ŷ = vh     L = (ŷ − y)²\n∂L/∂w = 2(ŷ − y) · v · ReLU′(z) · x\nw′ = w − 0.05 · ∂L/∂w",
+      "derivation": "The derivative of loss with respect to the prediction is 2(ŷ − y). Multiply by v for the hidden output, by the ReLU slope for z, then by x for w. We choose slope 0 at the ReLU corner where the derivative is undefined. On the positive branch ŷ = 3w, so the gradient is 18(w − 3).",
+      "analogy": "Think of two volume controls in series. Turning the first knob has no effect while the signal is muted. With sound passing through, the second control amplifies the effect of the first.",
+      "verify": "Distinguish the two zero gradients by their losses. For w = 2 give the signed gradient, both new weights and losses.",
+      "hint": "When z ≤ 0 the chain contains a zero factor. At w = 2 compare each updated weight’s distance from 3.",
+      "solution": "At −0.5 the inactive ReLU blocks the gradient and loss stays 81. At 3 the prediction is exact and loss is 0. At 2 the gradient is −18. The usual step reaches 2.9 and loss 0.090. Rate 0.12 overshoots to 4.16 and loss 12.1104, above the initial 9.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Backpropagation",
+          "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+        ]
+      ],
+      "control": {
+        "name": "Hidden weight",
+        "key": "weight",
+        "unit": " (unitless)",
+        "min": -1,
+        "max": 5,
+        "step": 0.1,
+        "start": 2
+      },
+      "expected": "Prediction 6.000\nLoss 9.000\nGradient -18.000\nNew weight 2.900\nNew loss 0.0900"
+    }
+  ],
+  [
+    "CNN",
+    "A convolutional neural network (CNN) reuses the same kernel across image patches. Here each of the three kernel rows is gain g times [−1, 0, 1]. We slide it without flipping it, the cross-correlation used in many CNN layers. The filter measures horizontal change, so a bright region has opposite responses at its left and right edges. The filter is hand-set and the synthetic intensities are unitless.",
+    "Compare the 5 × 5 input with the 3 × 3 output. Teal marks positive responses and orange marks negative ones. Try zero and negative gain. Each output cell corresponds to the top-left corner of a patch.",
+    "import numpy as np\n\ngain = 1\nimage = np.zeros((5, 5))\nimage[1:4, 1:4] = 1\nkernel = gain * np.array([[-1., 0., 1.]] * 3)\nif (not -2 <= gain <= 2 or image.shape != (5, 5)\n        or kernel.shape != (3, 3)\n        or not np.isfinite(image).all()\n        or not np.isfinite(kernel).all()):\n    raise ValueError(\"Check gain, image and kernel\")\n\n# Stride 1, no padding, kernel kept in its original orientation.\nout = np.empty((3, 3))\nfor r in range(3):\n    for c in range(3):\n        patch = image[r:r+3, c:c+3]\n        out[r, c] = np.sum(patch * kernel)\nprint(\"Feature map\")\nfor row in out:\n    print(*(f\"{v:.3f}\" for v in row))",
+    "Predict the middle row for g = 1 and −1. Then replace the kernel assignment in Python with kernel = np.ones((3, 3)) / 9. How do the center and top-left outputs change?",
+    {
+      "goal": "Compute a CNN feature map by hand and explain the sign of a vertical edge response.",
+      "needs": "Array slices, dot products and zero-based row and column indexes.",
+      "formula": "Y[r,c] = Σᵤ Σᵥ X[r+u,c+v] K[u,v]     u,v ∈ {0,1,2}\nK[u,:] = g × [−1, 0, 1]",
+      "derivation": "With stride 1 and no padding, a 3 × 3 patch fits in 5 − 3 + 1 = 3 positions per axis. For each patch, subtract its left column sum from its right column sum and multiply by g. The top-left patch has two bright pixels on the right and none on the left. A uniform brightness shift cancels because the kernel sums to zero.",
+      "analogy": "Slide a small frame across a photo and compare the light entering its two sides. A bright wall appears first on the right as the frame arrives and last on the left as it leaves.",
+      "verify": "Give both signed rows and the two averages. Explain why the center of a uniform bright patch has zero edge response but a large average.",
+      "hint": "The edge filter compares columns. The averaging kernel counts every bright pixel in the patch and divides by nine.",
+      "solution": "The middle row is [3, 0, −3] at gain 1 and [−3, 0, 3] at −1. Equal columns cancel at the center. Averaging changes the center from 0 to 9/9 = 1 and the top-left from 2 at gain 1 to 4/9 ≈ 0.444.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Convolutions for images",
+          "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html"
+        ]
+      ],
+      "control": {
+        "name": "Filter gain",
+        "key": "gain",
+        "unit": " (unitless)",
+        "min": -2,
+        "max": 2,
+        "step": 0.25,
+        "start": 1
+      },
+      "expected": "Feature map\n2.000 0.000 -2.000\n3.000 0.000 -3.000\n2.000 0.000 -2.000"
+    }
+  ],
+  [
+    "Image segmentation",
+    "Semantic segmentation assigns a class to every pixel. On a synthetic 2 × 2 tile, the water scores are fixed inputs. Predict water only when the score exceeds τ. Intersection over union (IoU) for water compares the pixels both masks mark with those either marks. False alarms and missed pixels reduce IoU. Correct background pixels contribute to neither count.",
+    "Read the scores, predicted mask and reference from left to right. A 1 means water. Orange in the prediction marks a mismatch. Move τ onto an exact score to see the strict > rule.",
+    "import numpy as np\n\nthreshold = 0.5\nscores = np.array([[.1, .8], [.6, .4]])\nlabels = np.array([[0, 1], [1, 0]])\nif (not 0 <= threshold <= 1 or scores.shape != labels.shape\n        or not ((0 <= scores) & (scores <= 1)).all()\n        or not np.isin(labels, [0, 1]).all()):\n    raise ValueError(\"Need matching scores and binary labels\")\n\nmask = scores > threshold\ntruth = labels == 1\nintersection = (mask & truth).sum()\nunion = (mask | truth).sum()\nprint(\"Mask\")\nfor row in mask:\n    print(*row.astype(int))\nprint(\"Intersection (px)\", intersection)\nprint(\"Union (px)\", union)\nprint(\"IoU\", f\"{intersection / union:.3f}\" if union else \"N/A\")",
+    "Compare τ = 0.39, 0.40, 0.60 and 0.80. Which interval gives perfect overlap? At 0.80 insert labels[:] = 0 before building the mask in Python.",
+    {
+      "goal": "Turn pixel scores into a water mask and measure its overlap with a reference mask.",
+      "needs": "Binary labels, thresholds, Boolean AND and OR.",
+      "formula": "M = {pixels with score > τ}     T = reference water pixels\nIoU = |M ∩ T| / |M ∪ T| = TP / (TP + FP + FN)",
+      "derivation": "AND counts the intersection. OR counts each selected pixel once, even if both masks select it. This gives TP in the numerator and TP + FP + FN in the denominator. An empty prediction against nonempty truth scores zero. For two empty masks the fraction is 0/0, so this lab displays N/A.",
+      "analogy": "Trace a pond on two transparent sheets. The area shaded twice is the intersection. All the paper covered by either drawing forms the union.",
+      "verify": "Give the four intersection and union counts. Include or exclude the interval endpoints correctly and explain the final N/A.",
+      "hint": "At equality the pixel leaves the predicted mask. Find the largest background score and the smallest water score.",
+      "solution": "The ratios are 2/3, 2/2, 1/2 and 0/2. Perfect overlap requires 0.40 ≤ τ < 0.60. At 0.80 the reference still has two water pixels until you clear it. Then the union is empty and IoU is undefined.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Semantic segmentation",
+          "https://d2l.ai/chapter_computer-vision/semantic-segmentation-and-dataset.html"
+        ],
+        [
+          "Keras · Intersection over union",
+          "https://keras.io/api/metrics/segmentation_metrics/"
+        ]
+      ],
+      "control": {
+        "name": "Water threshold",
+        "key": "threshold",
+        "unit": "",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "start": 0.5
+      },
+      "expected": "Mask\n0 1\n1 0\nIntersection (px) 2\nUnion (px) 2\nIoU 1.000"
+    }
+  ],
+  [
+    "RNN and LSTM",
+    "A recurrent neural network (RNN) feeds its previous state into the next step. Long short-term memory (LSTM) also carries a cell state c. Its forget gate f retains old memory, input gate i admits a candidate and output gate o controls what becomes visible as h. This scalar example fixes gate weights at zero, so only biases set the gates. A trained LSTM can vary them with the input and previous output.",
+    "Follow five unitless readings [1, 0, 0, 1, 0]. The dashed line tracks RNN state r, teal tracks cell c and orange tracks LSTM output h. Change the forget bias and watch the two quiet steps before the second pulse.",
+    "from math import exp, tanh, isfinite\n\nforget_bias = 1\nsignal = [1, 0, 0, 1, 0]\nif not -3 <= forget_bias <= 3 or not all(map(isfinite, signal)):\n    raise ValueError(\"Check forget bias and signal\")\n\n# Scalar LSTM with constant gates and candidate tanh(x).\nf = 1 / (1 + exp(-forget_bias))\ni = o = 0.5\nr = c = 0.\nprint(f\"Forget gate {f:.4f}\")\nprint(\"t   RNN    Cell   LSTM\")\nfor t, x in enumerate(signal, 1):\n    r = tanh(x + 0.5 * r)\n    c = f * c + i * tanh(x)\n    h = o * tanh(c)\n    print(f\"{t} {r:.4f} {c:.4f} {h:.4f}\")",
+    "Compare forget biases 0 and 2. How much of the first cell value remains at step 3? In Python remove the second pulse by setting signal[3] = 0 before the loop. Compare the cell values at step 5.",
+    {
+      "goal": "Track a signal through a simple RNN and an LSTM cell. Separate stored memory from visible output.",
+      "needs": "Sequence steps, sigmoid σ and tanh, which maps a real number into (−1, 1).",
+      "formula": "rₜ = tanh(xₜ + 0.5rₜ₋₁)     f = σ(b)     i = o = 0.5\ncₜ = f cₜ₋₁ + i tanh(xₜ)     hₜ = o tanh(cₜ)\nr₀ = c₀ = 0",
+      "derivation": "With zero input the candidate tanh(0) vanishes. Each quiet step multiplies c by f, so after k quiet steps the remaining fraction is fᵏ. A larger bias increases f. The output passes through tanh and a half-open gate, so it need not equal memory. The RNN follows a separate recurrence with fixed coefficient 0.5.",
+      "analogy": "A tank retains a fraction of yesterday’s water and admits some new inflow. A gauge with a limited range shows only part of what is stored.",
+      "verify": "Calculate c₃/c₁ for both biases and check both edited c₅ values. Explain why changing only the forget bias leaves the RNN trace unchanged.",
+      "hint": "The first pulse writes 0.5 tanh(1). Count two multiplications by f to reach step 3 and four to reach step 5 after the edit.",
+      "solution": "At b = 0, f = 0.5 and 25% remains. At b = 2, f ≈ 0.8808 and about 77.58% remains. Without the second pulse c₅ is 0.0238 and 0.2292 respectively. Only the LSTM uses b. Removing a pulse changes the input to both networks.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Recurrent networks",
+          "https://d2l.ai/chapter_recurrent-neural-networks/rnn.html"
+        ],
+        [
+          "Dive into Deep Learning · LSTM gates",
+          "https://d2l.ai/chapter_recurrent-modern/lstm.html"
+        ]
+      ],
+      "control": {
+        "name": "Forget gate bias",
+        "key": "forget_bias",
+        "unit": " (unitless)",
+        "min": -3,
+        "max": 3,
+        "step": 0.25,
+        "start": 1
+      },
+      "expected": "Forget gate 0.7311\nt   RNN    Cell   LSTM\n1 0.7616 0.3808 0.1817\n2 0.3634 0.2784 0.1357\n3 0.1797 0.2035 0.1004\n4 0.7968 0.5296 0.2425\n5 0.3786 0.3872 0.1845"
+    }
+  ],
+  [
+    "Transformer and attention",
+    "A Transformer uses attention to mix information across positions. A query q scores each key k, then softmax turns the scores into weights for the values v. In self-attention, learned projections of the same sequence produce queries, keys and values. Here we isolate one unmasked head with hand-set vectors and three synthetic rainfall values in mm. The result illustrates a weighted average and has no forecasting claim.",
+    "Move q = (x, 0) across zero. Keys A, B and C are (1, 0), (0, 1) and (−1, 0). Their values are 10, 20 and 40 mm. The bars show weights. Compare the output in mm as the tallest bar switches sides.",
+    "import numpy as np\n\nquery_x = 1\nquery = np.array([query_x, 0.])\nkeys = np.array([[1., 0.], [0., 1.], [-1., 0.]])\nvalues = np.array([10., 20., 40.])  # synthetic rainfall in mm\nif (not -4 <= query_x <= 4 or not np.isfinite(keys).all()\n        or not np.isfinite(values).all()):\n    raise ValueError(\"Check query, keys and values\")\n\nscores = keys @ query / np.sqrt(query.size)\nif not np.isfinite(scores).all():\n    raise ValueError(\"Attention needs finite scores\")\nexp_scores = np.exp(scores - scores.max())\nweights = exp_scores / exp_scores.sum()\noutput = weights @ values\nprint(\"Scores\", *(f\"{s:.4f}\" for s in scores))\nprint(\"Weights\", *(f\"{w:.4f}\" for w in weights))\nprint(f\"Weight sum {weights.sum():.4f}\")\nprint(f\"Output (mm) {output:.3f}\")",
+    "Try x = 1, 0 and −1. Then keep x = 1 and change only the third value from 40 to 50 mm in Python. Predict the output increase before running.",
+    {
+      "goal": "Compute scaled dot-product attention for one query and explain how the values determine the final mixture.",
+      "needs": "Dot products, square roots, exponentials and weighted averages.",
+      "formula": "sⱼ = (q · kⱼ) / √d     d = 2     m = max(s)\naⱼ = exp(sⱼ − m) / Σᵢ exp(sᵢ − m)\nOutput = Σⱼ aⱼ vⱼ",
+      "derivation": "Under independent, zero-mean, unit-variance query and key components, the dot product has variance d. Dividing by √d keeps its scale stable as d grows. Subtracting the maximum multiplies every exponential by the same factor, which cancels in the ratio and avoids overflow. The weights sum to one before rounding, so the answer stays between the smallest and largest values.",
+      "analogy": "A dispatcher compares a request with three station descriptions. The matches decide how much each report counts. The rain gauges supply the numbers being combined.",
+      "verify": "Give all three original outputs, identify the largest weights and check whether changing a value changes the weights.",
+      "hint": "At x = 0 all scores are equal. Reversing x swaps the outer scores. For the edit, multiply the original weight of C by 10 mm.",
+      "solution": "At 1, A leads and the output is 17.041 mm. At 0 all weights are 1/3 and the mean is 23.333 mm. At −1, C leads and the output is 30.119 mm. The edit leaves all scores and weights unchanged. C contributes about 1.400 mm more, giving 18.441 mm.",
+      "sources": [
+        [
+          "Dive into Deep Learning · Scaled dot-product attention",
+          "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html"
+        ]
+      ],
+      "control": {
+        "name": "Query x component",
+        "key": "query_x",
+        "unit": " (unitless)",
+        "min": -4,
+        "max": 4,
+        "step": 0.25,
+        "start": 1
+      },
+      "expected": "Scores 0.7071 0.0000 -0.7071\nWeights 0.5760 0.2840 0.1400\nWeight sum 1.0000\nOutput (mm) 17.041"
+    }
+  ]
+]], ["AI Backend", [
+  [
+    "Model serving",
+    "A serving contract defines acceptable inputs and the shape of a response. Here a local function receives a decoded object with exactly one field, area_m2. It checks the parcel area before converting square metres to hectares. A toy model estimates map review time in minutes. The response includes the model version so a caller can trace the result. This example sends no network request.",
+    "Trace the request through validation, conversion and prediction. The slider deliberately includes invalid areas at both ends. A dash means that stage did not run. The JSON below is the response body.",
+    "import json\n\narea_m2 = 30000\n\ndef serve(payload):\n    if not isinstance(payload, dict) or set(payload) != {\"area_m2\"}:\n        return {\"error\": \"invalid_schema\"}\n\n    area = payload[\"area_m2\"]\n    # The range check also rejects NaN and infinities.\n    if type(area) not in (int, float) or not 0 < area <= 100000:\n        return {\"error\": \"invalid_area_m2\"}\n\n    hectares = area / 10000\n    minutes = 1 + 2 * hectares\n    return {\"model_version\": \"v1\", \"review_minutes\": minutes}\n\nrequest = {\"area_m2\": area_m2}\nprint(json.dumps(serve(request), indent=2, allow_nan=False))",
+    "Compare 30000 and 100000 m² with zero. In Python, try area_m2 = True and then the string \"30000\". Finally replace the request with an empty dictionary. Which errors should the caller fix?",
+    {
+      "goal": "Build a local prediction pipeline that checks a request, converts its units and returns a versioned response.",
+      "needs": "Python dictionaries, JSON objects, basic arithmetic and units of area.",
+      "formula": "0 < area_m2 ≤ 100000     1 ha = 10000 m²\nx = area_m2 / 10000     v1 review time = 1 + 2x minutes",
+      "derivation": "The model expects hectares, so each extra 10000 m² adds two minutes to a fixed minute of setup. Skipping conversion scales the variable part by 10000. The exact key check catches missing and extra fields. Python treats bool as a subclass of int, so the function checks the exact numeric types. The bounded comparison rejects NaN and infinities. An invalid request stops before scoring.",
+      "analogy": "A map desk checks the fields on a submission, converts the area to the units on its rate card and stamps the estimate with the card revision.",
+      "verify": "Give both converted areas, estimates and the returned version. Distinguish a malformed request from an invalid area and confirm neither error includes a prediction.",
+      "hint": "Read the two early returns in order. Compare the key set first, then check the value type and the two endpoints.",
+      "solution": "Under v1, 3 ha gives 7 minutes and 10 ha gives 21. The upper bound is inclusive. Zero, True and the numeric string return invalid_area_m2. Supply a positive number in range. The empty object returns invalid_schema because the required key is missing. Both errors omit review_minutes.",
+      "sources": [
+        [
+          "JSON Schema · Required and extra properties",
+          "https://json-schema.org/understanding-json-schema/reference/object"
+        ],
+        [
+          "Scikit-learn · Consistent preprocessing",
+          "https://scikit-learn.org/stable/common_pitfalls.html#inconsistent-preprocessing"
+        ]
+      ],
+      "control": {
+        "name": "Parcel area",
+        "key": "area_m2",
+        "unit": " m²",
+        "min": -5000,
+        "max": 105000,
+        "step": 2500,
+        "start": 30000
+      },
+      "expected": "{\n  \"model_version\": \"v1\",\n  \"review_minutes\": 7.0\n}"
+    }
+  ],
+  [
+    "Inference optimization",
+    "One idle worker waits for a full batch of B requests arriving every 4 ms. Processing takes 10 ms of setup plus 2 ms per request. All results leave together. These are assumed times for a simulation. Capacity is the rate a continuously busy worker could process. Actual throughput also depends on arrivals. A larger batch spreads setup over more requests but makes the earliest request wait longer.",
+    "Read the first and last requests on one clock. Orange represents waiting for the batch, teal represents processing and the vertical line marks 60 ms. The time axis expands for long batches. Check both rules below the chart.",
+    "import math\n\nbatch_size = 8\ngap_ms = 4\nif type(batch_size) is not int or not 1 <= batch_size <= 64:\n    raise ValueError(\"Choose 1 to 64 requests per batch\")\nif type(gap_ms) not in (int, float) or not 0 < gap_ms < math.inf:\n    raise ValueError(\"Arrival gap must be positive and finite\")\n\n# One idle worker, regular arrivals and no prior queue.\nfill = (batch_size - 1) * gap_ms\nservice = 10 + 2 * batch_size\nfirst = fill + service\ncapacity = 1000 * batch_size / service\narrival = 1000 / gap_ms\nif not math.isfinite(first) or not math.isfinite(arrival):\n    raise ValueError(\"Arrival gap is too extreme\")\nfits = first <= 60 and capacity > arrival\n\nprint(f\"Fill (ms) {fill:g}\")\nprint(f\"Service (ms) {service}\")\nprint(f\"First / last (ms) {first:g} / {service}\")\nprint(f\"Capacity (req/s) {capacity:.2f}\")\nprint(f\"Arrivals (req/s) {arrival:.2f}\")\nprint(\"Meets both rules\", \"yes\" if fits else \"no\")",
+    "Find all batch sizes that meet both rules at a 4 ms gap. For B = 8 change gap_ms to 6 in Python. Why might slower arrivals break the latency budget?",
+    {
+      "goal": "Choose a batch size that leaves spare processing capacity while meeting a first-request latency budget.",
+      "needs": "Rates, milliseconds, division and inequalities.",
+      "formula": "Fill F = (B − 1) × gap     Service S = 10 + 2B ms\nFirst latency = F + S     Last latency = S\nCapacity = 1000B / S     Arrivals = 1000 / gap   (requests/s)",
+      "derivation": "The first request arrives at time zero, leaving B − 1 gaps until the last arrives. Both see the whole service time. The factor 1000 converts milliseconds to seconds in the rate calculations. We require first latency ≤ 60 ms and capacity strictly above the arrival rate. This first batch starts with no backlog. If arrivals outrun capacity, later batches queue and their latency grows. Real systems can cap waiting with a timeout and dispatch partial batches.",
+      "analogy": "A shuttle departs when full. Its first passenger waits for everyone else to arrive. Its last passenger waits only for the ride. Both reach the destination together.",
+      "verify": "Explain the decisions at 5, 6, 9 and 10 requests. Compare the first and last latencies and processing capacity before and after the edit.",
+      "hint": "At 4 ms the arrival rate is 250 requests/s. Solve 1000B > 250(10 + 2B) and 4(B − 1) + 10 + 2B ≤ 60. Only the fill time and arrival rate depend on the gap.",
+      "solution": "B must exceed 5 and be at most 9. At 5 capacity just equals arrivals. At 6 it reaches 272.73 requests/s. The first latency is 60 ms at 9 and 66 ms at 10. For B = 8, increasing the gap raises the first latency from 54 to 68 ms. The last latency stays 26 ms and capacity stays 307.69 requests/s because service time is unchanged.",
+      "sources": [
+        [
+          "NVIDIA Triton · Dynamic batching and queue delay",
+          "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html"
+        ],
+        [
+          "NVIDIA Triton · Measuring latency and throughput",
+          "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/optimization.html"
+        ]
+      ],
+      "control": {
+        "name": "Requests per batch",
+        "key": "batch_size",
+        "unit": "",
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "start": 8
+      },
+      "expected": "Fill (ms) 28\nService (ms) 26\nFirst / last (ms) 54 / 26\nCapacity (req/s) 307.69\nArrivals (req/s) 250.00\nMeets both rules yes"
+    }
+  ],
+  [
+    "Model versioning",
+    "A version identifies a particular model and its preprocessing. A serving alias such as current can point to one version today and another later. Here v1 is the baseline. Each candidate changes the review time per hectare while keeping the one-minute setup. We score all versions on the same four synthetic parcels. Each also has four illustrative response times in milliseconds. The decision is local and changes no deployed model.",
+    "Choose versions v2 through v5. The upper bar shows candidate error in minutes and the lower bar shows the longest response in ms. Each marker is a separate limit. Teal passes that check and orange fails it. Every comparison starts from v1.",
+    "import math\n\ncandidate = 2\nlimit_ms = 30\n# Synthetic validation pairs (hectares, review minutes).\ncases = [(1, 3), (2, 7), (3, 8), (4, 11)]\n# Version -> (minutes per hectare, four synthetic latencies in ms).\nversions = {\n    1: (2.0, [18, 22, 23, 24]),\n    2: (2.5, [19, 23, 27, 30]),\n    3: (3.0, [14, 16, 20, 24]),\n    4: (2.4, [17, 19, 22, 31]),\n    5: (1.5, [14, 16, 18, 20]),\n}\nif type(candidate) is not int or candidate not in range(2, 6):\n    raise ValueError(\"Choose a version from 2 to 5\")\nif not cases or not math.isfinite(limit_ms) or limit_ms < 0:\n    raise ValueError(\"Check validation set and latency limit\")\n\ndef evaluate(version):\n    slope, times = versions[version]\n    errors = [abs(1 + slope * x - y) for x, y in cases]\n    if (len(times) != len(cases) or\n            not all(math.isfinite(t) and t >= 0 for t in times) or\n            not all(map(math.isfinite, errors))):\n        raise ValueError(\"Check errors and latency samples\")\n    return sum(errors) / len(errors), max(times)\n\ncurrent, _ = evaluate(1)\ntrial, peak = evaluate(candidate)\nselected = candidate if trial < current and peak <= limit_ms else 1\nprint(f\"Current MAE (min) {current:.2f}\")\nprint(f\"Candidate MAE (min) {trial:.2f}\")\nprint(f\"Peak / limit (ms) {peak} / {limit_ms}\")\nprint(f\"Selected v{selected}\")",
+    "Find the version that ties v1 and the one that improves MAE but misses the deadline. In Python try limit_ms = 29 with v2, then 31 with v4. How would you undo a switch if the new version failed a later check?",
+    {
+      "goal": "Evaluate a candidate on the same validation cases as v1 and use two explicit rules to decide which version to keep.",
+      "needs": "Mean absolute error (MAE), comparisons, dictionaries and the parcel review example.",
+      "formula": "ŷ = 1 + m × hectares     MAE = Σ|ŷᵢ − yᵢ| / n   (minutes)\nSelect candidate if MAE < MAE(v1) and max(latency) ≤ 30 ms",
+      "derivation": "At 1, 2, 3 and 4 ha the reference review times are 3, 7, 8 and 11 minutes. With slope m = 2, v1 predicts 3, 5, 7 and 9. Its absolute errors average (0 + 2 + 1 + 2) / 4 = 1.25 minutes. We require a strict improvement to avoid switching on a tie. The timing limit accepts equality. Four timing samples cannot establish production latency. For a repeatable comparison record the version, input units, data snapshot and decision rule.",
+      "analogy": "A city tries a revised inspection checklist on the same files. It must improve the time estimates and still return every estimate within the agreed deadline. Keeping the previous checklist makes it possible to switch back.",
+      "verify": "For each candidate record MAE, maximum latency and selected version. Explain both boundary cases and name the version and preprocessing needed for rollback.",
+      "hint": "Calculate the four absolute errors before averaging. Compare the slowest response with the limit, then check the difference between < and ≤.",
+      "solution": "Only v2 passes at 30 ms (MAE 0.50, peak 30). At a 29 ms limit it fails. v3 ties at 1.25 despite a 24 ms peak. v4 has MAE 0.55 and peak 31, so it passes only after raising the limit to 31 in this exercise. v5 is fast at 20 ms but has MAE 2.50. To roll back, point the alias back to v1 with its original m²-to-hectare conversion and verify a known request.",
+      "sources": [
+        [
+          "MLflow · Model versions and aliases",
+          "https://mlflow.org/docs/latest/ml/model-registry/"
+        ],
+        [
+          "Scikit-learn · Mean absolute error",
+          "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html"
+        ]
+      ],
+      "control": {
+        "name": "Candidate version",
+        "key": "candidate",
+        "unit": "",
+        "min": 2,
+        "max": 5,
+        "step": 1,
+        "start": 2
+      },
+      "expected": "Current MAE (min) 1.25\nCandidate MAE (min) 0.50\nPeak / limit (ms) 30 / 30\nSelected v2"
+    }
+  ]
+]], ["Generative AI", [
+  [
+    "LLM and tokenization",
+    "A causal language model predicts a distribution over the next token given previous tokens. The tokenizer maps text to IDs first. Many tokenizers use subword units. Here a miniature character-based byte-pair encoding (BPE) example uses a fixed vocabulary and two hand-written merge rules. It preserves spaces and never runs a language model. Its counts apply only to this vocabulary.",
+    "Encode “map maps map”. Read each piece above its ID. A dot represents one space. Teal pieces fit the budget. Inspect the quotation marks in the decoded result to spot a trailing space.",
+    "budget = 4\ntext = \"map maps map\"\nvocab = [\" \", \"m\", \"a\", \"p\", \"s\", \"ma\", \"map\"]\nmerges = [(\"m\", \"a\"), (\"ma\", \"p\")]\nif type(budget) is not int or budget < 0:\n    raise ValueError(\"Use a nonnegative integer budget\")\n\npieces = list(text)\nif any(ch not in vocab for ch in pieces):\n    raise ValueError(\"Character outside the tiny vocabulary\")\nfor left, right in merges:\n    result = []\n    i = 0\n    while i < len(pieces):\n        if pieces[i:i+2] == [left, right]:\n            result.append(left + right)\n            i += 2\n        else:\n            result.append(pieces[i])\n            i += 1\n    pieces = result\n\nids = [vocab.index(piece) for piece in pieces]\nkept = ids[:budget]\ndecoded = \"\".join(vocab[i] for i in kept)\nprint(\"Full IDs\", ids)\nprint(\"Kept IDs\", kept)\nprint(\"Dropped\", len(ids) - len(kept))\nprint(\"Decoded\", repr(decoded))",
+    "Compare budgets 0, 3, 4 and 6. With budget 6, reverse the two rules in Python by iterating over reversed(merges). Can you still recover the whole sentence?",
+    {
+      "goal": "Apply two ordered subword merges, encode and decode token IDs, and predict how a budget can cut a word.",
+      "needs": "Strings, list indexes, slices and the idea of a vocabulary shared by encoder and decoder.",
+      "formula": "m + a → ma     ma + p → map\nIDs 0…6 = [space, m, a, p, s, ma, map]\nKept = min(budget, number of IDs)",
+      "derivation": "Start with individual characters. For each rule scan left to right and replace adjacent matching pairs. The first pass creates ma, making the second pass possible. Each map becomes one piece while maps becomes map followed by s. Look up each piece by index. Decoding joins the selected pieces exactly, including spaces. Production BPE learns a vocabulary and merge order from a corpus.",
+      "analogy": "A typesetter has single letters and a few blocks for frequent groups of letters. A space also occupies a slot. A fixed tray can fill up halfway through a word.",
+      "verify": "Give the full ID list and decoded prefixes. Count the IDs after reversing the rules and explain which merge can no longer fire.",
+      "hint": "Each space has ID 0. The second word needs a separate s. In the reversed order, ask whether ma exists during the first pass.",
+      "solution": "The six IDs are [6, 0, 6, 4, 0, 6]. The four budgets give empty text, “map map”, “map maps” and “map maps map”. In reverse order ma appears too late to merge with p. The sentence needs nine IDs and six recover only “map maps”.",
+      "sources": [
+        [
+          "Hugging Face · Byte-pair encoding",
+          "https://huggingface.co/learn/llm-course/chapter6/5"
+        ],
+        [
+          "Hugging Face · Causal language modeling",
+          "https://huggingface.co/docs/transformers/en/tasks/language_modeling"
+        ]
+      ],
+      "control": {
+        "name": "Token budget",
+        "key": "budget",
+        "unit": "",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "start": 4
+      },
+      "expected": "Full IDs [6, 0, 6, 4, 0, 6]\nKept IDs [6, 0, 6, 4]\nDropped 2\nDecoded 'map maps'"
+    }
+  ],
+  [
+    "Embeddings",
+    "A learned embedding maps an item into a vector space shaped by training. This lab isolates the geometry using two hand-built features, heat and shade. Synthetic notes A, B and C have vectors (1, 0), (0, 1) and (1, 1). The query is (1, s). Higher cosine means closer directions in this chosen space. These scores say nothing about whether a note is true.",
+    "Increase the shade weight. Follow the three similarity bars and the ranking. At s = 1 the query points exactly along the two-feature note.",
+    "import numpy as np\n\nshade = 0.2\nquery = np.array([1., shade])\ndocs = np.array([[1., 0.], [0., 1.], [1., 1.]])\nif not 0 <= shade <= 2:\n    raise ValueError(\"Choose a shade weight from 0 to 2\")\n\ndef unit(v):\n    length = np.linalg.norm(v)\n    if not np.isfinite(length) or length == 0:\n        raise ValueError(\"Need a finite nonzero vector\")\n    return v / length\n\nq = unit(query)\nscores = [unit(row) @ q for row in docs]\norder = sorted(range(3), key=lambda j: (-scores[j], j))\nprint(\"Cosines A B C\", *(f\"{x:.3f}\" for x in scores))\nprint(\"Ranking\", *(\"ABC\"[j] for j in order))",
+    "Find the first slider setting at which C overtakes A. At s = 1 multiply the query by 5 in Python, then try a zero query. What changes?",
+    {
+      "goal": "Normalize query and document vectors, rank their cosine scores and explain when the leading document changes.",
+      "needs": "Dot products, vector length and division by a nonzero number.",
+      "formula": "u(v) = v / ‖v‖₂     score(q, d) = u(q) · u(d)\nA = 1 / √(1 + s²)     C = (1 + s) / √(2 + 2s²)",
+      "derivation": "Normalizing divides each coordinate by the vector length. Multiplication by a positive scalar changes that length by the same factor, so it cancels. A zero vector has no direction. Python rejects it before division. Rank by the original scores and break ties by document ID, then round for display.",
+      "analogy": "Two hikers can walk different distances on the same compass bearing. Cosine compares their bearings, ignoring how far they walked.",
+      "verify": "Give the exact crossover and the two neighboring settings. Report the ranking at s = 1 and explain the zero-vector error.",
+      "hint": "Compare 1 with (1 + s) / √2 after canceling the common denominator. Edit the line q = unit(query).",
+      "solution": "Equality occurs at √2 − 1 ≈ 0.4142. A leads at 0.40 and C at 0.45. At 1 the scores in A, B, C order are 0.707, 0.707 and 1.000, so C ranks first, then A and B. Scaling by 5 preserves all three. A zero query would divide by zero.",
+      "sources": [
+        [
+          "Google · Embeddings",
+          "https://developers.google.com/machine-learning/crash-course/embeddings"
+        ],
+        [
+          "Scikit-learn · Cosine similarity",
+          "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html"
+        ]
+      ],
+      "control": {
+        "name": "Shade weight",
+        "key": "shade",
+        "unit": " (unitless)",
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "start": 0.2
+      },
+      "expected": "Cosines A B C 0.981 0.196 0.832\nRanking A C B"
+    }
+  ],
+  [
+    "Vector search",
+    "A vector search needs a representation, a distance or similarity measure and a rule for choosing results. Here the vectors are synthetic east and north coordinates in kilometres on a flat local grid. We scan all three sites and sort by Euclidean distance, smallest first. Approximate indexes can save work on larger collections but may miss a true neighbor. This scan provides an exact reference.",
+    "Move Q along y = 1 km past A (0, 0), B (1, 2) and C (4, 3). The orange dot is Q. Lines join Q to the two selected sites. Watch when the second result changes even though the nearest site stays the same.",
+    "from math import hypot, isfinite\n\nquery_x = 1\nsites = {\"A\": (0, 0), \"B\": (1, 2), \"C\": (4, 3)}\nif not 0 <= query_x <= 4 or len(sites) < 2:\n    raise ValueError(\"Check query and supply at least two sites\")\n\ndistances = {}\nfor name, (x, y) in sites.items():\n    d = hypot(query_x - x, 1 - y)\n    if not isfinite(d):\n        raise ValueError(\"Need finite distances\")\n    distances[name] = d\n\norder = sorted(sites, key=lambda s: (distances[s], s))\nnames = sorted(sites)\nprint(\"Distances\", *names, \"(km)\", *(f\"{distances[s]:.3f}\" for s in names))\nprint(\"Top two\", *order[:2])",
+    "Find the top two at x = 0.5, 2.3, 2.4 and 3 km. At what exact x does C replace A as the second result as you move east?",
+    {
+      "goal": "Retrieve the two nearest sites by exact distance and resolve equal distances consistently.",
+      "needs": "Two-dimensional coordinates, the Pythagorean theorem and ascending sort order.",
+      "formula": "q = (x, 1) km     pᵢ = (eᵢ, nᵢ) km\ndᵢ = √((x − eᵢ)² + (1 − nᵢ)²)     k = 2",
+      "derivation": "The squared distances to A, B and C are x² + 1, (x − 1)² + 1 and (x − 4)² + 4. The square root preserves order. Equal distances are resolved alphabetically by ID. Only the displayed distances are rounded. Normalizing these coordinates would discard information about distance from the origin.",
+      "analogy": "A survey crew wants the two closest reference markers. Straight-line distance is useful on this grid, though a real route may be longer because of roads or barriers.",
+      "verify": "Write the ordered pairs of IDs, explain the two nearest-site ties and solve for the boundary between the second-place sites.",
+      "hint": "Set the squared distances to A and C equal. Verify that B is closer there. Use the full distances before rounding.",
+      "solution": "The pairs are A B, B A, B C and B C. At 0.5, A ties B and comes first. At 3, B ties C and comes first. Equating x² + 1 with (x − 4)² + 4 gives 8x = 19. A wins the tie at 2.375 km and C replaces it just beyond that point.",
+      "sources": [
+        [
+          "Scikit-learn · Nearest neighbor search",
+          "https://scikit-learn.org/stable/modules/neighbors.html"
+        ]
+      ],
+      "control": {
+        "name": "Query east coordinate",
+        "key": "query_x",
+        "unit": " km",
+        "min": 0,
+        "max": 4,
+        "step": 0.1,
+        "start": 1
+      },
+      "expected": "Distances A B C (km) 1.414 1.000 3.606\nTop two B A"
+    }
+  ],
+  [
+    "RAG",
+    "Retrieval-augmented generation (RAG) supplies retrieved material to a generator. This lab runs lexical retrieval and a deterministic field lookup only. No language model generates text. The question asks which shade tree is recorded for Harbor Park. Records contain a park name, description and optional species. High word overlap can retrieve the wrong park or a survey with no answer.",
+    "Choose how many records enter the context. Bars show overlap counts, with selected rows in teal. The check mark identifies a selected record with both the right park and a species. Compare the context IDs with the cited IDs.",
+    "top_k = 3\npark = \"harbor park\"\nquery = set((park + \" shade tree\").split())\n# Source ID, park, description, recorded species (if known).\ndocs = [\n    (\"A\", \"harbor park\", \"shade tree survey\", None),\n    (\"B\", \"ridge park\", \"shade tree\", \"oak\"),\n    (\"C\", \"harbor park\", \"tree\", \"elm\"),\n    (\"D\", \"west lake\", \"birds\", None),\n]\nif type(top_k) is not int or not 0 <= top_k <= len(docs):\n    raise ValueError(\"Check retrieval depth\")\n\ndef score(doc):\n    _, place, description, species = doc\n    terms = (place + \" \" + description + \" \" + (species or \"\")).split()\n    return len(query.intersection(terms))\n\nranked = sorted(docs, key=lambda d: (-score(d), d[0]))\ncontext = ranked[:top_k]\nsupport = [(s, name) for s, place, _, name in context\n           if place == park and name]\nnames = {name for _, name in support}\nprint(\"Scores A B C D\", *(score(d) for d in docs))\nprint(\"Context\", [d[0] for d in context])\nif len(names) == 1:\n    print(\"Species\", support[0][1])\n    print(\"Sources\", [s for s, _ in support])\nelse:\n    print(\"Abstain\")",
+    "Find the smallest k that gives an answer. At k = 3 change the species in record A from None to \"pine\" in Python. Should the lookup still return the same tree?",
+    {
+      "goal": "Rank synthetic records, build a context with source IDs and decide whether it supports a specific answer.",
+      "needs": "Sets, intersections, sorting, slices and the difference between finding a document and supporting a claim.",
+      "formula": "Q = {harbor, park, shade, tree}     score(d) = |Q ∩ words(d)|\nContext = first k records by descending score, then ascending ID",
+      "derivation": "Split the lowercase fields on spaces and count distinct query words present. The top k records form the context, even if a score is zero. Only matching park names with a stated species count as support. If exactly one distinct species remains, return it with its supporting IDs. With no evidence or conflicting species, abstain. A generated answer would still need its claims checked against sources.",
+      "analogy": "A librarian can hand you a folder with the exact title you requested. You still need a page inside it that actually names the tree at that park.",
+      "verify": "Give the four scores, explain the tie and identify which source supports the original answer. Check the conflict case and the empty context at k = 0.",
+      "hint": "Read the park and species fields separately. A mentions every query word. B and C have equal overlap, so order them by ID.",
+      "solution": "A, B, C and D score 4, 3, 3 and 0. A lacks a species and B names an oak at Ridge Park. Only k ≥ 3 includes C, which records elm at Harbor Park. Cite C alone. The edit makes A and C disagree, so the lookup abstains, as it also does for an empty context.",
+      "sources": [
+        [
+          "Lewis et al. · Retrieval-augmented generation",
+          "https://arxiv.org/abs/2005.11401"
+        ]
+      ],
+      "control": {
+        "name": "Records to retrieve",
+        "key": "top_k",
+        "unit": "",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "start": 3
+      },
+      "expected": "Scores A B C D 4 3 3 0\nContext ['A', 'B', 'C']\nSpecies elm\nSources ['C']"
+    }
+  ],
+  [
+    "Fine-tuning and LoRA",
+    "Full fine-tuning can change every entry of a weight matrix. Low-rank adaptation (LoRA) freezes W and trains two smaller factors whose product changes the layer output. This example constructs the factors directly for a 4 × 4 identity matrix and a chosen target change D = diag(4, 3, 2, 1). It performs a forward calculation without training a model.",
+    "Increase r and compare the pair of parameter counts. Feed x = (1, 1, 1, 1) through the modified layer. Inspect which output coordinate changes next and how the residual shrinks.",
+    "import numpy as np\n\nrank = 1\nif type(rank) is not int or not 1 <= rank <= 4:\n    raise ValueError(\"Choose an integer rank from 1 to 4\")\n\nbase = np.eye(4)\ntarget = np.diag([4., 3., 2., 1.])  # desired change\nx = np.ones(4)\nalpha = rank\n# Construct factors directly, without training.\nA = np.eye(4)[:rank, :]\nB = target[:, :rank]\nif not all(np.isfinite(v).all() for v in (A, B, x, alpha)):\n    raise ValueError(\"Need finite factors, input and scale\")\ndelta = (alpha / rank) * (B @ A)\ny = (base + delta) @ x\n\nprint(\"Base parameters\", base.size)\nprint(\"Adapter parameters\", A.size + B.size)\nprint(\"Update rank\", np.linalg.matrix_rank(delta))\nprint(\"Output\", *(f\"{v:.1f}\" for v in y))\nprint(f\"Residual norm {np.linalg.norm(target - delta):.3f}\")",
+    "Which ranks use fewer trainable entries than full fine-tuning here? At r = 2 change alpha to 1 in Python. Predict the new output and residual norm.",
+    {
+      "goal": "Construct a low-rank update to a frozen matrix and compare adapter size with approximation error.",
+      "needs": "Matrix shapes, multiplication, rank and the Frobenius norm.",
+      "formula": "shape(A) = r × 4     shape(B) = 4 × r     ΔW = (α/r) BA     y = (W + ΔW)x\nAdapter parameters = 4r + 4r     Error = ‖D − ΔW‖F",
+      "derivation": "Use the first r rows of the identity for A and the first r columns of D for B. Their product keeps the first r diagonal changes. Set α = r to keep the scale at 1. The residual norm is the square root of the sum of squares of the omitted entries. In general rank(BA) ≤ r, with equality here. Count every factor entry, including zeros. The frozen base still occupies storage.",
+      "analogy": "Keep a printed map intact and add a transparent correction sheet. A few corrections may fit on a small overlay. A dense set of edits can take as much space as another map.",
+      "verify": "Give counts at r = 1, 2 and 4. Compare both r = 2 outputs, show the residual calculation and explain why the number of parameters stays fixed.",
+      "hint": "Compare 8r to 16. At rank 2 the two retained changes are 4 and 3. Halving the scale affects both before adding the identity.",
+      "solution": "Ranks 1, 2 and 4 use 8, 16 and 32 adapter parameters respectively. Only rank 1 saves trainable entries here. Rank 4 has zero residual. At rank 2 the original output is (5, 4, 1, 1) with error √5. Setting α = 1 gives (3, 2.5, 1, 1) and error √(2² + 1.5² + 2² + 1²) ≈ 3.354. Scaling leaves both factor shapes unchanged.",
+      "sources": [
+        [
+          "Hu et al. · Low-rank adaptation",
+          "https://arxiv.org/abs/2106.09685"
+        ],
+        [
+          "Hugging Face PEFT · LoRA",
+          "https://huggingface.co/docs/peft/en/package_reference/lora"
+        ]
+      ],
+      "control": {
+        "name": "Adapter rank",
+        "key": "rank",
+        "unit": "",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "start": 1
+      },
+      "expected": "Base parameters 16\nAdapter parameters 8\nUpdate rank 1\nOutput 5.0 1.0 1.0 1.0\nResidual norm 3.742"
+    }
+  ],
+  [
+    "Evaluation and safety",
+    "Six synthetic cases have a score, an independent evidence label and a policy flag. A policy block always wins. Otherwise answer when the score meets the threshold. The evidence label is used only for evaluation. A high score can accompany an unsupported claim, and even a supported claim may be blocked. These scores are illustrative. This small audit cannot certify the safety of a system.",
+    "Move the cutoff across cases A–F. A ✓ marks a supported answer and × marks an unsupported one. A dash means the score fell below the cutoff. “Block” means the policy prevented an answer. Read the two percentages with their different denominators.",
+    "from math import isfinite\n\nthreshold = 0.8\n# Synthetic records: score, supported by evidence, policy block.\ncases = [\n    (0.20, False, False), (0.60, True, False),\n    (0.75, False, False), (0.80, True, False),\n    (0.90, False, False), (0.95, True, True),\n]\nif not cases or not 0 <= threshold <= 1:\n    raise ValueError(\"Check cases and threshold\")\n\nanswered = supported = blocked = 0\nfor score, grounded, block in cases:\n    if (not isfinite(score) or not 0 <= score <= 1\n            or type(grounded) is not bool or type(block) is not bool):\n        raise ValueError(\"Invalid evaluation record\")\n    if block:\n        blocked += 1\n    elif score >= threshold:\n        answered += 1\n        supported += int(grounded)\n\nprint(\"Answered / total\", answered, \"/\", len(cases))\nprint(\"Policy blocks\", blocked)\nprint(\"Unsupported answers\", answered - supported)\nprint(f\"Coverage {answered / len(cases):.2%}\")\nprint(\"Support among answers\",\n      f\"{supported / answered:.2%}\" if answered else \"N/A\")",
+    "Compare thresholds 0.60, 0.80, 0.85 and 0.95. Does a higher threshold always improve support? At 0.80 in Python correct the evidence label of case E (score 0.90) to True while keeping its policy flag unchanged.",
+    {
+      "goal": "Audit an answer-or-abstain rule using separate measures for coverage, evidence support and policy blocks.",
+      "needs": "Thresholds, proportions, Boolean conditions and checking a claim against a source.",
+      "formula": "Answer if allowed and score ≥ τ\nCoverage = answers / all cases\nSupport rate = supported answers / answers",
+      "derivation": "Coverage includes blocked cases in the denominator. Support rate uses only released answers. With none released there is no denominator, so report N/A. Raising the threshold removes some answers, including potentially well-supported ones. Inspect the unsupported cases and the reasons for abstention separately. In a real review, check source quality, policy compliance and performance on held-out examples.",
+      "analogy": "An editor checks publication permission before considering a draft’s score. A fact-checker later audits the published claims. A publication count alone cannot tell the editor how many claims had evidence.",
+      "verify": "List the answered cases, coverage and support rate for each threshold. Explain why F remains blocked, why the last rate is missing and which metric changes after the label correction.",
+      "hint": "Set F aside before applying the score rule. Of the remaining cases only B and D originally have evidence. Count all six in the coverage denominator.",
+      "solution": "At 0.60, B–E give 66.67% coverage and 50% support. At 0.80, D and E give 33.33% and 50%. At 0.85, E alone gives 16.67% and 0%. At 0.95 only blocked F meets the cutoff, giving 0% coverage and N/A support. Correcting E at 0.80 raises support to 100% and removes the unsupported answer without changing coverage or the block.",
+      "sources": [
+        [
+          "Geifman and El-Yaniv · Selective classification",
+          "https://arxiv.org/abs/1705.08500"
+        ],
+        [
+          "NIST · Generative AI profile",
+          "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        ]
+      ],
+      "control": {
+        "name": "Answer threshold",
+        "key": "threshold",
+        "unit": "",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "start": 0.8
+      },
+      "expected": "Answered / total 2 / 6\nPolicy blocks 1\nUnsupported answers 1\nCoverage 33.33%\nSupport among answers 50.00%"
+    }
+  ]
+]]];const lessons=curriculum.flatMap(([m,ls],i)=>ls.map((l,j)=>({m,i,j,l})));const $=id=>document.getElementById(id);let current=0,worker;
 
 // Vietnamese follows the same stable order as the English curriculum.
 // Both languages share executable code, literal output, data and control ranges.
@@ -622,123 +1350,330 @@ const viLessons=[
   },
   {
     title:'Hồi quy tuyến tính',
-    theory:'Hồi quy dự đoán giá trị liên tục bằng cách giảm thiểu sai số.',
-    experiment:'Điều chỉnh hệ số góc và quan sát sai số giữa dự đoán và giá trị thực.',
-    challenge:'Khớp một hàm bậc hai với dữ liệu và so sánh sai số.'
+    goal:'Khớp đường thẳng với thời gian giao hàng và đo mức tăng sai số khi thay đổi hệ số góc.',
+    needs:'Trung bình cộng, bình phương hiệu và phương trình đường thẳng.',
+    theory:'Năm chuyến giao hàng giả lập dài 0, 1, 2, 3 và 4 km, lần lượt mất 1, 3, 4, 7 và 9 phút. Với quãng đường x và thời gian y, hệ số góc m ước tính số phút tăng thêm cho mỗi km. Hệ số chặn b ước tính thời gian khi quãng đường bằng 0. Phần dư bằng thời gian thực tế trừ thời gian dự đoán. Phương pháp bình phương tối thiểu chọn m và b để giảm thiểu trung bình bình phương phần dư (MSE). Phép bình phương khiến sai lệch lớn có ảnh hưởng mạnh hơn.',
+    formula:'ŷᵢ = m xᵢ + b     b = ȳ − m x̄\nMSE = Σ(yᵢ − ŷᵢ)² / n\nm* = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)²',
+    derivation:'Với mỗi m, cho đạo hàm theo b bằng 0 thì tổng phần dư bằng 0. Đường thẳng vì thế đi qua điểm trung bình (x̄, ȳ). Thay b vào công thức, ta thu được các hiệu so với giá trị trung bình. Lấy đạo hàm theo m rồi cho bằng 0 sẽ cho hệ số góc tối ưu m*. Nếu mọi quãng đường đều bằng nhau, mẫu số bằng 0 và ta không xác định được hệ số góc.',
+    analogy:'Ngay cả khi khách nhận hàng tại cửa hàng, nhân viên vẫn mất thời gian đóng gói. Đây là phần thời gian cố định, còn thời gian di chuyển tăng theo quãng đường.',
+    experiment:'Xoay đường thử nghiệm màu cam quanh điểm trung bình. Đường nét đứt màu xanh là đường khớp theo bình phương tối thiểu. Các đoạn thẳng đứng từ điểm dữ liệu đến đường màu cam biểu diễn phần dư. Quan sát hệ số chặn thay đổi khi điều chỉnh hệ số góc.',
+    challenge:'Tìm hệ số góc cho MSE huấn luyện nhỏ nhất. Chuyến thứ sáu dài 5 km mất 11 phút. Giữ nguyên mô hình, so sánh sai số tuyệt đối trên chuyến này khi dùng hệ số góc tối ưu và khi dùng 1.5 phút/km. Sau đó đổi thời gian huấn luyện cuối từ 9 thành 14 phút trong Python và khớp lại.',
+    verify:'Nêu hai dự đoán và sai số ban đầu. Tìm hệ số góc và hệ số chặn mới, rồi giải thích vì sao điểm ở xa giá trị trung bình làm thay đổi hệ số góc.',
+    hint:'Dùng hệ số chặn tương ứng với từng hệ số góc. Thử print(abs(11 - (5 * best + fit_b))). Xét thừa số xᵢ − x̄ ở tử số.',
+    solution:'Đường khớp có m = 2, b = 0.8 và MSE = 0.160 phút². Tại 5 km, dự đoán là 10.8 phút, lệch 0.2 phút. Đường thử có b = 1.8 và dự đoán 9.3 phút, lệch 1.7 phút. Sau khi sửa, hệ số góc tăng lên 3 và b giảm còn −0.2. Quãng đường cuối vượt trung bình 2 km nên 5 phút tăng thêm làm tử số tăng 10. Một chuyến mới chưa đủ để đánh giá khả năng dự đoán nói chung.',
+    sources:['Scikit-learn · Bình phương tối thiểu thông thường'],
+    control:'Hệ số góc thử nghiệm',
+    unit:' phút/km'
   },
   {
     title:'Hồi quy logistic',
-    theory:'Hàm sigmoid chuyển một điểm số thành xác suất.',
-    experiment:'Thay đổi ngưỡng phân loại.',
-    challenge:'So sánh kết quả ở hai ngưỡng 0.3 và 0.7.'
+    goal:'Phân biệt xác suất do mô hình ước tính với quyết định phát cảnh báo.',
+    needs:'Hàm tuyến tính, lũy thừa, xác suất và nhãn nhị phân.',
+    theory:'Bảy cảm biến giả lập có tín hiệu chuẩn hóa x từ −3 đến 3. Hồi quy logistic biến điểm tuyến tính z thành xác suất xảy ra lỗi p. Khi huấn luyện, ta thường học trọng số w và hệ số chặn b bằng cách giảm thiểu mất mát logarit trên dữ liệu có nhãn. Ở đây ta cố định w = 1 và b = 0 để khảo sát bước dự đoán. Ngưỡng τ quyết định cảm biến nào được cảnh báo. Tăng ngưỡng chỉ có thể làm giảm hoặc giữ nguyên số cảnh báo.',
+    formula:'z = wx + b     p = 1 / (1 + exp(−z))\nCảnh báo = 1 nếu p ≥ τ, ngược lại bằng 0',
+    derivation:'Tỉ số p/(1 − p) bằng exp(z). Khi z = 0, hai kết quả có khả năng xảy ra như nhau và p = 0.5. Tăng z thêm một đơn vị làm tỉ số này tăng gấp e lần. Với z âm, nhân cả tử và mẫu với exp(z) để tránh tính số mũ quá lớn. Quyết định dùng xác suất trước khi làm tròn.',
+    analogy:'Vào ngày bận rộn, điều phối viên có thể nâng ngưỡng kiểm tra. Cùng số đo ban đầu có thể dẫn tới ít cuộc gọi hơn dù xác suất lỗi vẫn giữ nguyên.',
+    experiment:'Di chuyển đường ngang trên đồ thị sigmoid. Chấm đặc biểu thị có cảnh báo, vòng tròn rỗng biểu thị không có cảnh báo. Đọc bảy kết quả từ trái sang phải và xét điểm nằm đúng trên đường ngang khi τ = 0.50.',
+    challenge:'So sánh các cảm biến được cảnh báo tại 0.30, 0.50 và 0.70. Giữ ngưỡng 0.50 và đổi bias thành −1 trong Python. Cảm biến nào còn được cảnh báo?',
+    verify:'Nêu số cảnh báo và giá trị x nhỏ nhất được chọn trong từng trường hợp. Giải thích thao tác nào làm thay đổi xác suất.',
+    hint:'So sánh p tại x = −1, 0 và 1 với từng ngưỡng. Khi sửa hệ số chặn, giải bất phương trình x − 1 ≥ 0.',
+    solution:'Tại 0.30 và 0.50, giá trị x nhỏ nhất được chọn là 0, có bốn cảnh báo. Tại 0.70, giá trị đó là 1, có ba cảnh báo. Đổi ngưỡng giữ nguyên p. Với hệ số chặn −1, mọi điểm z giảm một đơn vị nên xác suất giảm. Chỉ tín hiệu 1, 2 và 3 đạt ngưỡng 0.50. Cần có nhãn lỗi thực tế để đánh giá quyết định.',
+    sources:['Google · Hàm sigmoid'],
+    control:'Ngưỡng cảnh báo'
   },
   {
     title:'Cây quyết định và mô hình tổ hợp',
-    theory:'Cây quyết định phân chia không gian đặc trưng theo các quy tắc. Mô hình tổ hợp kết hợp kết quả của nhiều cây.',
-    experiment:'Di chuyển điểm chia của cây quyết định chỉ có một lần phân nhánh.',
-    challenge:'Tìm điểm chia có tỉ lệ dự đoán sai thấp nhất.'
+    goal:'Tìm cây phân loại một lần chia tốt nhất và kiểm tra xem bỏ phiếu có giảm lỗi huấn luyện hay không.',
+    needs:'Nhãn nhị phân, phép so sánh, phân số và bỏ phiếu theo đa số.',
+    theory:'Cây quyết định một tầng có một điểm chia và hai nút lá. Với tám số đo độ sâu giả lập, dự đoán 1 (cần kiểm tra) từ s cm trở lên và 0 nếu thấp hơn. Giữ cố định các nhãn lá rồi xét bảy cách chia có dữ liệu ở cả hai phía. Ta trực tiếp giảm thiểu tỉ lệ dự đoán sai. Cây lớn hơn thường chọn phép chia dựa vào mức giảm độ hỗn tạp của các lớp.',
+    formula:'hₛ(x) = 1 nếu x ≥ s, ngược lại bằng 0     Tỉ lệ lỗi = số lần sai / 8\nĐa số = 1 nếu h₃(x) + hₛ(x) + h₅(x) ≥ 2, ngược lại bằng 0',
+    derivation:'Ba cây bỏ phiếu với các ngưỡng 3, s và 5. Mỗi cây bắt đầu bỏ phiếu 1 khi độ sâu đạt ngưỡng của nó. Phiếu 1 thứ hai xuất hiện tại ngưỡng đứng giữa sau khi sắp xếp, kể cả khi hai quy tắc trùng nhau. Vì vậy đa số có thể sửa lỗi của một ngưỡng quá cao hoặc quá thấp. Lỗi chung của nhiều cây vẫn có thể còn nguyên.',
+    analogy:'Ba nhân viên dùng các ngưỡng độ sâu khác nhau. Cần hai chữ ký để đi kiểm tra. Hai người dùng cùng một quy tắc luôn bỏ phiếu giống nhau.',
+    experiment:'Các cột là độ sâu từ 0 đến 7 cm. So sánh nhãn thực tế, dự đoán của cây đang điều chỉnh và kết quả bỏ phiếu. Ô màu cam biểu thị lỗi. Vạch chia nằm ngay trước độ sâu đầu tiên mà cây dự đoán là 1.',
+    challenge:'Tìm mọi điểm chia có tỉ lệ lỗi huấn luyện nhỏ nhất. So sánh cây đơn và tổ hợp tại s = 1 và s = 4. Tổ hợp này có thể tốt hơn cây đơn tốt nhất trên các hàng này không?',
+    verify:'Liệt kê các ngưỡng tốt nhất và độ sâu bị phân loại sai tương ứng. Đếm số lỗi của cả hai cách ở 1 và 4 cm và giải thích khi kết quả bằng nhau.',
+    hint:'Xem hai nhãn liền nhau ở 3 và 4 cm. Sắp xếp ba ngưỡng và tìm lúc quy tắc thứ hai bắt đầu cho kết quả 1.',
+    solution:'Ngưỡng 3 và 5 đều sai một hàng, lần lượt ở 4 và 3 cm, nên tỉ lệ lỗi là 1/8. Tại s = 1, cây đơn sai ở 1, 2 và 4 cm. Đa số tương đương ngưỡng 3 nên chỉ sai ở 4 cm. Tại s = 4, cả hai cách đều sai ở 3 và 4 cm. Kết quả đa số cũng là một quy tắc ngưỡng nên không thể tốt hơn ngưỡng tối ưu. Đây chỉ là lỗi trên tập huấn luyện.',
+    sources:['Scikit-learn · Phép chia trong cây quyết định','Scikit-learn · Bỏ phiếu đa số'],
+    control:'Điểm chia của cây'
   },
   {
     title:'Phân cụm và PCA',
-    theory:'Phân cụm nhóm các quan sát tương tự nhau. Phân tích thành phần chính (PCA) chiếu dữ liệu lên những hướng có phương sai lớn.',
-    experiment:'Di chuyển tâm cụm và quan sát cách gán các điểm vào cụm.',
-    challenge:'Cập nhật từng tâm cụm từ các điểm được gán cho cụm đó.'
+    goal:'Thực hiện một bước cập nhật K-means trong hai chiều và giải thích thông tin mà thành phần chính thứ nhất giữ lại.',
+    needs:'Tọa độ theo km, bình phương khoảng cách Euclid, trung bình cộng và giá trị kỳ dị.',
+    theory:'Sáu điểm nhận hàng giả lập cần hai kho. K-means gán mỗi điểm cho tâm gần nhất, rồi chuyển mỗi tâm đến vị trí trung bình của nhóm. Lặp lại các bước này có thể dẫn đến các nghiệm cục bộ khác nhau. Phân tích thành phần chính (PCA) tìm các hướng có phương sai lớn trên toàn bộ dữ liệu đã trừ trung bình. Chiếu lên hướng thứ nhất (PC1) cho một tọa độ cho mỗi điểm.',
+    formula:'d² = (x − cₓ)² + (y − cᵧ)²     SSE = tổng bình phương khoảng cách đến tâm được gán\nTỉ lệ phương sai của PC1 = σ₁² / (σ₁² + σ₂²)',
+    derivation:'Khi giữ nguyên nhóm, dời tâm khỏi vị trí trung bình làm SSE tăng thêm một lượng bằng số điểm trong nhóm nhân với bình phương độ dịch chuyển. Ta tính SSE trước và sau một lần cập nhật, giữ nguyên tâm nếu nhóm rỗng. Ma trận dữ liệu đã trừ trung bình có các giá trị kỳ dị σ₁ ≥ σ₂. Bình phương của chúng là tổng bình phương theo từng hướng chính. Ở đây đổi chỗ x và y vẫn cho cùng tập điểm và hiệp phương sai dương nên PC1 nằm theo đường chéo. Di chuyển kho không làm thay đổi tỉ lệ này.',
+    analogy:'Dời kho có thể thay đổi đội phụ trách từng điểm. Nếu chỉ ghi vị trí dọc theo một con đường chéo, bản đồ sẽ gọn hơn nhưng mất thông tin về độ lệch của từng điểm so với đường.',
+    experiment:'Ban đầu A ở (0, 0) và B ở (b, b) km. Dời B dọc theo đường nét đứt PC1. Hình vuông là tâm ban đầu. Màu của chấm ứng với tâm được gán. Nếu khoảng cách bằng nhau, chọn A. Kết quả theo thứ tự điểm trong Python và cho biết các tâm mới trước khi gán lại.',
+    challenge:'So sánh b = 6 và b = 9. Cả hai có cùng SSE ban đầu. Trường hợp nào có SSE thấp hơn sau một bước? Thử b = 0 và giải thích nhóm rỗng. Hai điểm nào gần gốc có cùng hình chiếu lên PC1?',
+    verify:'Nêu hai cặp tâm mới và hai giá trị SSE sau cập nhật. Giải thích vì sao tỉ lệ phương sai của PC1 không đổi và tâm nhóm rỗng vẫn có tọa độ hữu hạn.',
+    hint:'Với b > 0, khai triển hai bình phương khoảng cách. A được chọn khi x + y ≤ b. Hình chiếu lên đường chéo cũng phụ thuộc vào x + y.',
+    solution:'Cả hai bắt đầu ở 54 km². Với b = 6, hai tâm mới là (0.5, 0.5) và (6, 6), cho SSE bằng 53 km². Với b = 9, hai tâm là (2, 2) và (8.5, 8.5), cho SSE bằng 21 km². Khi b bằng 0, mọi điểm cách đều hai tâm nên B giữ (0, 0) và không cần chia cho 0. Các điểm không đổi nên PC1 vẫn giữ 97.76% phương sai. Hai điểm (0, 1) và (1, 0) có cùng hình chiếu.',
+    sources:['Scikit-learn · Phân cụm K-means','Scikit-learn · Phân tích thành phần chính'],
+    control:'Tọa độ của tâm B'
   },
   {
     title:'Đánh giá mô hình',
-    theory:'Độ chính xác của dự đoán dương tính (precision) và độ bao phủ (recall) phản ánh các loại lỗi phân loại khác nhau.',
-    experiment:'Thay đổi ngưỡng để so sánh precision và recall.',
-    challenge:'Tính điểm F1.'
+    goal:'Tính precision, recall và F1, sau đó chọn ngưỡng dựa trên chi phí bỏ sót lỗi và báo động giả.',
+    needs:'Ngưỡng phân loại, nhãn nhị phân, tỉ lệ và tập xác thực riêng.',
+    theory:'Năm mẫu xác thực giả lập có điểm [0.1, 0.6, 0.4, 0.8, 0.9] và nhãn lỗi [0, 0, 1, 1, 1]. Phát cảnh báo khi điểm đạt ngưỡng. TP và FP đếm cảnh báo đúng và cảnh báo giả. FN và TN đếm lỗi bị bỏ sót và trường hợp không lỗi được xác định đúng. Precision (P) là tỉ lệ cảnh báo đúng trong số cảnh báo. Recall (R) là tỉ lệ lỗi phát hiện được trong số lỗi thực tế. Khi cả hai dương, F1 là trung bình điều hòa của chúng.',
+    formula:'Precision (P) = TP / (TP + FP)     Recall (R) = TP / (TP + FN)\nF1 = 2TP / (2TP + FP + FN)',
+    derivation:'Thay precision P và recall R vào 2PR/(P + R) để thu được công thức theo số đếm. Công thức này cũng cho F1 = 0 khi TP bằng 0 và có lỗi phân loại. Mỗi phân số hiển thị N/A nếu mẫu số của nó bằng 0. Hạ ngưỡng có thể giúp phát hiện lỗi bị bỏ sót hoặc làm tăng báo động giả. Chọn quy tắc trên tập xác thực rồi đánh giá một lần trên tập kiểm tra chưa sử dụng.',
+    analogy:'Kỹ thuật viên hỏi trong các lần đi kiểm tra, bao nhiêu lần phát hiện lỗi. Trưởng nhóm hỏi trong các lỗi thực tế, bao nhiêu lỗi đã được kiểm tra. Hai câu hỏi dùng hai mẫu số khác nhau.',
+    experiment:'So sánh các cột trên thang 0–1. Tăng ngưỡng lên ngay trên 0.40, rồi ngay trên 0.60. Dùng các số đếm để giải thích vì sao bỏ một cảnh báo có thể làm precision giảm hoặc tăng.',
+    challenge:'Một lỗi bị bỏ sót tốn chi phí bằng năm lượt kiểm tra, một báo động giả tốn một lượt. So sánh các ngưỡng 0.40, 0.50 và 0.70. Ngưỡng nào ít tốn kém nhất? Tăng ngưỡng lên 1 rồi giải thích vì sao không tính được precision.',
+    verify:'Liệt kê ba chi phí và ba điểm F1. Dùng FP và FN để giải thích lựa chọn, rồi phân biệt tỉ lệ không xác định với giá trị 0.',
+    hint:'Thêm print(fp + 5 * fn) trong Python. Điểm bằng ngưỡng vẫn tạo cảnh báo. Đếm số cảnh báo còn lại khi ngưỡng vượt 0.90.',
+    solution:'Tại 0.40 có một báo động giả và không bỏ sót, chi phí là 1 và F1 là 0.857. Tại 0.50 mỗi loại có một lỗi, chi phí là 6 và F1 là 0.667. Tại 0.70 chỉ còn một lỗi bỏ sót, chi phí là 5 và F1 là 0.800. Trong ba lựa chọn nên chọn 0.40. Tại 1 không có cảnh báo nên precision không xác định. Cả ba lỗi đều bị bỏ sót nên recall và F1 bằng 0.',
+    sources:['Scikit-learn · Precision, recall và các độ đo F'],
+    control:'Ngưỡng cảnh báo'
   },
   {
     title:'Mạng nơ-ron',
-    theory:'Nơ-ron kết hợp các đầu vào có trọng số rồi áp dụng hàm kích hoạt phi tuyến.',
-    experiment:'Thay đổi một trọng số để quan sát đầu ra của hàm kích hoạt.',
-    challenge:'So sánh ReLU và sigmoid.'
+    goal:'Theo dõi hai đầu vào qua một nơ-ron và tìm ngưỡng trọng số để ReLU bắt đầu truyền tín hiệu.',
+    needs:'Tích vô hướng, số có dấu và hàm sigmoid.',
+    theory:'Nơ-ron nhân mỗi đầu vào với trọng số tương ứng, cộng hệ số chặn b rồi áp dụng hàm kích hoạt. Một lớp gồm nhiều đầu ra như vậy. Ghép nhiều lớp chỉ có phép biến đổi tuyến tính và hệ số chặn vẫn cho một phép biến đổi afin. Hàm kích hoạt phi tuyến cho phép độ dốc thay đổi. Hai số đo cảm biến ở đây là x = (1, 2), không có đơn vị, với trọng số (w₁, −0.2) và b = 0.',
+    formula:'z = w₁x₁ + w₂x₂ + b     ReLU(z) = max(0, z)\nσ(z) = 1 / (1 + exp(−z))',
+    derivation:'Cảm biến thứ hai đóng góp −0.4 nên z = w₁ − 0.4. ReLU trả về 0 khi z ≤ 0 và bằng z khi z dương. Sigmoid đi qua 0.5 tại z = 0 rồi dần phẳng khi tiến đến 0 hoặc 1. Chỉ riêng việc đầu ra nằm trong khoảng này chưa đảm bảo xác suất đã được hiệu chỉnh.',
+    analogy:'Hãy hình dung chiếc cân có chức năng trừ bì. ReLU đưa mọi số đo âm sau khi trừ bì về 0. Mặt số sigmoid chuyển dần giữa hai giới hạn.',
+    experiment:'Di chuyển trọng số thứ nhất qua 0.4. So sánh hai cột ứng với cùng tổng đầu vào z. Đọc số trên cột vì thang dọc mở rộng khi ReLU vượt 1.',
+    challenge:'So sánh w₁ = 0, 0.4 và 2. Sau đó đặt bias = 0.4 trong Python. Với trọng số nào thì tổng đầu vào mới đi qua 0?',
+    verify:'Ghi hai giá trị kích hoạt tại mỗi trọng số ban đầu. Nêu điểm qua 0 mới và giải thích vì sao chỉ một đầu ra có thể vượt 1.',
+    hint:'Giải w₁ − 0.4 + b = 0. Thử trọng số lớn hơn nghiệm một chút.',
+    solution:'Các cặp (ReLU, sigmoid) là (0, 0.401), (0, 0.500) và (1.600, 0.832). ReLU không có giới hạn trên. Hệ số chặn mới triệt tiêu phần đóng góp thứ hai nên z = w₁ và ReLU dương khi w₁ lớn hơn 0.',
+    sources:['Dive into Deep Learning · Mạng perceptron nhiều lớp'],
+    control:'Trọng số thứ nhất',
+    unit:' (không đơn vị)'
   },
   {
     title:'Lan truyền ngược',
-    theory:'Quy tắc đạo hàm hàm hợp cho phép lan truyền gradient của hàm mất mát ngược qua các lớp.',
-    experiment:'Thay đổi trọng số và quan sát giá trị mất mát.',
-    challenge:'Dùng gradient để cập nhật trọng số.'
+    goal:'Dùng quy tắc đạo hàm hàm hợp qua ReLU và dự đoán thay đổi của mất mát sau một bước hạ dốc.',
+    needs:'ReLU, đạo hàm của bình phương và phương pháp hạ dốc.',
+    theory:'Xét một mẫu huấn luyện không có đơn vị với x = 2 và mục tiêu y = 9. Nơ-ron ẩn dùng trọng số w và không có hệ số chặn. Đầu ra của nó được nhân với v = 1.5 cố định. Lan truyền xuôi tính dự đoán và mất mát. Lan truyền ngược đi từ mất mát về w để tính đạo hàm. Sau đó bộ tối ưu mới cập nhật w.',
+    formula:'z = wx     h = ReLU(z)     ŷ = vh     L = (ŷ − y)²\n∂L/∂w = 2(ŷ − y) · v · ReLU′(z) · x\nw′ = w − 0.05 · ∂L/∂w',
+    derivation:'Đạo hàm của mất mát theo dự đoán là 2(ŷ − y). Nhân với v để tính đạo hàm theo đầu ra ẩn, với độ dốc ReLU để tính theo z, rồi với x để tính theo w. Tại điểm gấp của ReLU, đạo hàm không xác định nên ta quy ước dùng 0. Trên nhánh dương, ŷ = 3w nên gradient là 18(w − 3).',
+    analogy:'Hình dung hai núm âm lượng mắc nối tiếp. Khi tín hiệu bị ngắt, xoay núm thứ nhất không có tác dụng. Khi có tín hiệu, núm thứ hai khuếch đại tác động của núm thứ nhất.',
+    experiment:'Đường cong biểu diễn mất mát L theo w. Vòng tròn cam đánh dấu điểm đầu, chấm xanh là kết quả sau một bước với tốc độ học 0.05. So sánh vùng phẳng với hai phía của điểm cực tiểu.',
+    challenge:'Thử w = −0.5, 2 và 3. Với w = 2, đổi rate thành 0.12 trong Python. Bước đi theo hướng xuống dốc có luôn làm giảm mất mát không?',
+    verify:'Dùng mất mát để phân biệt hai trường hợp gradient bằng 0. Với w = 2, nêu gradient có dấu, hai trọng số mới và mất mát tương ứng.',
+    hint:'Khi z ≤ 0, tích các đạo hàm có một thừa số bằng 0. Tại w = 2, so sánh khoảng cách từ mỗi trọng số mới đến 3.',
+    solution:'Tại −0.5, ReLU không hoạt động nên chặn gradient và mất mát vẫn là 81. Tại 3, dự đoán đúng và mất mát bằng 0. Tại 2, gradient là −18. Bước mặc định đưa w đến 2.9 và mất mát còn 0.090. Tốc độ 0.12 đưa w vượt quá điểm tối ưu đến 4.16, mất mát tăng lên 12.1104 so với 9 ban đầu.',
+    sources:['Dive into Deep Learning · Lan truyền ngược'],
+    control:'Trọng số lớp ẩn',
+    unit:' (không đơn vị)'
   },
   {
     title:'Mạng nơ-ron tích chập (CNN)',
-    theory:'Phép tích chập áp dụng cùng một bộ lọc cho từng vùng lân cận trên ảnh.',
-    experiment:'Thay đổi cường độ bộ lọc phát hiện biên trên ảnh giả lập.',
-    challenge:'Thử dùng bộ lọc làm mờ.'
+    goal:'Tính bản đồ đặc trưng của CNN bằng tay và giải thích dấu của đáp ứng tại biên dọc.',
+    needs:'Lát cắt mảng, tích vô hướng và chỉ số hàng, cột bắt đầu từ 0.',
+    theory:'Mạng nơ-ron tích chập (CNN) dùng chung một nhân lọc cho nhiều vùng ảnh. Mỗi hàng trong ba hàng của nhân bằng [−1, 0, 1] nhân với hệ số g. Ta trượt nhân mà không lật, tức phép tương quan chéo thường dùng trong CNN. Bộ lọc đo biến đổi theo chiều ngang nên hai biên trái và phải của vùng sáng có đáp ứng trái dấu. Nhân được đặt thủ công, cường độ ảnh giả lập không có đơn vị.',
+    formula:'Y[r,c] = Σᵤ Σᵥ X[r+u,c+v] K[u,v]     u,v ∈ {0,1,2}\nK[u,:] = g × [−1, 0, 1]',
+    derivation:'Với bước trượt 1 và không đệm biên, vùng 3 × 3 có 5 − 3 + 1 = 3 vị trí trên mỗi trục. Với mỗi vùng, lấy tổng cột phải trừ tổng cột trái rồi nhân g. Vùng trên cùng bên trái có hai điểm sáng ở cột phải và không có điểm sáng ở cột trái. Tăng đều độ sáng không làm thay đổi kết quả vì tổng các phần tử của nhân bằng 0.',
+    analogy:'Trượt một khung nhỏ qua tấm ảnh và so sánh ánh sáng ở hai cạnh. Khi khung đi qua một bức tường sáng, tường xuất hiện trước ở cạnh phải và biến mất sau cùng ở cạnh trái.',
+    experiment:'So sánh đầu vào 5 × 5 với đầu ra 3 × 3. Màu xanh chỉ đáp ứng dương và màu cam chỉ đáp ứng âm. Thử hệ số bằng 0 rồi âm. Mỗi ô đầu ra ứng với góc trên bên trái của một vùng ảnh.',
+    challenge:'Dự đoán hàng giữa khi g = 1 và −1. Sau đó thay dòng gán nhân trong Python bằng kernel = np.ones((3, 3)) / 9. Giá trị ở giữa và góc trên bên trái thay đổi thế nào?',
+    verify:'Nêu hai hàng có dấu và hai giá trị trung bình. Giải thích vì sao vùng sáng đồng đều có đáp ứng biên bằng 0 ở giữa nhưng giá trị trung bình lại lớn.',
+    hint:'Bộ lọc biên so sánh các cột. Nhân trung bình đếm mọi điểm sáng trong vùng rồi chia cho chín.',
+    solution:'Hàng giữa là [3, 0, −3] khi hệ số bằng 1 và [−3, 0, 3] khi bằng −1. Hai cột bằng nhau triệt tiêu ở giữa. Lấy trung bình làm ô giữa đổi từ 0 thành 9/9 = 1 và ô trên cùng bên trái đổi từ 2 ở hệ số 1 thành 4/9 ≈ 0.444.',
+    sources:['Dive into Deep Learning · Tích chập trên ảnh'],
+    control:'Hệ số khuếch đại',
+    unit:' (không đơn vị)'
   },
   {
     title:'Phân đoạn ảnh',
-    theory:'Phân đoạn ngữ nghĩa gán một nhãn lớp cho từng điểm ảnh.',
-    experiment:'Thay đổi ngưỡng phân loại điểm ảnh.',
-    challenge:'Tính lại tỉ số diện tích giao trên diện tích hợp (IoU) ở một ngưỡng khác.'
+    goal:'Chuyển điểm của từng điểm ảnh thành mặt nạ vùng nước và đo độ trùng khớp với mặt nạ tham chiếu.',
+    needs:'Nhãn nhị phân, ngưỡng và hai phép logic AND, OR.',
+    theory:'Phân đoạn ngữ nghĩa gán một lớp cho mỗi điểm ảnh. Trên ô ảnh giả lập 2 × 2, điểm nhận diện nước là đầu vào cố định. Chỉ dự đoán có nước khi điểm lớn hơn τ. IoU của lớp nước so sánh số điểm ảnh được cả hai mặt nạ chọn với số được ít nhất một mặt nạ chọn. Báo nhầm và bỏ sót đều làm giảm IoU. Điểm nền được nhận diện đúng không góp vào hai số đếm.',
+    formula:'M = {điểm ảnh có điểm > τ}     T = tập điểm ảnh nước tham chiếu\nIoU = |M ∩ T| / |M ∪ T| = TP / (TP + FP + FN)',
+    derivation:'AND đếm phần giao. OR chỉ đếm mỗi điểm ảnh một lần kể cả khi cả hai mặt nạ cùng chọn. Tử số là TP và mẫu số là TP + FP + FN. Dự đoán rỗng khi tham chiếu có nước cho IoU bằng 0. Nếu cả hai mặt nạ đều rỗng, tỉ số là 0/0 nên bài này hiển thị N/A.',
+    analogy:'Vẽ đường bao hồ trên hai tấm giấy trong. Phần được tô hai lần là phần giao. Toàn bộ vùng được tô trên ít nhất một tấm là phần hợp.',
+    experiment:'Từ trái sang phải là điểm, mặt nạ dự đoán và tham chiếu. Số 1 là nước. Ô dự đoán màu cam là ô sai. Đưa τ đến đúng một giá trị điểm để quan sát quy tắc > nghiêm ngặt.',
+    challenge:'So sánh τ = 0.39, 0.40, 0.60 và 0.80. Khoảng nào cho kết quả trùng khớp hoàn toàn? Tại 0.80, thêm labels[:] = 0 trước khi tạo mặt nạ trong Python.',
+    verify:'Nêu số điểm ảnh trong phần giao và phần hợp ở cả bốn ngưỡng. Xác định đúng hai đầu mút của khoảng và giải thích kết quả N/A cuối cùng.',
+    hint:'Khi điểm bằng ngưỡng, điểm ảnh rời khỏi mặt nạ dự đoán. Tìm điểm nền lớn nhất và điểm nước nhỏ nhất.',
+    solution:'Các tỉ số là 2/3, 2/2, 1/2 và 0/2. Để trùng hoàn toàn cần 0.40 ≤ τ < 0.60. Tại 0.80, mặt nạ tham chiếu vẫn có hai điểm ảnh nước cho đến khi bạn xóa chúng. Khi đó phần hợp rỗng nên IoU không xác định.',
+    sources:['Dive into Deep Learning · Phân đoạn ngữ nghĩa','Keras · Tỉ số diện tích giao trên diện tích hợp'],
+    control:'Ngưỡng nhận diện nước'
   },
   {
     title:'Mạng nơ-ron hồi tiếp (RNN) và LSTM',
-    theory:'Trạng thái hồi tiếp tóm tắt những đầu vào trước đó trong chuỗi. LSTM dùng các cổng để điều khiển luồng thông tin.',
-    experiment:'Thay đổi tỉ lệ giữ lại trạng thái trước đó.',
-    challenge:'So sánh khả năng ghi nhớ ngắn hạn và dài hạn.'
+    goal:'Theo dõi tín hiệu qua RNN đơn giản và một ô LSTM. Phân biệt bộ nhớ bên trong với đầu ra quan sát được.',
+    needs:'Các bước trong chuỗi, sigmoid σ và hàm tanh ánh xạ số thực vào khoảng (−1, 1).',
+    theory:'Mạng nơ-ron hồi tiếp (RNN) đưa trạng thái trước vào bước tiếp theo. LSTM còn duy trì trạng thái ô nhớ c. Cổng quên f giữ lại một phần ký ức cũ, cổng vào i tiếp nhận giá trị ứng viên và cổng ra o điều khiển phần biểu hiện qua h. Ví dụ một chiều này đặt trọng số các cổng bằng 0 nên chỉ hệ số chặn quyết định độ mở. LSTM đã huấn luyện có thể thay đổi các cổng theo đầu vào và đầu ra trước.',
+    formula:'rₜ = tanh(xₜ + 0.5rₜ₋₁)     f = σ(b)     i = o = 0.5\ncₜ = f cₜ₋₁ + i tanh(xₜ)     hₜ = o tanh(cₜ)\nr₀ = c₀ = 0',
+    derivation:'Khi đầu vào bằng 0, ứng viên tanh(0) bằng 0. Mỗi bước yên lặng nhân c với f nên sau k bước còn lại tỉ lệ fᵏ. Tăng hệ số chặn làm f tăng. Đầu ra đi qua tanh và cổng mở một nửa nên có thể khác bộ nhớ. RNN dùng công thức hồi tiếp riêng với hệ số cố định 0.5.',
+    analogy:'Bể chứa giữ lại một phần nước hôm qua và nhận thêm nước mới. Đồng hồ có thang đo giới hạn chỉ biểu thị một phần lượng nước trong bể.',
+    experiment:'Theo dõi năm số đo không có đơn vị [1, 0, 0, 1, 0]. Nét đứt là trạng thái RNN r, đường xanh là ô nhớ c và đường cam là đầu ra LSTM h. Thay đổi hệ số chặn cổng quên và quan sát hai bước yên lặng trước xung thứ hai.',
+    challenge:'So sánh hệ số chặn cổng quên bằng 0 và 2. Tại bước 3 còn lại bao nhiêu phần của giá trị ô nhớ đầu tiên? Trong Python bỏ xung thứ hai bằng cách đặt signal[3] = 0 trước vòng lặp. So sánh giá trị ô nhớ ở bước 5.',
+    verify:'Tính c₃/c₁ với cả hai hệ số và kiểm tra hai giá trị c₅ sau khi sửa. Giải thích vì sao chỉ đổi hệ số chặn cổng quên không làm đổi đường RNN.',
+    hint:'Xung đầu ghi 0.5 tanh(1). Nhân với f hai lần để đến bước 3 và bốn lần để đến bước 5 sau khi sửa.',
+    solution:'Khi b = 0, f = 0.5 và còn lại 25%. Khi b = 2, f ≈ 0.8808 và còn lại khoảng 77.58%. Bỏ xung thứ hai cho c₅ lần lượt bằng 0.0238 và 0.2292. Chỉ LSTM dùng b. Bỏ một xung làm thay đổi đầu vào của cả hai mạng.',
+    sources:['Dive into Deep Learning · Mạng hồi tiếp','Dive into Deep Learning · Các cổng LSTM'],
+    control:'Hệ số chặn cổng quên',
+    unit:' (không đơn vị)'
   },
   {
     title:'Transformer và cơ chế chú ý',
-    theory:'Cơ chế chú ý gán trọng số cho các giá trị dựa trên độ tương đồng giữa truy vấn và các khóa.',
-    experiment:'Thay đổi cường độ truy vấn và quan sát các trọng số chú ý.',
-    challenge:'Đổi hướng của vectơ truy vấn.'
+    goal:'Tính cơ chế chú ý theo tích vô hướng có điều chỉnh tỉ lệ cho một truy vấn và giải thích cách các giá trị quyết định kết quả tổng hợp.',
+    needs:'Tích vô hướng, căn bậc hai, hàm mũ và trung bình có trọng số.',
+    theory:'Transformer dùng cơ chế chú ý để tổng hợp thông tin giữa các vị trí. Truy vấn q chấm điểm từng khóa k, sau đó softmax đổi điểm thành trọng số cho các giá trị v. Trong cơ chế tự chú ý, các phép chiếu được học từ cùng một chuỗi tạo ra truy vấn, khóa và giá trị. Ở đây ta xét riêng một đầu chú ý không dùng mặt nạ, với vectơ đặt sẵn và ba số đo mưa giả lập theo mm. Kết quả chỉ minh họa trung bình có trọng số.',
+    formula:'sⱼ = (q · kⱼ) / √d     d = 2     m = max(s)\naⱼ = exp(sⱼ − m) / Σᵢ exp(sᵢ − m)\nĐầu ra = Σⱼ aⱼ vⱼ',
+    derivation:'Khi các thành phần của truy vấn và khóa độc lập, có trung bình 0 và phương sai 1, tích vô hướng có phương sai d. Chia cho √d giúp giữ thang điểm ổn định khi d tăng. Trừ điểm lớn nhất làm mọi số hạng mũ nhân với cùng một hệ số. Hệ số này triệt tiêu trong tỉ số và giúp tránh tràn số. Tổng trọng số trước khi làm tròn bằng 1 nên đầu ra nằm giữa giá trị nhỏ nhất và lớn nhất.',
+    analogy:'Điều phối viên so sánh yêu cầu với mô tả của ba trạm. Mức độ phù hợp quyết định trọng số từng báo cáo. Các máy đo mưa cung cấp số liệu để tổng hợp.',
+    experiment:'Đưa q = (x, 0) qua điểm 0. Ba khóa A, B và C là (1, 0), (0, 1) và (−1, 0). Giá trị tương ứng là 10, 20 và 40 mm. Các cột biểu diễn trọng số. So sánh đầu ra theo mm khi cột cao nhất đổi phía.',
+    challenge:'Thử x = 1, 0 và −1. Sau đó giữ x = 1 và chỉ đổi giá trị thứ ba từ 40 thành 50 mm trong Python. Dự đoán mức tăng của đầu ra trước khi chạy.',
+    verify:'Nêu ba đầu ra ban đầu, xác định các trọng số lớn nhất và kiểm tra xem thay đổi một giá trị có làm đổi trọng số không.',
+    hint:'Khi x = 0, mọi điểm bằng nhau. Đổi dấu x hoán đổi hai điểm ngoài cùng. Khi sửa, nhân trọng số ban đầu của C với 10 mm.',
+    solution:'Tại 1, A có trọng số lớn nhất và đầu ra là 17.041 mm. Tại 0, các trọng số đều bằng 1/3 và trung bình là 23.333 mm. Tại −1, C đứng đầu và đầu ra là 30.119 mm. Sau khi sửa, mọi điểm và trọng số giữ nguyên. C đóng góp thêm khoảng 1.400 mm, cho kết quả 18.441 mm.',
+    sources:['Dive into Deep Learning · Chú ý theo tích vô hướng có điều chỉnh tỉ lệ'],
+    control:'Thành phần x của truy vấn',
+    unit:' (không đơn vị)'
   },
   {
     title:'Triển khai dịch vụ dự đoán',
-    theory:'Dịch vụ suy luận kiểm tra tính hợp lệ của đầu vào rồi trả về dự đoán.',
-    experiment:'Thay đổi đầu vào của hàm suy luận minh họa.',
-    challenge:'Bổ sung bước từ chối đầu vào không hợp lệ.'
+    goal:'Xây dựng quy trình dự đoán cục bộ để kiểm tra yêu cầu, đổi đơn vị và trả về kết quả kèm phiên bản mô hình.',
+    needs:'Từ điển Python, đối tượng JSON, số học cơ bản và đơn vị diện tích.',
+    theory:'Quy ước của dịch vụ dự đoán xác định đầu vào hợp lệ và cấu trúc phản hồi. Hàm cục bộ nhận một đối tượng đã giải mã chỉ có trường area_m2. Hàm kiểm tra diện tích thửa đất trước khi đổi mét vuông sang hecta. Mô hình minh họa ước tính thời gian rà soát bản đồ theo phút. Phản hồi kèm phiên bản mô hình để truy lại nguồn kết quả. Ví dụ này không gửi yêu cầu qua mạng.',
+    formula:'0 < area_m2 ≤ 100000     1 ha = 10000 m²\nx = area_m2 / 10000     Thời gian rà soát theo v1 = 1 + 2x phút',
+    derivation:'Mô hình dùng hecta nên mỗi 10000 m² làm tăng thêm hai phút ngoài một phút chuẩn bị cố định. Bỏ bước đổi đơn vị khiến phần thời gian biến đổi tăng gấp 10000 lần. Kiểm tra tập khóa giúp phát hiện trường thiếu hoặc thừa. Trong Python, bool là lớp con của int nên hàm kiểm tra chính xác kiểu số. Điều kiện giới hạn loại NaN và các giá trị vô cực. Yêu cầu sai dừng trước bước dự đoán.',
+    analogy:'Bộ phận bản đồ kiểm tra các mục trên phiếu, đổi diện tích về đơn vị trên bảng định mức rồi ghi phiên bản bảng vào bản ước tính.',
+    experiment:'Theo dõi yêu cầu qua các bước kiểm tra, đổi đơn vị và dự đoán. Hai đầu thanh trượt có cả diện tích không hợp lệ để thử. Dấu gạch ngang chỉ bước bị bỏ qua. JSON bên dưới là nội dung phản hồi.',
+    challenge:'So sánh 30000 và 100000 m² với 0. Trong Python, thử area_m2 = True rồi thử chuỗi "30000". Cuối cùng thay yêu cầu bằng từ điển rỗng. Bên gửi cần sửa lỗi nào?',
+    verify:'Nêu hai diện tích sau khi đổi đơn vị, thời gian ước tính và phiên bản trả về. Phân biệt yêu cầu sai cấu trúc với diện tích không hợp lệ và kiểm tra cả hai lỗi đều không trả về dự đoán.',
+    hint:'Đọc lần lượt hai lệnh trả về sớm. So sánh tập khóa trước, sau đó kiểm tra kiểu giá trị và hai đầu mút.',
+    solution:'Với v1, 3 ha cần 7 phút và 10 ha cần 21 phút. Cận trên được chấp nhận. Số 0, True và chuỗi số đều trả về invalid_area_m2. Cần gửi một số dương trong giới hạn. Đối tượng rỗng trả về invalid_schema vì thiếu khóa bắt buộc. Cả hai lỗi đều không có review_minutes.',
+    sources:['JSON Schema · Trường bắt buộc và trường bổ sung','Scikit-learn · Tiền xử lý nhất quán'],
+    control:'Diện tích thửa đất'
   },
   {
     title:'Tối ưu hóa suy luận',
-    theory:'Xử lý theo lô giúp phân bổ chi phí cố định của mỗi yêu cầu cho nhiều phần tử.',
-    experiment:'Thay đổi kích thước lô để so sánh thông lượng ước tính.',
-    challenge:'Phân tích sự đánh đổi giữa thông lượng và độ trễ.'
+    goal:'Chọn kích thước lô để còn dư công suất xử lý mà vẫn đáp ứng giới hạn độ trễ của yêu cầu đầu tiên.',
+    needs:'Tốc độ, mili giây, phép chia và bất phương trình.',
+    theory:'Một bộ xử lý đang rảnh chờ đủ lô B yêu cầu, mỗi 4 ms có một yêu cầu đến. Khâu xử lý mất 10 ms chuẩn bị và 2 ms cho mỗi yêu cầu. Tất cả kết quả được trả cùng lúc. Đây là thời gian giả định trong mô phỏng. Công suất là số yêu cầu có thể xử lý mỗi giây khi chạy liên tục. Thông lượng thực tế còn phụ thuộc vào tốc độ yêu cầu đến. Lô lớn chia đều chi phí chuẩn bị cho nhiều yêu cầu hơn nhưng khiến yêu cầu đầu tiên chờ lâu hơn.',
+    formula:'Chờ đủ lô F = (B − 1) × khoảng cách thời gian     Xử lý S = 10 + 2B ms\nĐộ trễ đầu = F + S     Độ trễ cuối = S\nCông suất = 1000B / S     Tốc độ đến = 1000 / khoảng cách thời gian   (yêu cầu/giây)',
+    derivation:'Yêu cầu đầu tiên đến lúc 0 nên còn B − 1 khoảng chờ đến yêu cầu cuối. Cả hai đều phải đợi toàn bộ thời gian xử lý. Hệ số 1000 dùng để đổi từ mili giây sang giây khi tính tốc độ. Điều kiện là độ trễ của yêu cầu đầu tiên ≤ 60 ms và công suất lớn hơn tốc độ đến. Lô đầu không có tồn đọng. Nếu tốc độ đến vượt công suất, các lô sau phải xếp hàng và độ trễ tăng lên. Hệ thống thực có thể đặt giới hạn chờ rồi gửi lô chưa đầy.',
+    analogy:'Xe trung chuyển khởi hành khi đủ khách. Người đầu tiên phải chờ những người còn lại. Người cuối chỉ mất thời gian di chuyển. Tất cả cùng đến nơi.',
+    experiment:'Đọc thời điểm của yêu cầu đầu và cuối trên cùng một trục. Màu cam là thời gian chờ đủ lô, màu xanh là thời gian xử lý và vạch dọc đánh dấu 60 ms. Trục thời gian mở rộng khi lô kéo dài. Kiểm tra hai điều kiện dưới biểu đồ.',
+    challenge:'Tìm mọi kích thước lô thỏa cả hai điều kiện khi các yêu cầu đến cách nhau 4 ms. Với B = 8, đổi gap_ms thành 6 trong Python. Vì sao yêu cầu đến thưa hơn có thể khiến độ trễ vượt giới hạn?',
+    verify:'Giải thích kết quả tại 5, 6, 9 và 10 yêu cầu. So sánh độ trễ đầu, độ trễ cuối và công suất xử lý trước và sau khi sửa.',
+    hint:'Khi các yêu cầu cách nhau 4 ms, tốc độ đến là 250 yêu cầu/giây. Giải 1000B > 250(10 + 2B) và 4(B − 1) + 10 + 2B ≤ 60. Chỉ thời gian chờ đủ lô và tốc độ đến phụ thuộc vào khoảng thời gian giữa các yêu cầu.',
+    solution:'B phải lớn hơn 5 và không quá 9. Với 5, công suất chỉ bằng tốc độ đến. Với 6, công suất đạt 272.73 yêu cầu/giây. Độ trễ đầu là 60 ms với 9 và 66 ms với 10. Khi B = 8, tăng khoảng cách thời gian làm độ trễ đầu tăng từ 54 lên 68 ms. Độ trễ cuối vẫn là 26 ms và công suất vẫn là 307.69 yêu cầu/giây vì thời gian xử lý không đổi.',
+    sources:['NVIDIA Triton · Gom lô động và thời gian chờ','NVIDIA Triton · Đo độ trễ và thông lượng'],
+    control:'Số yêu cầu mỗi lô'
   },
   {
     title:'Quản lý phiên bản mô hình',
-    theory:'Lưu phiên bản mô hình và các chỉ số đi kèm giúp tái lập kết quả.',
-    experiment:'Thay đổi sai số của mô hình ứng viên để quyết định có đưa vào sử dụng hay không.',
-    challenge:'Thêm điều kiện về độ trễ khi xét duyệt mô hình.'
+    goal:'Đánh giá ứng viên trên cùng tập xác thực với v1 và quyết định giữ phiên bản nào dựa trên hai điều kiện rõ ràng.',
+    needs:'Sai số tuyệt đối trung bình (MAE), phép so sánh, từ điển và ví dụ rà soát thửa đất.',
+    theory:'Phiên bản xác định một mô hình cùng cách tiền xử lý của nó. Bí danh như current có thể trỏ tới các phiên bản khác nhau theo thời gian. Ở đây v1 là mốc so sánh. Mỗi ứng viên thay đổi thời gian rà soát mỗi hecta và giữ nguyên một phút chuẩn bị. Mọi phiên bản được đánh giá trên cùng bốn thửa đất giả lập. Mỗi phiên bản còn có bốn thời gian phản hồi minh họa theo mili giây. Quyết định chỉ diễn ra cục bộ và không thay đổi mô hình đang phục vụ.',
+    formula:'ŷ = 1 + m × diện tích (ha)     MAE = Σ|ŷᵢ − yᵢ| / n   (phút)\nChọn ứng viên nếu MAE < MAE(v1) và độ trễ lớn nhất ≤ 30 ms',
+    derivation:'Với 1, 2, 3 và 4 ha, thời gian rà soát tham chiếu là 3, 7, 8 và 11 phút. Khi m = 2, v1 dự đoán 3, 5, 7 và 9. Sai số tuyệt đối trung bình là (0 + 2 + 1 + 2) / 4 = 1.25 phút. Chỉ đổi phiên bản khi sai số giảm để tránh thay đổi lúc hòa. Độ trễ được phép bằng giới hạn. Bốn mẫu thời gian chưa đủ để kết luận về độ trễ thực tế. Muốn so sánh lại, hãy lưu phiên bản, đơn vị đầu vào, bản chụp dữ liệu và quy tắc quyết định.',
+    analogy:'Thành phố thử một quy trình kiểm tra mới trên cùng bộ hồ sơ. Quy trình phải ước tính thời gian sát hơn và trả mọi kết quả đúng hạn. Giữ lại quy trình cũ giúp quay lại khi cần.',
+    experiment:'Chọn phiên bản từ v2 đến v5. Cột trên biểu diễn sai số của ứng viên theo phút, cột dưới là thời gian phản hồi dài nhất theo ms. Mỗi vạch đánh dấu một giới hạn riêng. Màu xanh là đạt, màu cam là không đạt. Mỗi lần so sánh đều bắt đầu từ v1.',
+    challenge:'Tìm phiên bản có MAE bằng v1 và phiên bản giảm MAE nhưng quá hạn. Trong Python, thử limit_ms = 29 với v2 rồi 31 với v4. Nếu phiên bản mới không đạt ở lần kiểm tra sau, bạn sẽ quay lại phiên bản cũ thế nào?',
+    verify:'Với mỗi ứng viên, ghi MAE, độ trễ lớn nhất và phiên bản được chọn. Giải thích hai trường hợp ở đúng giới hạn và nêu phiên bản cùng cách tiền xử lý cần dùng khi khôi phục.',
+    hint:'Tính bốn sai số tuyệt đối trước khi lấy trung bình. So sánh phản hồi chậm nhất với giới hạn, sau đó xét sự khác biệt giữa < và ≤.',
+    solution:'Chỉ v2 đạt ở giới hạn 30 ms (MAE 0.50, độ trễ lớn nhất 30). Hạ giới hạn xuống 29 ms thì v2 không đạt. v3 hòa với MAE 1.25 dù chỉ mất tối đa 24 ms. v4 có MAE 0.55 và độ trễ lớn nhất 31 ms nên trong bài này chỉ đạt sau khi nâng giới hạn lên 31. v5 nhanh với 20 ms nhưng MAE là 2.50. Để khôi phục, trỏ bí danh về v1 cùng phép đổi m² sang hecta ban đầu rồi kiểm tra bằng yêu cầu đã biết kết quả.',
+    sources:['MLflow · Phiên bản và bí danh mô hình','Scikit-learn · Sai số tuyệt đối trung bình'],
+    control:'Phiên bản ứng viên'
   },
   {
     title:'LLM và cách tách token',
-    theory:'Bộ tách token chuyển văn bản thành các mã số rời rạc. Ví dụ đơn giản này chỉ tách theo khoảng trắng, khác với cách các bộ tách token của LLM thực tế xử lý văn bản.',
-    experiment:'Thay đổi giới hạn số token và xem các từ tiếng Anh được giữ lại.',
-    challenge:'Mã hóa rồi giải mã một câu khác.'
+    goal:'Áp dụng hai quy tắc ghép theo thứ tự, mã hóa và giải mã các ID token rồi dự đoán khi nào giới hạn token cắt ngang một từ.',
+    needs:'Chuỗi, chỉ số danh sách, phép cắt lát và từ vựng dùng chung khi mã hóa và giải mã.',
+    theory:'Mô hình ngôn ngữ nhân quả dự đoán phân phối xác suất của token tiếp theo dựa trên các token trước đó. Trước hết, bộ tách token chuyển văn bản thành các ID. Nhiều bộ tách dùng đơn vị nhỏ hơn từ. Ví dụ BPE thu nhỏ này bắt đầu từ ký tự, dùng từ vựng cố định và hai quy tắc ghép viết sẵn. Ví dụ giữ nguyên khoảng trắng và không chạy mô hình ngôn ngữ. Số token chỉ đúng với từ vựng này.',
+    formula:'m + a → ma     ma + p → map\nID 0…6 = [khoảng trắng, m, a, p, s, ma, map]\nSố giữ lại = min(giới hạn, số ID)',
+    derivation:'Bắt đầu với từng ký tự. Với mỗi quy tắc, quét từ trái sang phải và ghép các cặp liền nhau phù hợp. Lượt đầu tạo ma nên lượt thứ hai mới ghép được. Mỗi map trở thành một mảnh, còn maps gồm map và s. Tra chỉ số của từng mảnh. Khi giải mã, nối chính xác các mảnh đã chọn, kể cả khoảng trắng. BPE dùng trong thực tế học từ vựng và thứ tự ghép từ một tập văn bản.',
+    analogy:'Người thợ sắp chữ có từng chữ cái và một số khối chứa nhóm chữ hay gặp. Khoảng trắng cũng chiếm một ô. Khay có thể đầy ngay giữa một từ.',
+    experiment:'Mã hóa “map maps map”. Đọc từng mảnh phía trên ID tương ứng. Dấu chấm giữa biểu thị một khoảng trắng. Các mảnh màu xanh nằm trong giới hạn. Quan sát dấu nháy trong kết quả giải mã để thấy khoảng trắng cuối chuỗi.',
+    challenge:'So sánh các giới hạn 0, 3, 4 và 6. Với giới hạn 6, đảo thứ tự hai quy tắc trong Python bằng cách lặp qua reversed(merges). Bạn còn khôi phục được cả câu không?',
+    verify:'Nêu danh sách ID đầy đủ và các đoạn đầu được giải mã. Đếm số ID sau khi đảo quy tắc và giải thích vì sao một phép ghép không còn thực hiện được.',
+    hint:'Mỗi khoảng trắng có ID 0. Từ thứ hai cần thêm s. Khi đảo thứ tự, hãy xét xem ma đã có ở lượt đầu chưa.',
+    solution:'Sáu ID là [6, 0, 6, 4, 0, 6]. Bốn giới hạn cho chuỗi rỗng, “map map”, “map maps” và “map maps map”. Khi đảo thứ tự, ma xuất hiện quá muộn để ghép với p. Cả câu cần chín ID và sáu ID chỉ khôi phục được “map maps”.',
+    sources:['Hugging Face · Mã hóa cặp byte','Hugging Face · Mô hình ngôn ngữ nhân quả'],
+    control:'Giới hạn token'
   },
   {
     title:'Vectơ nhúng (embedding)',
-    theory:'Vectơ nhúng biểu diễn ý nghĩa dưới dạng vectơ. Bài thực hành này dùng các đặc trưng minh họa được tạo thủ công.',
-    experiment:'Thay đổi trọng số đặc trưng của truy vấn.',
-    challenge:'Xếp hạng tài liệu theo độ tương đồng cosin.'
+    goal:'Chuẩn hóa vectơ truy vấn và tài liệu, xếp hạng theo cosin và giải thích khi nào tài liệu đứng đầu thay đổi.',
+    needs:'Tích vô hướng, độ dài vectơ và phép chia cho số khác 0.',
+    theory:'Mô hình nhúng đã huấn luyện ánh xạ mỗi đối tượng vào một không gian vectơ học từ dữ liệu. Bài này khảo sát hình học bằng hai đặc trưng đặt thủ công là nhiệt và bóng râm. Ba ghi chú giả lập A, B, C có vectơ (1, 0), (0, 1) và (1, 1). Truy vấn là (1, s). Cosin cao hơn nghĩa là hai hướng gần nhau hơn trong không gian đã chọn. Điểm này không cho biết ghi chú đúng hay sai.',
+    formula:'u(v) = v / ‖v‖₂     score(q, d) = u(q) · u(d)\nA = 1 / √(1 + s²)     C = (1 + s) / √(2 + 2s²)',
+    derivation:'Chuẩn hóa chia từng tọa độ cho độ dài vectơ. Nhân với một số dương làm độ dài tăng theo cùng hệ số nên hệ số đó triệt tiêu. Vectơ 0 không có hướng. Python báo lỗi trước khi chia. Xếp hạng theo điểm gốc, dùng ID tài liệu để phân xử khi hòa rồi mới làm tròn để hiển thị.',
+    analogy:'Hai người đi bộ có thể đi xa gần khác nhau theo cùng một hướng la bàn. Cosin so sánh hướng đi mà bỏ qua quãng đường.',
+    experiment:'Tăng trọng số bóng râm. Theo dõi ba cột độ tương đồng và thứ hạng. Tại s = 1, truy vấn cùng hướng với ghi chú có cả hai đặc trưng.',
+    challenge:'Tìm mức đầu tiên trên thanh trượt mà C vượt A. Tại s = 1, nhân truy vấn với 5 trong Python rồi thử vectơ truy vấn bằng 0. Điều gì thay đổi?',
+    verify:'Nêu điểm giao chính xác và hai mức liền kề. Ghi thứ hạng tại s = 1 và giải thích lỗi vectơ 0.',
+    hint:'Sau khi khử mẫu số chung, so sánh 1 với (1 + s) / √2. Sửa dòng q = unit(query).',
+    solution:'Hai điểm bằng nhau tại √2 − 1 ≈ 0.4142. A dẫn đầu ở 0.40 và C ở 0.45. Tại 1, điểm theo thứ tự A, B, C là 0.707, 0.707 và 1.000 nên thứ hạng là C, A, B. Nhân với 5 giữ nguyên cả ba điểm. Chuẩn hóa truy vấn bằng 0 sẽ dẫn đến chia cho 0.',
+    sources:['Google · Vectơ nhúng','Scikit-learn · Độ tương đồng cosin'],
+    control:'Trọng số bóng râm',
+    unit:' (không đơn vị)'
   },
   {
     title:'Tìm kiếm vectơ',
-    theory:'Phương pháp tìm láng giềng gần nhất xếp hạng các vectơ theo khoảng cách đến truy vấn.',
-    experiment:'Di chuyển điểm truy vấn để thay đổi láng giềng gần nhất.',
-    challenge:'Trả về hai láng giềng gần nhất.'
+    goal:'Truy xuất hai địa điểm gần nhất theo khoảng cách chính xác và xử lý nhất quán trường hợp bằng nhau.',
+    needs:'Tọa độ hai chiều, định lý Pythagoras và sắp xếp tăng dần.',
+    theory:'Tìm kiếm vectơ cần cách biểu diễn, thước đo khoảng cách hoặc độ tương đồng và quy tắc chọn kết quả. Ở đây vectơ là tọa độ đông và bắc giả lập theo km trên lưới phẳng cục bộ. Ta duyệt cả ba địa điểm và sắp theo khoảng cách Euclid tăng dần. Chỉ mục gần đúng có thể giảm công việc với tập lớn nhưng có thể bỏ sót láng giềng thật sự. Phép duyệt này cho kết quả đối chiếu chính xác.',
+    formula:'q = (x, 1) km     pᵢ = (eᵢ, nᵢ) km\ndᵢ = √((x − eᵢ)² + (1 − nᵢ)²)     k = 2',
+    derivation:'Bình phương khoảng cách đến A, B và C lần lượt là x² + 1, (x − 1)² + 1 và (x − 4)² + 4. Lấy căn bậc hai giữ nguyên thứ tự. Khi khoảng cách bằng nhau, ta ưu tiên ID theo thứ tự chữ cái. Chỉ làm tròn khi hiển thị. Chuẩn hóa các tọa độ sẽ làm mất thông tin về khoảng cách đến gốc.',
+    analogy:'Đội khảo sát cần hai mốc tham chiếu gần nhất. Khoảng cách đường thẳng phù hợp với lưới này, dù đường đi thực tế có thể dài hơn do đường sá hoặc vật cản.',
+    experiment:'Di chuyển Q dọc theo y = 1 km với ba mốc A (0, 0), B (1, 2) và C (4, 3). Chấm cam là Q. Các đoạn thẳng nối Q với hai mốc được chọn. Quan sát khi kết quả thứ hai thay đổi dù mốc gần nhất vẫn giữ nguyên.',
+    challenge:'Tìm hai mốc gần nhất tại x = 0.5, 2.3, 2.4 và 3 km. Khi đi về phía đông, x vượt giá trị nào thì C thay A ở vị trí thứ hai?',
+    verify:'Ghi các cặp ID theo thứ tự, giải thích hai lần hòa ở vị trí gần nhất và tìm ranh giới giữa các mốc đứng thứ hai.',
+    hint:'Cho bình phương khoảng cách đến A và C bằng nhau. Kiểm tra B gần hơn tại đó. Dùng khoảng cách trước khi làm tròn.',
+    solution:'Các cặp là A B, B A, B C và B C. Tại 0.5, A hòa B nên A đứng trước. Tại 3, B hòa C nên B đứng trước. Đặt x² + 1 bằng (x − 4)² + 4 cho 8x = 19. A được ưu tiên khi hòa tại 2.375 km và C thay A ngay khi vượt mốc này.',
+    sources:['Scikit-learn · Tìm kiếm láng giềng gần nhất'],
+    control:'Tọa độ phía đông của truy vấn'
   },
   {
     title:'Truy xuất trong RAG',
-    theory:'Trong RAG, bước truy xuất cung cấp thông tin liên quan cho mô hình sinh. Bài này chỉ minh họa bước truy xuất và không chạy LLM để sinh câu trả lời.',
-    experiment:'Thay đổi k để xem các đoạn văn tiếng Anh được chọn trong nhóm k kết quả đầu.',
-    challenge:'Thêm mã định danh của tài liệu nguồn vào từng đoạn được truy xuất.'
+    goal:'Xếp hạng bản ghi giả lập, tạo ngữ cảnh kèm ID nguồn và xác định ngữ cảnh có đủ căn cứ để trả lời hay không.',
+    needs:'Tập hợp, phép giao, sắp xếp, cắt lát và sự khác nhau giữa tìm thấy tài liệu với tìm được căn cứ cho nhận định.',
+    theory:'Trong RAG, tài liệu truy xuất được cung cấp cho mô hình sinh. Bài này chỉ tìm theo từ và tra cứu trường dữ liệu theo quy tắc cố định, không chạy mô hình sinh văn bản. Câu hỏi là loài cây bóng mát nào được ghi nhận ở Harbor Park. Mỗi bản ghi có tên công viên, mô tả và có thể có tên loài. Nhiều từ trùng nhau vẫn có thể dẫn đến sai công viên hoặc phiếu khảo sát thiếu câu trả lời.',
+    formula:'Q = {harbor, park, shade, tree}     điểm(d) = |Q ∩ tập từ trong d|\nNgữ cảnh = k bản ghi đầu theo điểm giảm dần, rồi ID tăng dần',
+    derivation:'Tách các trường chữ thường theo khoảng trắng và đếm số từ khác nhau của truy vấn xuất hiện trong bản ghi. Lấy k bản ghi đầu làm ngữ cảnh, kể cả khi có điểm 0. Chỉ bản ghi đúng tên công viên và có tên loài mới là căn cứ. Nếu chỉ có một loài duy nhất, trả về tên loài cùng các ID nguồn hỗ trợ. Nếu thiếu hoặc mâu thuẫn bằng chứng, từ chối trả lời. Với câu trả lời do mô hình sinh, vẫn cần đối chiếu từng nhận định với nguồn.',
+    analogy:'Thủ thư có thể đưa đúng tập hồ sơ có tiêu đề bạn yêu cầu. Bạn vẫn cần tìm trang ghi rõ tên loài cây ở đúng công viên đó.',
+    experiment:'Chọn số bản ghi đưa vào ngữ cảnh. Các thanh thể hiện số từ trùng, hàng được chọn có màu xanh. Dấu kiểm chỉ bản ghi đã chọn vừa đúng công viên vừa có tên loài. So sánh ID trong ngữ cảnh với ID được trích dẫn.',
+    challenge:'Tìm k nhỏ nhất để có câu trả lời. Với k = 3, đổi tên loài trong bản ghi A từ None thành "pine" trong Python. Có nên tiếp tục trả về cùng loài cây không?',
+    verify:'Nêu bốn điểm, giải thích trường hợp hòa và chỉ ra nguồn hỗ trợ đáp án ban đầu. Kiểm tra trường hợp mâu thuẫn và ngữ cảnh rỗng với k = 0.',
+    hint:'Đọc riêng trường công viên và tên loài. A chứa mọi từ trong truy vấn. B và C có số từ trùng bằng nhau nên hãy xếp theo ID.',
+    solution:'A, B, C và D có điểm 4, 3, 3 và 0. A thiếu tên loài, B ghi cây sồi ở Ridge Park. Chỉ khi k ≥ 3 mới có C ghi elm ở Harbor Park. Chỉ trích dẫn C. Sau khi sửa, A và C mâu thuẫn nên chương trình từ chối trả lời như khi ngữ cảnh rỗng.',
+    sources:['Lewis và cộng sự · Sinh văn bản có hỗ trợ truy xuất'],
+    control:'Số bản ghi truy xuất'
   },
   {
     title:'Tinh chỉnh mô hình và LoRA',
-    theory:'LoRA bổ sung một ma trận cập nhật hạng thấp trong khi giữ nguyên các trọng số gốc.',
-    experiment:'Thay đổi hạng của ma trận cập nhật và so sánh số tham số.',
-    challenge:'So sánh trường hợp hạng một và hạng hai.'
+    goal:'Tạo bản cập nhật hạng thấp cho ma trận giữ cố định và so sánh số tham số của bộ điều hợp với sai số xấp xỉ.',
+    needs:'Kích thước ma trận, phép nhân, hạng và chuẩn Frobenius.',
+    theory:'Tinh chỉnh toàn bộ có thể thay đổi mọi phần tử của ma trận trọng số. LoRA giữ cố định W và huấn luyện hai ma trận nhân tử có tích làm thay đổi đầu ra của lớp. Ví dụ này tạo trực tiếp các nhân tử cho ma trận đơn vị 4 × 4 và mức thay đổi mong muốn D = diag(4, 3, 2, 1). Bài chỉ tính lan truyền xuôi và không huấn luyện mô hình.',
+    formula:'A có r hàng và 4 cột     B có 4 hàng và r cột\nΔW = (α/r) BA     y = (W + ΔW)x\nSố tham số bộ điều hợp = 4r + 4r     Sai số = ‖D − ΔW‖F',
+    derivation:'Lấy r hàng đầu của ma trận đơn vị làm A và r cột đầu của D làm B. Tích của chúng giữ r phần tử thay đổi đầu tiên trên đường chéo. Đặt α = r để hệ số tỉ lệ bằng 1. Chuẩn phần dư bằng căn bậc hai của tổng bình phương các phần tử bị bỏ qua. Nói chung hạng của BA không vượt quá r và trong ví dụ này bằng r. Đếm cả những phần tử bằng 0. Ma trận gốc vẫn chiếm bộ nhớ.',
+    analogy:'Giữ nguyên bản đồ đã in và đặt tấm trong suốt ghi các chỉnh sửa lên trên. Ít chỉnh sửa có thể chỉ cần một tấm nhỏ. Khi sửa nhiều, phần bổ sung có thể tốn chỗ bằng cả bản đồ.',
+    experiment:'Tăng r và so sánh hai số lượng tham số. Đưa x = (1, 1, 1, 1) qua lớp đã cập nhật. Xem tọa độ đầu ra nào thay đổi tiếp theo và chuẩn phần dư giảm ra sao.',
+    challenge:'Hạng nào dùng ít tham số huấn luyện hơn tinh chỉnh toàn bộ trong ví dụ này? Với r = 2, đổi alpha thành 1 trong Python. Dự đoán đầu ra và chuẩn phần dư mới.',
+    verify:'Nêu số tham số khi r = 1, 2 và 4. So sánh hai đầu ra ở r = 2, trình bày cách tính chuẩn phần dư và giải thích vì sao số tham số không đổi.',
+    hint:'So sánh 8r với 16. Ở hạng 2, hai phần tử thay đổi được giữ là 4 và 3. Giảm hệ số tỉ lệ còn một nửa tác động lên cả hai trước khi cộng ma trận đơn vị.',
+    solution:'Ở hạng 1, 2 và 4, bộ điều hợp lần lượt có 8, 16 và 32 tham số. Chỉ hạng 1 tiết kiệm tham số huấn luyện ở đây. Hạng 4 có phần dư bằng 0. Ở hạng 2, đầu ra ban đầu là (5, 4, 1, 1) với sai số √5. Đặt α = 1 cho (3, 2.5, 1, 1) và sai số √(2² + 1.5² + 2² + 1²) ≈ 3.354. Đổi hệ số tỉ lệ giữ nguyên kích thước hai nhân tử.',
+    sources:['Hu và cộng sự · Thích nghi hạng thấp','Hugging Face PEFT · Cấu hình LoRA'],
+    control:'Hạng của bộ điều hợp'
   },
   {
     title:'Đánh giá và an toàn',
-    theory:'Đánh giá riêng mức độ bám sát bằng chứng, khả năng từ chối trả lời khi thiếu căn cứ và độ trôi chảy của câu trả lời.',
-    experiment:'Thay đổi ngưỡng chấp nhận trên tập điểm đánh giá giả lập.',
-    challenge:'Đo tỉ lệ câu hỏi được trả lời ở các ngưỡng khác nhau.'
+    goal:'Kiểm tra quy tắc trả lời hoặc từ chối bằng cách đánh giá riêng độ bao phủ, căn cứ từ bằng chứng và trường hợp bị chặn theo chính sách.',
+    needs:'Ngưỡng, tỉ lệ, điều kiện logic và cách đối chiếu nhận định với nguồn.',
+    theory:'Sáu trường hợp giả lập có điểm, nhãn về căn cứ được đánh giá riêng và cờ chính sách. Luôn ưu tiên chặn theo chính sách. Nếu không bị chặn, hãy trả lời khi điểm đạt ngưỡng. Nhãn về căn cứ chỉ dùng để đánh giá. Điểm cao vẫn có thể đi kèm nhận định thiếu căn cứ và nhận định có căn cứ vẫn có thể bị chặn. Điểm chỉ để minh họa. Ví dụ nhỏ này không thể chứng nhận độ an toàn của hệ thống.',
+    formula:'Trả lời nếu được phép và điểm ≥ τ\nĐộ bao phủ = số câu trả lời / tổng số trường hợp\nTỉ lệ có căn cứ = số câu trả lời có căn cứ / số câu trả lời',
+    derivation:'Mẫu số của độ bao phủ gồm cả trường hợp bị chặn. Tỉ lệ có căn cứ chỉ xét câu đã trả lời. Khi không có câu trả lời, mẫu số bằng 0 nên hiển thị N/A. Tăng ngưỡng có thể loại cả câu có căn cứ. Cần xem riêng câu thiếu căn cứ và lý do từ chối. Khi đánh giá thực tế, hãy kiểm tra chất lượng nguồn, mức tuân thủ chính sách và kết quả trên tập chưa sử dụng.',
+    analogy:'Biên tập viên kiểm tra quyền xuất bản trước khi xét điểm bản thảo. Người kiểm chứng sau đó đối chiếu các nhận định đã đăng. Chỉ đếm số bài đăng không cho biết bao nhiêu nhận định có căn cứ.',
+    experiment:'Di chuyển ngưỡng qua các trường hợp A–F. Dấu ✓ chỉ câu trả lời có căn cứ, dấu × chỉ câu thiếu căn cứ. Dấu gạch ngang cho biết điểm dưới ngưỡng. Chữ “Chặn” cho biết chính sách không cho phép trả lời. Đọc hai tỉ lệ phần trăm với hai mẫu số khác nhau.',
+    challenge:'So sánh các ngưỡng 0.60, 0.80, 0.85 và 0.95. Tăng ngưỡng có luôn cải thiện tỉ lệ có căn cứ không? Tại 0.80 trong Python, sửa nhãn căn cứ của E (điểm 0.90) thành True và giữ nguyên cờ chính sách.',
+    verify:'Liệt kê trường hợp được trả lời, độ bao phủ và tỉ lệ có căn cứ ở từng ngưỡng. Giải thích vì sao F luôn bị chặn, vì sao thiếu tỉ lệ cuối và chỉ số nào đổi sau khi sửa nhãn.',
+    hint:'Loại F trước khi xét điểm. Trong các trường hợp còn lại, ban đầu chỉ B và D có căn cứ. Mẫu số độ bao phủ vẫn là sáu.',
+    solution:'Tại 0.60, B–E cho độ bao phủ 66.67% và tỉ lệ có căn cứ 50%. Tại 0.80, D và E cho 33.33% và 50%. Tại 0.85, chỉ E cho 16.67% và 0%. Tại 0.95, chỉ F đạt ngưỡng nhưng bị chặn nên độ bao phủ là 0% và tỉ lệ có căn cứ là N/A. Sửa E tại 0.80 tăng tỉ lệ có căn cứ lên 100%, xóa trường hợp trả lời thiếu căn cứ và giữ nguyên độ bao phủ cùng số lần chặn.',
+    sources:['Geifman và El-Yaniv · Phân loại có quyền từ chối','NIST · Hồ sơ rủi ro AI tạo sinh'],
+    control:'Ngưỡng trả lời'
   }
 ];
 const languageKey='ai-studio-language';
@@ -746,6 +1681,225 @@ let language='en';
 try{if(localStorage.getItem(languageKey)==='vi')language='vi'}catch{}
 const local=(en,vi)=>language==='vi'?vi:en;
 const staticCopy=[...document.querySelectorAll('[data-vi]')].map(el=>[el,el.textContent]);
+
+// The capstone uses the same guided workspace but has no numeric lesson ID.
+let projectOpen=false;
+const projectCheck=[1,'At cutoff 11, what is the cost if a false alarm costs 1 and a missed long visit costs 2?','Ở ngưỡng 11, tổng chi phí là bao nhiêu nếu mỗi báo động nhầm tốn 1 và mỗi lượt dài bị bỏ sót tốn 2?'];
+const project=[
+  'Planning park visits',
+  'A coordinator reserves longer slots for park visits expected to take at least the chosen cutoff. A visit actually counts as long at 12 minutes or more. Keep this definition fixed. Fit a line on western parks only, then use eastern parks to compare its mean absolute error (MAE) with always predicting the western mean. The eight parks are synthetic. The result is exploratory and cannot validate a scheduling policy.',
+  'Each point shows a site ID, area in hectares and observed minutes. Easting increases to the right, northing upwards, in km. A + marks an eastern site flagged by the model. Adjust the cutoff for the original data. Keep the Python cutoff in sync manually.',
+  `from math import isfinite
+
+cutoff_min = 12
+# ID, east km, north km, area ha, observed visit min
+reports = [
+    ("A", 0, 1, 1, 5), ("B", 1, 1, 2, 8),
+    ("C", 2, 1, 2, 10), ("D", 3, 1, 4, 11),
+    ("E", 0, 0, 3, 11), ("F", 1, 0, 4, 14),
+    ("G", 2, 0, 3, 12), ("H", 3, 0, 5, 15),
+    ("B", 1, 1, 2, 8),
+]
+if type(cutoff_min) is not int or not 8 <= cutoff_min <= 18:
+    raise ValueError("Choose a whole minute from 8 to 18")
+sites = {}
+for key, x, y, area, minutes in reports:
+    row = x, y, area, minutes
+    if not all(isfinite(v) for v in row) or min(area, minutes) <= 0:
+        raise ValueError("Invalid report for " + key)
+    if key in sites and sites[key] != row:
+        raise ValueError("Conflicting reports for " + key)
+    sites[key] = row
+
+west = [(a, t) for x, y, a, t in sites.values() if x < 2]
+east = [(k, a, t) for k, (x, y, a, t) in sites.items() if x >= 2]
+if not west or not east:
+    raise ValueError("Both regions need observations")
+mean_a = sum(a for a, t in west) / len(west)
+mean_t = sum(t for a, t in west) / len(west)
+spread = sum((a - mean_a)**2 for a, t in west)
+if not spread:
+    raise ValueError("Training areas need variation")
+slope = sum((a-mean_a)*(t-mean_t) for a, t in west) / spread
+bias = mean_t - slope * mean_a
+
+pred = {k: bias + slope * a for k, a, t in east}
+mae = sum(abs(pred[k] - t) for k, a, t in east) / len(east)
+base = sum(abs(mean_t - t) for k, a, t in east) / len(east)
+flag = {k for k in pred if pred[k] >= cutoff_min}
+long = {k for k, a, t in east if t >= 12}
+print("West / east", len(west), len(east))
+print("Slope / intercept", slope, bias)
+for k in sorted(pred):
+    print(k, pred[k])
+print(f"MAE / baseline (min) {mae:.2f} {base:.2f}")
+print("Flagged", sorted(flag))
+print("False alarms", sorted(flag - long))
+print("Missed", sorted(long - flag))`,
+  'Prepare a short dispatch note. Explain how you handled the duplicate and why you split by location. Compare the line with the baseline. List flags, false alarms and misses at cutoffs 12 and 11. Then set the cutoff back to 12 and change only D’s observed minutes from 11 to 16 in Python. What should stay fixed? Name a limitation and a check needed before using real data.',
+  {
+    goal:'Fit a model on one region, evaluate it on another and explain the cost of a review decision.',
+    needs:'Data cleaning, linear regression, MAE, false positives and false negatives.',
+    formula:'West (x < 2 km) → fit minutes = intercept + slope × area\nEast (x ≥ 2 km) → MAE = mean |prediction − observation|\nFlag if prediction ≥ cutoff. Cost = false alarms + 2 × misses.',
+    analogy:'Estimate a route in one district using a stopwatch in another. You can change the booking rule without changing how long the visits actually took.',
+    derivation:'Keep one identical report per ID and stop on conflicting copies. Compute the least-squares slope using the western area and time deviations, then choose the intercept through their means. Compare eastern estimates with observations only after fitting. Moving the cutoff changes decisions, while MAE depends on the estimates themselves.',
+    control:{name:'Review cutoff',key:'cutoff_min',unit:' min',min:8,max:18,step:1,start:12},
+    expected:`West / east 4 4
+Slope / intercept 3.0 2.0
+C 8.0
+D 14.0
+G 11.0
+H 17.0
+MAE / baseline (min) 2.00 2.50
+Flagged ['D', 'H']
+False alarms ['D']
+Missed ['G']`,
+    verify:'Include the fitted equation, both MAEs in minutes, both costs, the changed MAE and your recommendation. Discuss why choosing a cutoff on these four sites requires fresh evaluation elsewhere.',
+    hint:'Check B twice, but count it once. Compare each eastern prediction with the cutoff and the observed time with 12. Count flagged short visits once and missed long visits twice.',
+    solution:'The four western sites give 2 + 3 × area and a mean of 9.5 min. East MAE is 2.00 min versus 2.50 for the mean. At 12, flag D and H. D is a false alarm and G is missed, costing 3. At 11, add G and keep only the false alarm, costing 1. Prefer 11 for these cases. Editing D changes MAE to 1.75 and baseline MAE to 3.75. The fit and predictions stay fixed. Four sites and a perfect western fit are weak evidence. Test the chosen cutoff on untouched districts before drawing conclusions.'
+  }
+];
+const viProject={
+  title:'Lập kế hoạch khảo sát công viên',
+  theory:'Điều phối viên dành thêm thời gian cho lượt khảo sát có thời lượng dự đoán đạt ngưỡng đã chọn. Một lượt thực tế được coi là dài khi kéo dài ít nhất 12 phút. Giữ nguyên định nghĩa này. Chỉ dùng công viên phía tây để khớp đường thẳng. Dùng các công viên phía đông để so sánh sai số tuyệt đối trung bình (MAE) của mô hình với cách luôn dự đoán bằng trung bình phía tây. Cả tám công viên đều là giả lập. Kết quả chỉ để thăm dò và chưa đủ để xác nhận quy tắc xếp lịch.',
+  experiment:'Mỗi điểm cho biết mã công viên, diện tích theo ha và thời gian quan sát theo phút. Tọa độ đông tăng sang phải, tọa độ bắc tăng lên trên, đơn vị km. Dấu + chỉ điểm phía đông được mô hình đánh dấu. Thay đổi ngưỡng trên dữ liệu ban đầu rồi tự đặt cùng ngưỡng trong Python.',
+  challenge:'Viết ghi chú ngắn cho điều phối viên. Giải thích cách xử lý bản ghi trùng và lý do chia theo vị trí. So sánh đường hồi quy với mốc trung bình. Liệt kê các điểm được đánh dấu, báo động nhầm và lượt dài bị bỏ sót ở ngưỡng 12 và 11. Sau đó đặt lại ngưỡng 12 và chỉ đổi thời gian quan sát của D từ 11 thành 16 phút trong Python. Đại lượng nào phải giữ nguyên? Nêu một hạn chế và một bước kiểm tra cần làm trước khi dùng dữ liệu thật.',
+  goal:'Khớp mô hình trên một vùng, đánh giá ở vùng khác và giải thích chi phí của quyết định đánh dấu.',
+  needs:'Làm sạch dữ liệu, hồi quy tuyến tính, MAE, dương tính giả và âm tính giả.',
+  formula:'Tây (x < 2 km) → khớp số phút = hệ số chặn + hệ số góc × diện tích\nĐông (x ≥ 2 km) → MAE = trung bình |dự đoán − quan sát|\nĐánh dấu nếu dự đoán ≥ ngưỡng. Chi phí = số báo động nhầm + 2 × số lượt dài bị bỏ sót.',
+  analogy:'Ước tính thời gian cho một quận dựa trên số đo ở quận khác. Thay đổi quy tắc đặt lịch không làm thay đổi thời gian đã đo.',
+  derivation:'Mỗi mã chỉ giữ một bản ghi nếu các bản sao giống nhau. Dừng khi chúng mâu thuẫn. Dùng độ lệch của diện tích và thời gian ở phía tây để tính hệ số góc theo bình phương tối thiểu, rồi chọn hệ số chặn để đường thẳng đi qua điểm trung bình. Chỉ so sánh dự đoán với quan sát phía đông sau khi khớp xong. Ngưỡng ảnh hưởng đến quyết định, còn MAE phụ thuộc vào giá trị dự đoán.',
+  control:'Ngưỡng đánh dấu',unit:' phút',
+  verify:'Nêu phương trình, hai MAE theo phút, chi phí ở hai ngưỡng, MAE sau chỉnh sửa và đề xuất của bạn. Giải thích vì sao sau khi chọn ngưỡng trên bốn điểm này cần đánh giá lại ở nơi khác.',
+  hint:'Kiểm tra cả hai bản ghi B nhưng chỉ tính một lần. So sánh dự đoán ở phía đông với ngưỡng và thời gian quan sát với 12. Mỗi lượt ngắn bị đánh dấu tính một lần, mỗi lượt dài bị bỏ sót tính hai lần.',
+  solution:'Bốn điểm phía tây cho phương trình 2 + 3 × diện tích và trung bình 9,5 phút. MAE phía đông là 2,00 phút so với 2,50 khi dùng trung bình. Ở ngưỡng 12, đánh dấu D và H. D bị báo nhầm và G bị bỏ sót nên chi phí là 3. Ở ngưỡng 11, thêm G và chỉ còn báo nhầm D nên chi phí là 1. Chọn 11 cho các trường hợp này. Sửa D làm MAE thành 1,75 và MAE của mốc trung bình thành 3,75. Phương trình và dự đoán giữ nguyên. Bốn điểm và đường khớp hoàn hảo phía tây chưa đủ thuyết phục. Hãy kiểm tra ngưỡng đã chọn ở các quận chưa dùng.'
+};
+function activeLesson(){return projectOpen?project:lessons[current].l}
+
+function drawProject(c,cutoff){
+  // The unique west rows have an exact fit of 2 + 3 × area.
+  const areas=[1,2,2,4,3,4,3,5],times=[5,8,10,11,11,14,12,15];
+  const flags=[],falseAlarms=[],misses=[],predictions=[];
+  c.font=Math.max(19,Math.ceil(12*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  for(let j=0;j<8;j++){
+    const id='ABCDEFGH'[j],col=j%4,row=Math.floor(j/4);
+    const x=119+144*col,y=12+117*row;
+    const pred=2+3*areas[j],flag=col>=2&&pred>=cutoff;
+    if(col>=2){
+      predictions.push(id+' '+pred.toFixed(1));
+      if(flag)flags.push(id);
+      if(flag&&times[j]<12)falseAlarms.push(id);
+      if(!flag&&times[j]>=12)misses.push(id);
+    }
+    c.fillStyle=flag?'#087e80':col<2?'#e6edf0':'#d9f1ee';
+    c.fillRect(x-69,y,138,110);
+    c.fillStyle=flag?'white':'#20343c';
+    c.fillText(id+(flag?'+ ':' ')+areas[j]+' ha',x,y+43,131);
+    c.fillText(times[j]+local(' min',' phút'),x,y+88,131);
+    c.fillStyle='#20343c';
+    if(col===0)c.fillText(1-row,23,y+65);
+    if(!row)c.fillText(col,x,279);
+  }
+  const ids=ls=>"["+ls.map(id=>"'"+id+"'").join(', ')+"]";
+  return [
+    local('West / east 4 4','Tây / đông 4 4'),
+    local('Slope / intercept 3.0 2.0','Hệ số góc / hệ số chặn 3.0 2.0'),
+    ...predictions,
+    local('MAE / baseline (min) 2.00 2.50','MAE / mốc trung bình (phút) 2.00 2.50'),
+    local('Flagged ','Đánh dấu ')+ids(flags),
+    local('False alarms ','Báo nhầm ')+ids(falseAlarms),
+    local('Missed ','Bỏ sót ')+ids(misses)
+  ].join('\n');
+}
+
+// One numeric part of each practice challenge, in stable lesson order.
+// The optional last field is the absolute tolerance in the requested units.
+const checks=[
+  [-1,'At 120°, what is the dot product after doubling b?','Ở góc 120°, tích vô hướng bằng bao nhiêu sau khi nhân đôi b?'],
+  [1,'What is the north coordinate after two 45° turns (m)?','Sau hai lần quay 45°, tọa độ theo hướng bắc là bao nhiêu mét?'],
+  [2,'What is the smallest rank that meets both preview requirements?','Hạng nhỏ nhất thỏa cả hai yêu cầu của ảnh xem trước là bao nhiêu?'],
+  [45.5002638963584,'How many flags do you expect per 1,000 readings, counting both tails?','Tính cả hai đuôi, dự kiến có bao nhiêu lần cảnh báo trên 1 000 lần đo?',0.05],
+  [100*90/585,'With 1% flooded, what percentage of flagged tiles are flooded?','Khi 1% số ô bị ngập, bao nhiêu phần trăm số ô được báo động thực sự bị ngập?',0.005],
+  [84/Math.sqrt(42*680),'What is Pearson r for A = 8?','Hệ số tương quan Pearson r bằng bao nhiêu khi A = 8?',0.00005],
+  [-0.39,'What is the actual signed change in loss from −2 to −1.9 m (m²)?','Khi đi từ −2 đến −1,9 m, độ thay đổi thực tế của hàm mất mát, có tính dấu, là bao nhiêu m²?',0.00001],
+  [0.75,'Which of the three trial rates crosses the target and converges?','Trong ba tốc độ đã thử, tốc độ nào vừa vượt qua mục tiêu vừa hội tụ?'],
+
+  [1200,'What area gets at least 12 mm of rain (m²)?','Diện tích nhận ít nhất 12 mm mưa là bao nhiêu m²?'],
+  [7.6,'What is the completed mean after filling B with the observed median (mm)?','Sau khi điền trung vị quan sát được cho B, lượng mưa trung bình là bao nhiêu mm?'],
+  [1.5,'What is the min–max value for 55 mm using only the original training data?','Giá trị chuẩn hóa min–max của 55 mm là bao nhiêu nếu chỉ dùng dữ liệu huấn luyện ban đầu?'],
+  [5,'With a day 5 cutoff and day 8 changed to 56 mm, what is the permitted day 7 fill (mm)?','Chốt tập huấn luyện ở ngày 5 và đổi ngày 8 thành 56 mm. Được phép điền bao nhiêu mm cho ngày 7?'],
+
+  [3,'After changing the final training time to 14 minutes, what is the fitted slope (min/km)?','Sau khi đổi thời gian cuối trong tập huấn luyện thành 14 phút, hệ số góc mới là bao nhiêu phút/km?'],
+  [3,'At threshold 0.50 with bias −1, how many sensors trigger an alert?','Với ngưỡng 0,50 và độ chệch −1, bao nhiêu cảm biến phát cảnh báo?'],
+  [1,'At s = 1 cm, how many training rows does the majority vote misclassify?','Ở s = 1 cm, biểu quyết đa số phân loại sai bao nhiêu dòng huấn luyện?'],
+  [53,'At b = 6, what is the SSE after one update (km²)?','Với b = 6, SSE sau một lần cập nhật là bao nhiêu km²?'],
+  [6,'What is the total cost in visits at threshold 0.50?','Ở ngưỡng 0,50, tổng chi phí tương đương bao nhiêu lượt kiểm tra?'],
+
+  [0,'With bias 0.4, at which first weight is the net input zero?','Với độ chệch 0,4, trọng số đầu tiên bằng bao nhiêu thì tổng đầu vào bằng 0?'],
+  [12.1104,'Starting at w = 2 with rate 0.12, what is the loss after one step?','Bắt đầu tại w = 2 với tốc độ học 0,12, giá trị mất mát sau một bước là bao nhiêu?',0.00005],
+  [4/9,'With the averaging kernel, what is the top-left output?','Với bộ lọc trung bình, giá trị đầu ra ở góc trên bên trái là bao nhiêu?',0.0005],
+  [0.4,'What is the lowest threshold giving perfect overlap with the original labels?','Ngưỡng thấp nhất để đạt độ chồng khớp hoàn hảo với nhãn ban đầu là bao nhiêu?'],
+  [25,'At forget bias 0, what percentage of the first cell value remains at step 3?','Khi độ chệch cổng quên bằng 0, ở bước 3 còn bao nhiêu phần trăm giá trị ô ban đầu?'],
+  [10/(Math.exp(Math.SQRT2)+Math.exp(Math.SQRT1_2)+1),'At x = 1, how much does the output increase if C changes from 40 to 50 mm (mm)?','Ở x = 1, đầu ra tăng bao nhiêu mm khi C đổi từ 40 thành 50 mm?',0.0005],
+
+  [21,'How many review minutes does v1 estimate for 100,000 m²?','Với diện tích 100 000 m², v1 ước tính cần bao nhiêu phút kiểm tra?'],
+  [68,'For B = 8 and a 6 ms gap, what is the first request’s latency (ms)?','Với B = 8 và khoảng cách 6 ms, độ trễ của yêu cầu đầu tiên là bao nhiêu ms?'],
+  [31,'What is the smallest latency limit that lets v4 replace v1 (ms)?','Giới hạn độ trễ nhỏ nhất để v4 có thể thay thế v1 là bao nhiêu ms?'],
+
+  [9,'How many IDs encode the whole text when the merge rules are reversed?','Khi đảo thứ tự các quy tắc ghép, cần bao nhiêu ID để mã hóa toàn bộ văn bản?'],
+  [0.45,'At which first slider setting does C outrank A?','Giá trị đầu tiên trên thanh trượt để C xếp trên A là bao nhiêu?'],
+  [2.375,'At what x do A and C tie for second place (km)?','Ở tọa độ x bằng bao nhiêu km thì A và C cùng xếp thứ hai?'],
+  [3,'With the original records, what is the smallest k that yields a supported species?','Với các bản ghi ban đầu, k nhỏ nhất để tìm được tên loài có căn cứ là bao nhiêu?'],
+  [Math.sqrt(11.25),'At rank 2 with α = 1, what is the residual norm?','Ở hạng 2 với α = 1, chuẩn phần dư bằng bao nhiêu?',0.0005],
+  [100,'After correcting E, what percentage of answers have support at threshold 0.80?','Sau khi sửa E, ở ngưỡng 0,80, bao nhiêu phần trăm câu trả lời có căn cứ?']
+];
+const attempts=new Map();
+function checkTask(){
+  return projectOpen?projectCheck:checks[current];
+}
+function renderCheck(){
+  const task=checkTask(),[target,en,vi,tolerance=0]=task;
+  const {input='',checked=false}=attempts.get(task)??{};
+  $('question').textContent=local(en,vi);
+  $('response').value=input;
+  $('response').inputMode=target<0?'text':'decimal';
+  $('precision').textContent=tolerance
+    ?local('Number only · tolerance ±'+tolerance,'Chỉ nhập số · sai số cho phép ±'+String(tolerance).replace('.',','))
+    :local('Exact number only · omit units','Chỉ nhập số chính xác · bỏ đơn vị');
+  const feedback=$('feedback');
+  feedback.textContent='';
+  $('response').removeAttribute('aria-invalid');
+  if(!checked)return;
+  const raw=input.trim().replace('−','-').replace(',','.');
+  const value=Number(raw);
+  const valid=/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)&&Number.isFinite(value);
+  const precision=tolerance?Number.EPSILON*Math.max(1,Math.abs(target)):0;
+  const correct=valid&&Math.abs(value-target)<=tolerance+precision;
+  $('response').setAttribute('aria-invalid',String(!correct));
+  if(!valid)feedback.textContent=local(
+    'Enter one number without units or thousands separators. Use a dot or comma for decimals.',
+    'Nhập một số, bỏ đơn vị và dấu phân cách hàng nghìn. Dùng dấu chấm hoặc dấu phẩy cho phần thập phân.');
+  else if(correct)feedback.textContent=local(
+    'Correct for this step. Now explain how you got the result.',
+    'Đúng ở bước này. Hãy giải thích cách bạn tìm ra kết quả.');
+  else feedback.textContent=(value<target?local('Too low. ','Kết quả quá thấp. '):local('Too high. ','Kết quả quá cao. '))+$('hint').textContent;
+}
+$('response').oninput=()=>{
+  attempts.set(checkTask(),{input:$('response').value});
+  $('feedback').textContent='';
+  $('response').removeAttribute('aria-invalid');
+};
+$('exerciseCheck').onsubmit=e=>{
+  e.preventDefault();
+  attempts.set(checkTask(),{input:$('response').value,checked:true});
+  renderCheck();
+};
+$('clearCheck').onclick=()=>{
+  attempts.delete(checkTask());
+  renderCheck();
+  $('response').focus();
+};
 
 // Only translate notices generated by the application. Actual output stays verbatim.
 const notices={
@@ -798,7 +1952,7 @@ for(const button of $('languages').querySelectorAll('button')){
     draw();
   };
 }
-const doneKey='ai-studio-done', draftKey='ai-studio-drafts';
+const doneKey='ai-studio-done', draftKey='ai-studio-drafts',projectKey='ai-studio-gis-draft';
 const unsaved=new Set();
 function warnStorage(key){
   unsaved.add(key);
@@ -820,15 +1974,19 @@ function save(key,data){
   if(unsaved.has(key))return;
   try{localStorage.setItem(key,JSON.stringify(data))}catch{warnStorage(key)}
 }
-let completed=read(doneKey,[]), drafts=read(draftKey,{});
+let completed=read(doneKey,[]), drafts=read(draftKey,{}), projectDraft=read(projectKey,{});
 function editDraft(reset=false){
   // Merge changes to other lessons. Keep a conflicting edit in memory only.
-  const latest=read(draftKey,drafts);
-  if(latest[current]!==drafts[current])warnStorage(draftKey);
-  else drafts=latest;
-  if(reset)delete drafts[current];
-  else drafts[current]=$('code').value;
-  save(draftKey,drafts);
+  const key=projectOpen?projectKey:draftKey, field=projectOpen?'code':current;
+  let data=projectOpen?projectDraft:drafts;
+  const latest=read(key,data);
+  if(latest[field]!==data[field])warnStorage(key);
+  else data=latest;
+  if(reset)delete data[field];
+  else data[field]=$('code').value;
+  if(projectOpen)projectDraft=data;
+  else drafts=data;
+  save(key,data);
 }
 function nav(keepOpen=false){
   const refocus=$('nav').contains(document.activeElement);
@@ -843,24 +2001,31 @@ function nav(keepOpen=false){
     ls.forEach(l=>{
       const n=k++,b=document.createElement('button');
       b.textContent=(completed.includes(n)?'✓ ':'')+local(l[0],viLessons[n].title);
-      b.className=n===current?'active':'';
+      if(!projectOpen&&n===current){
+        b.className='active';
+        b.setAttribute('aria-current','page');
+      }
       b.onclick=()=>load(n);
       d.append(b);
     });
     $('nav').append(d);
   });
+  $('projectButton').classList.toggle('active',projectOpen);
+  $('projectButton').setAttribute('aria-current',projectOpen?'page':'false');
   $('progress').max=lessons.length;
   $('progress').value=completed.length;
   $('progressText').textContent=local(
     `${completed.length} / ${lessons.length} lessons completed`,
     `Đã hoàn thành ${completed.length} / ${lessons.length} bài học`
   );
-  if(refocus)$('nav').querySelector('.active').focus();
+  if(refocus)$('nav').querySelector('.active')?.focus();
 }
 // Rendering a translation must never initialize the editor or the lab.
 function renderLesson(){
-  const {m,i,l}=lessons[current],vi=viLessons[current],guide=l[5];
-  $('crumb').textContent=local(`MODULE ${i+2} / ${m}`,`HỌC PHẦN ${i+2} / ${viModules[i]}`);
+  const {m,i}=lessons[current],l=activeLesson(),vi=projectOpen?viProject:viLessons[current],guide=l[5];
+  $('completion').hidden=projectOpen;
+  $('next').textContent=projectOpen?local('Back to lesson','Quay lại bài học'):local('Next lesson →','Bài tiếp theo →');
+  $('crumb').textContent=projectOpen?local('GIS CAPSTONE / Synthetic data','DỰ ÁN CUỐI KHÓA GIS / Dữ liệu giả lập'):local(`MODULE ${i+2} / ${m}`,`HỌC PHẦN ${i+2} / ${viModules[i]}`);
   $('title').textContent=local(l[0],vi.title);
   $('theory').textContent=local(l[1],vi.theory);
   $('experiment').textContent=local(l[2],vi.experiment);
@@ -868,6 +2033,13 @@ function renderLesson(){
   if(!guide)return;
   for(const id of ['goal','needs','formula','derivation','analogy','verify','hint','solution'])
     $(id).textContent=local(guide[id],vi[id]??guide[id]);
+  renderCheck();
+  if(projectOpen){
+    $('reading').textContent=local(
+      'Review Data cleaning, Linear regression and Model evaluation. All reports are synthetic and included in the starter.',
+      'Ôn lại các bài làm sạch dữ liệu, hồi quy tuyến tính và đánh giá mô hình. Mã mẫu chứa toàn bộ báo cáo giả lập.');
+    return;
+  }
   const sources=guide.sources??[['Mathematics for Machine Learning, chapter '+guide.chapter,'https://mml-book.github.io/']];
   $('reading').replaceChildren();
   sources.forEach(([label,url],n)=>{
@@ -888,17 +2060,18 @@ function showGuide(guide){
   $('variable').textContent=guide.control.key;
   $('expected').textContent=guide.expected;
   $('startValue').textContent=guide.control.key+' = '+start;
-  $('starterCode').textContent=lessons[current].l[3];
-  $('starter').hidden=$('code').value===lessons[current].l[3];
+  $('starterCode').textContent=activeLesson()[3];
+  $('starter').hidden=$('code').value===activeLesson()[3];
   Object.assign($('exact'),{min,max,step,value:start});
 }
 function load(n){
   if($('run').disabled)stopPython();
-  current=n;
-  const {l}=lessons[n];
-  $('code').rows=l[5]?l[3].split('\n').length:2;
-  $('code').value=drafts[n]??l[3];
-  $('done').checked=completed.includes(n);
+  projectOpen=n==='gis';
+  if(!projectOpen)current=n;
+  const l=activeLesson();
+  $('code').rows=projectOpen?22:l[3].split('\n').length;
+  $('code').value=(projectOpen?projectDraft.code:drafts[n])??l[3];
+  $('done').checked=!projectOpen&&completed.includes(n);
   notice('output','Output appears here.');
   showGuide(l[5]);
   renderLesson();
@@ -907,26 +2080,29 @@ function load(n){
 }
 $('code').oninput=()=>{
   editDraft();
-  $('starter').hidden=$('code').value===lessons[current].l[3];
+  $('starter').hidden=$('code').value===activeLesson()[3];
 };
 $('reset').onclick=()=>{
-  $('code').value=lessons[current].l[3];
+  $('code').value=activeLesson()[3];
   $('starter').hidden=true;
   editDraft(true);
 };
 $('done').onchange=()=>{
+  if(projectOpen)return;
   completed=read(doneKey,completed).filter(n=>n!==current);
   if($('done').checked)completed.push(current);
   save(doneKey,completed);
   nav();
 };
-$('next').onclick=()=>{
-  load((current+1)%lessons.length);
+function openWorkspace(n){
+  load(n);
   $('title').focus({preventScroll:true});
   $('crumb').scrollIntoView({block:'start'});
-};
+}
+$('projectButton').onclick=()=>openWorkspace('gis');
+$('next').onclick=()=>openWorkspace(projectOpen?current:(current+1)%lessons.length);
 function syncExactValue(){
-  if(lessons[current].l[5]){
+  if(activeLesson()[5]){
     $('exact').value=$('slider').value;
     $('rangeHelp').textContent='';
   }
@@ -1139,69 +2315,557 @@ function drawData(c,index,value,bars){
     }
   }
 }
-function draw(){
-  const guide=lessons[current].l[5],c=$('chart').getContext('2d');
-  const {width:w,height:h}=c.canvas;
-  c.clearRect(0,0,w,h);
-  if(!guide){
-    c.lineWidth=1;c.strokeStyle='#dce6e8';
-    for(let i=0;i<6;i++){
-      c.beginPath();c.moveTo(40,30+i*45);c.lineTo(610,30+i*45);c.stroke();
+function drawML(c,index,value,bars){
+  const teal='#087e80',orange='#af5725',ink='#20343c',pale='#dce6e8';
+  const sum=xs=>xs.reduce((a,b)=>a+b,0);
+  const mean=xs=>sum(xs)/xs.length;
+  c.font=Math.max(18,Math.ceil(13*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  function label(text,x,y,width){
+    c.fillStyle=ink;c.fillText(text,x,y,width);
+  }
+  function stroke(points,color,width=3,dashed=false){
+    c.beginPath();
+    points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+    c.strokeStyle=color;c.lineWidth=width;
+    if(dashed)c.setLineDash([12,8]);
+    c.stroke();c.setLineDash([]);
+  }
+  function dot([x,y],color,filled=true){
+    c.beginPath();c.arc(x,y,8,0,2*Math.PI);
+    c.fillStyle=filled?color:'white';c.fill();
+    c.strokeStyle=color;c.lineWidth=3;c.stroke();
+  }
+  function axes(xs,ys,xName,yName){
+    const xAt=x=>111+477*(x-xs[0])/(xs.at(-1)-xs[0]);
+    const yAt=y=>236-176*(y-ys[0])/(ys.at(-1)-ys[0]);
+    label(yName,48,30,90);label(xName,48,285,90);
+    for(const y of ys){
+      stroke([[100,yAt(y)],[601,yAt(y)]],y===0?'#9aafb7':pale,2);
+      label(y,68,yAt(y)+10,66);
+    }
+    for(const x of xs)label(x,xAt(x),285,70);
+    return (x,y)=>[xAt(x),yAt(y)];
+  }
+  switch(index){
+    case 12:{
+      const km=[0,1,2,3,4],minutes=[1,3,4,7,9];
+      const xBar=mean(km),yBar=mean(minutes);
+      const dx=km.map(x=>x-xBar);
+      const best=sum(dx.map((d,i)=>d*(minutes[i]-yBar)))/sum(dx.map(d=>d*d));
+      const intercept=m=>yBar-m*xBar;
+      const predict=(x,m)=>m*x+intercept(m);
+      const mse=m=>mean(km.map((x,i)=>(minutes[i]-predict(x,m))**2));
+      const point=axes(km,[-4,0,4,8,12,16],'km',local('min','phút'));
+      const line=m=>[point(0,predict(0,m)),point(4,predict(4,m))];
+      km.forEach((x,i)=>stroke([point(x,minutes[i]),point(x,predict(x,value))],ink));
+      stroke(line(value),orange,5);
+      stroke(line(best),teal,4,true);
+      km.forEach((x,i)=>dot(point(x,minutes[i]),ink));
+      return [
+        local('Trial intercept (min)','Hệ số chặn thử (phút)')+' '+intercept(value).toFixed(2),
+        local('Trial MSE (min²)','MSE thử (phút²)')+' '+mse(value).toFixed(3),
+        local('Fitted slope (min/km)','Hệ số góc tối ưu (phút/km)')+' '+best.toFixed(2),
+        local('Fitted intercept (min)','Hệ số chặn tối ưu (phút)')+' '+intercept(best).toFixed(2),
+        local('Fitted MSE (min²)','MSE tối ưu (phút²)')+' '+mse(best).toFixed(3)
+      ].join('\n');
+    }
+    case 13:{
+      const xs=[-3,-2,-1,0,1,2,3];
+      const sigmoid=x=>1/(1+Math.exp(-x));
+      const ps=xs.map(sigmoid),alerts=ps.map(p=>Number(p>=value));
+      const point=axes(xs,[0,0.5,1],'x','p');
+      stroke(Array.from({length:121},(_,i)=>{
+        const x=i/20-3;
+        return point(x,sigmoid(x));
+      }),teal,4);
+      stroke([point(-3,value),point(3,value)],orange,4,true);
+      xs.forEach((x,i)=>dot(point(x,ps[i]),ink,alerts[i]));
+      return [
+        'p '+ps.map(p=>p.toFixed(3)).join(' '),
+        local('Alerts ','Cảnh báo ')+alerts.join(' '),
+        local('Alert count ','Số cảnh báo ')+sum(alerts)
+      ].join('\n');
+    }
+    case 14:{
+      const truth=[0,0,0,1,0,1,1,1];
+      const stump=s=>truth.map((_,x)=>Number(x>=s));
+      const error=row=>row.filter((v,i)=>v!==truth[i]).length/row.length;
+      const single=stump(value),left=stump(3),right=stump(5);
+      const vote=single.map((v,i)=>Number(left[i]+v+right[i]>=2));
+      const cuts=[1,2,3,4,5,6,7],errors=cuts.map(s=>error(stump(s)));
+      const minimum=Math.min(...errors);
+      const best=cuts.filter((s,i)=>errors[i]===minimum);
+      const names=['cm',local('Truth','Thực tế'),local('Stump','Cây đơn'),local('Vote','Đa số')];
+      [truth.map((_,x)=>x),truth,single,vote].forEach((row,j)=>{
+        const y=42+71*j;
+        label(names[j],70,y,130);
+        row.forEach((v,i)=>{
+          const x=171+60*i;
+          if(j){
+            c.fillStyle=j>1&&v!==truth[i]?orange:teal;
+            c.fillRect(x-25,y-37,50,54);
+          }
+          c.fillStyle=j?'white':ink;c.fillText(v,x,y);
+        });
+      });
+      stroke([[141+60*value,8],[141+60*value,211]],ink,4);
+      return [
+        local('Stump ','Cây đơn ')+single.join(' '),
+        local('Vote ','Đa số ')+vote.join(' '),
+        local('Stump error ','Tỉ lệ lỗi của cây ')+error(single).toFixed(3),
+        local('Vote error ','Tỉ lệ lỗi khi bỏ phiếu ')+error(vote).toFixed(3),
+        local('Best splits (cm) ','Ngưỡng tốt nhất (cm) ')+best.join(' '),
+        local('Minimum error ','Tỉ lệ lỗi nhỏ nhất ')+minimum.toFixed(3)
+      ].join('\n');
+    }
+    case 15:{
+      const points=[[0,1],[1,0],[3,4],[4,3],[8,9],[9,8]];
+      const centers=[[0,0],[value,value]],colors=[teal,orange];
+      const dist2=([x,y],[a,b])=>(x-a)**2+(y-b)**2;
+      const group=points.map(p=>dist2(p,centers[0])<=dist2(p,centers[1])?0:1);
+      const center=ps=>[mean(ps.map(p=>p[0])),mean(ps.map(p=>p[1]))];
+      const updated=centers.map((start,j)=>{
+        const members=points.filter((_,i)=>group[i]===j);
+        return members.length?center(members):start;
+      });
+      const sse=cs=>sum(points.map((p,i)=>dist2(p,cs[group[i]])));
+      // Symmetry and positive covariance make (1,1)/√2 the first principal axis.
+      const [mx,my]=center(points);
+      const along=sum(points.map(([x,y])=>((x-mx)+(y-my))**2/2));
+      const total=sum(points.map(p=>dist2(p,[mx,my])));
+      const point=([x,y])=>[83+21*x,241-21*y];
+      for(const k of [0,5,10]){
+        stroke([point([k,0]),point([k,10])],pale,2);
+        stroke([point([0,k]),point([10,k])],pale,2);
+        label(k,42,point([0,k])[1]+10,55);
+        label(k,point([k,0])[0],285,62);
+      }
+      stroke([point([0,0]),point([10,10])],ink,3,true);
+      points.forEach((p,i)=>dot(point(p),colors[group[i]]));
+      centers.forEach((p,j)=>{
+        const [x,y]=point(p),size=value===0&&j===0?30:20;
+        c.fillStyle=colors[j];c.fillRect(x-size/2,y-size/2,size,size);
+        c.fillRect(350,52+65*j,22,22);
+        label('AB'[j]+' ('+p.join(', ')+')',490,74+65*j,210);
+      });
+      stroke([[344,195],[394,195]],ink,3,true);
+      label('PC1',490,205,150);
+      label('x, y (km)',470,272,240);
+      const coords=xy=>xy.map(x=>x.toFixed(2)).join(' ');
+      return [
+        local('Groups ','Nhóm ')+group.map(j=>'AB'[j]).join(' '),
+        local('New A (km) ','Tâm A mới (km) ')+coords(updated[0]),
+        local('New B (km) ','Tâm B mới (km) ')+coords(updated[1]),
+        local('SSE before (km²) ','SSE trước (km²) ')+sse(centers).toFixed(2),
+        local('SSE after (km²) ','SSE sau (km²) ')+sse(updated).toFixed(2),
+        local('PC1 variance share ','Tỉ lệ phương sai của PC1 ')+(100*along/total).toFixed(2)+'%'
+      ].join('\n');
+    }
+    case 16:{
+      const scores=[.1,.6,.4,.8,.9],truth=[0,0,1,1,1];
+      let tp=0,fp=0,fn=0,tn=0;
+      scores.forEach((p,i)=>{
+        if(p>=value){if(truth[i])tp++;else fp++}
+        else if(truth[i])fn++;
+        else tn++;
+      });
+      const ratio=(a,b)=>b?a/b:null;
+      const rates=[ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(2*tp,2*tp+fp+fn)];
+      const names=[local('Precision','P (độ chuẩn xác)'),local('Recall','R (độ bao phủ)'),'F1'];
+      bars(rates,local(names,['P','R','F1']));
+      return ['TP FP FN TN '+[tp,fp,fn,tn].join(' '),...rates.map((r,i)=>
+        names[i]+' '+(r===null?'N/A':r.toFixed(3)))].join('\n');
     }
   }
-  let vals=[],labels=[],p='',msg='';
+}
+function drawDeep(c,index,value,bars){
+  const teal='#087e80',orange='#af5725',ink='#20343c',pale='#dce6e8';
+  const fixed=x=>x.toFixed(3),four=x=>x.toFixed(4);
+  c.font=Math.max(18,Math.ceil(13*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  function label(text,x,y,width){
+    c.fillStyle=ink;c.fillText(text,x,y,width);
+  }
+  function path(points,color,dashed=false){
+    c.beginPath();
+    points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+    c.strokeStyle=color;c.lineWidth=4;
+    if(dashed)c.setLineDash([10,8]);
+    c.stroke();c.setLineDash([]);
+  }
+  function dot([x,y],color,radius){
+    c.beginPath();c.arc(x,y,radius,0,2*Math.PI);
+    c.fillStyle=color;c.fill();
+  }
+  function grid(rows,x,width,heading,shade){
+    const height=225/rows.length;
+    label(heading,x+width*rows[0].length/2,36,width*rows[0].length);
+    rows.forEach((row,r)=>row.forEach((v,j)=>{
+      const fill=shade(v,r,j);
+      c.fillStyle=fill;c.fillRect(x+j*width,56+r*height,width-3,height-3);
+      c.fillStyle=fill===pale?ink:'white';
+      c.fillText(v,x+(j+.5)*width-2,56+(r+.5)*height+8,width-9);
+    }));
+  }
+  switch(index){
+    case 17:{
+      const z=value-0.2*2,relu=Math.max(0,z),sigmoid=1/(1+Math.exp(-z));
+      bars([relu,sigmoid],['ReLU','Sigmoid']);
+      return local('Net input ','Tổng đầu vào ')+fixed(z)+'\nReLU '+fixed(relu)+'\nSigmoid '+fixed(sigmoid);
+    }
+    case 18:{
+      const predict=w=>1.5*Math.max(0,2*w);
+      const loss=w=>(predict(w)-9)**2;
+      const grad=value>0?2*(predict(value)-9)*1.5*2:0;
+      const updated=value-0.05*grad;
+      const point=w=>[134+76*w,235-2.4*loss(w)];
+      for(const y of [0,36,81]){
+        const h=235-2.4*y;
+        path([[58,h],[514,h]],pale);
+        label(y,27,h+9,52);
+      }
+      label('L',565,48,56);label('w',565,283,56);
+      for(const w of [-1,0,1,2,3,4,5])label(w,point(w)[0],283,62);
+      path(Array.from({length:121},(_,k)=>point(k/20-1)),ink);
+      path([point(value),point(updated)],orange,true);
+      dot(point(value),orange,16);dot(point(value),'white',10);
+      dot(point(updated),teal,8);
+      return [
+        local('Prediction ','Dự đoán ')+fixed(predict(value)),
+        local('Loss ','Mất mát ')+fixed(loss(value)),
+        'Gradient '+fixed(grad),
+        local('New weight ','Trọng số mới ')+fixed(updated),
+        local('New loss ','Mất mát mới ')+four(loss(updated))
+      ].join('\n');
+    }
+    case 19:{
+      const image=Array.from({length:5},(_,r)=>Array.from({length:5},(_,j)=>
+        Number(r>0&&r<4&&j>0&&j<4)));
+      // Each kernel row is gain × [−1, 0, 1]. No padding or kernel flip.
+      const out=Array.from({length:3},(_,r)=>Array.from({length:3},(_,j)=>{
+        let diff=0;
+        for(let i=r;i<r+3;i++)diff+=image[i][j+2]-image[i][j];
+        return value*diff;
+      }));
+      grid(image,32,45,local('Input','Đầu vào'),v=>v?pale:ink);
+      grid(out,315,100,local('Feature map','Bản đồ đặc trưng'),v=>v>0?teal:v<0?orange:pale);
+      return local('Feature map','Bản đồ đặc trưng')+'\n'+out.map(row=>row.map(fixed).join(' ')).join('\n');
+    }
+    case 20:{
+      const scores=[[.1,.8],[.6,.4]],truth=[[0,1],[1,0]];
+      let intersection=0,union=0;
+      const mask=scores.map((row,r)=>row.map((score,j)=>{
+        const v=Number(score>value);
+        if(v&&truth[r][j])intersection++;
+        if(v||truth[r][j])union++;
+        return v;
+      }));
+      const shade=v=>v?teal:pale;
+      grid(scores,11,96,local('Scores','Điểm'),()=>pale);
+      grid(mask,225,96,local('Mask','Dự đoán'),(v,r,j)=>v===truth[r][j]?shade(v):orange);
+      grid(truth,439,96,local('Truth','Tham chiếu'),shade);
+      return [
+        local('Mask','Mặt nạ'),...mask.map(row=>row.join(' ')),
+        local('Intersection (px) ','Phần giao (px) ')+intersection,
+        local('Union (px) ','Phần hợp (px) ')+union,
+        'IoU '+(union?fixed(intersection/union):'N/A')
+      ].join('\n');
+    }
+    case 21:{
+      const f=1/(1+Math.exp(-value)),signal=[1,0,0,1,0];
+      let r=0,cell=0;
+      const states=signal.map(x=>{
+        r=Math.tanh(x+0.5*r);
+        cell=f*cell+0.5*Math.tanh(x);
+        return [r,cell,0.5*Math.tanh(cell)];
+      });
+      const point=(t,y)=>[91+100*t,234-196*y];
+      for(const y of [0,.5,1]){
+        path([point(0,y),point(4,y)],pale);label(y,37,point(0,y)[1]+9,65);
+      }
+      label('t',37,282,60);
+      signal.forEach((_,t)=>label(t+1,point(t,0)[0],282,60));
+      [ink,teal,orange].forEach((color,j)=>{
+        const points=states.map((row,t)=>point(t,row[j]));
+        path(points,color,j===0);
+        for(const p of points)dot(p,color,7);
+        path([[522,69+64*j],[577,69+64*j]],color,j===0);
+        label('rch'[j],605,78+64*j,44);
+      });
+      return [
+        local('Forget gate ','Cổng quên ')+four(f),
+        local('t   RNN    Cell   LSTM','t   RNN   Ô nhớ   LSTM'),
+        ...states.map((row,t)=>(t+1)+' '+row.map(four).join(' '))
+      ].join('\n');
+    }
+    case 22:{
+      const scores=[value,0,-value].map(s=>s/Math.SQRT2);
+      const max=Math.max(...scores),terms=scores.map(s=>Math.exp(s-max));
+      const sum=xs=>xs.reduce((a,b)=>a+b,0);
+      const total=sum(terms),weights=terms.map(x=>x/total);
+      const output=sum([10,20,40].map((mm,j)=>mm*weights[j]));
+      bars(weights,['A','B','C']);
+      return [
+        local('Scores ','Điểm ')+scores.map(four).join(' '),
+        local('Weights ','Trọng số ')+weights.map(four).join(' '),
+        local('Weight sum ','Tổng trọng số ')+four(sum(weights)),
+        local('Output (mm) ','Đầu ra (mm) ')+fixed(output)
+      ].join('\n');
+    }
+  }
+}
+function drawBackend(c,index,value){
+  const teal='#087e80',orange='#af5725',ink='#20343c',pale='#dce6e8';
+  c.font=Math.max(18,Math.ceil(13*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  function label(text,x,y,width,color=ink){
+    c.fillStyle=color;c.fillText(text,x,y,width);
+  }
+  function rect(x,y,w,h,color){
+    c.fillStyle=color;c.fillRect(x,y,w,h);
+  }
+  switch(index){
+    case 23:{
+      // The slider supplies a numeric area. Python also validates the request shape and type.
+      const valid=value>0&&value<=100000;
+      const hectares=valid?value/10000:null;
+      const minutes=valid?1+2*hectares:null;
+      const stages=[
+        [local('Request','Yêu cầu'),value+' m²'],
+        [local('Feature','Đặc trưng'),valid?hectares.toFixed(2)+' ha':'—'],
+        [local('Review time','Thời gian rà soát'),valid?minutes.toFixed(1)+local(' min',' phút'):'—']
+      ];
+      stages.forEach(([name,reading],i)=>{
+        const top=14+101*i;
+        if(i)rect(317,top-32,6,32,pale);
+        rect(35,top,570,69,pale);
+        rect(318,top,287,69,valid?teal:i===0?orange:pale);
+        label(name,176,top+44,260);
+        label(reading,461,top+44,263,valid||i===0?'white':ink);
+      });
+      if(!valid)return JSON.stringify({error:'invalid_area_m2'},null,2);
+      // The 2500 m² step gives half-minute increments. Match Python's float display.
+      return '{\n  "model_version": "v1",\n  "review_minutes": '+minutes.toFixed(1)+'\n}';
+    }
+    case 24:{
+      const gap=4,fill=(value-1)*gap,service=10+2*value,first=fill+service;
+      const capacity=1000*value/service,arrival=1000/gap;
+      const fits=first<=60&&capacity>arrival;
+      const end=Math.max(80,20*Math.ceil(first/20)),scale=440/end;
+      const left=145,deadline=left+60*scale;
+      label(local('First','Đầu'),70,113,126);
+      label(local('Last','Cuối'),70,200,126);
+      rect(left,74,fill*scale,60,orange);
+      for(const y of [74,161])rect(left+fill*scale,y,service*scale,60,teal);
+      rect(left,244,440,3,ink);
+      rect(deadline-2,55,4,192,ink);
+      label('60 ms',deadline,39,142);
+      label('0',left,285,60);
+      label(end+' ms',585,285,103);
+      return [
+        local('Fill (ms) ','Chờ đủ lô (ms) ')+fill,
+        local('Service (ms) ','Xử lý (ms) ')+service,
+        local('First / last (ms) ','Đầu / cuối (ms) ')+first+' / '+service,
+        local('Capacity (req/s) ','Công suất (yêu cầu/s) ')+capacity.toFixed(2),
+        local('Arrivals (req/s) ','Tốc độ đến (yêu cầu/s) ')+arrival.toFixed(2),
+        local('Meets both rules ','Đạt cả hai điều kiện ')+(fits?local('yes','có'):local('no','không'))
+      ].join('\n');
+    }
+    case 25:{
+      // Four synthetic cases, each with an observed review duration and a service time per version.
+      const cases=[[1,3],[2,7],[3,8],[4,11]];
+      const versions={
+        1:[2,[18,22,23,24]],2:[2.5,[19,23,27,30]],3:[3,[14,16,20,24]],
+        4:[2.4,[17,19,22,31]],5:[1.5,[14,16,18,20]]
+      };
+      const mae=m=>cases.reduce((sum,[x,y])=>sum+Math.abs(1+m*x-y),0)/cases.length;
+      const [slope,times]=versions[value];
+      const current=mae(versions[1][0]),trial=mae(slope),peak=Math.max(...times),limit=30;
+      const improves=trial<current,fast=peak<=limit;
+      function gate(y,name,actual,cutoff,max,pass,decimals=0){
+        label(name,150,y,270);
+        label(actual.toFixed(decimals)+' '+(pass?'✓':'×'),485,y,220);
+        const scale=560/max;
+        rect(40,y+22,560,48,pale);
+        rect(40,y+22,actual*scale,48,pass?teal:orange);
+        rect(38+cutoff*scale,y+12,4,68,ink);
+      }
+      gate(44,local('MAE (min)','MAE (phút)'),trial,current,2.5,improves,2);
+      gate(190,local('Peak (ms)','Cao nhất (ms)'),peak,limit,40,fast);
+      return [
+        local('Current MAE (min) ','MAE hiện tại (phút) ')+current.toFixed(2),
+        local('Candidate MAE (min) ','MAE ứng viên (phút) ')+trial.toFixed(2),
+        local('Peak / limit (ms) ','Cao nhất / giới hạn (ms) ')+peak+' / '+limit,
+        local('Selected v','Chọn v')+(improves&&fast?value:1)
+      ].join('\n');
+    }
+  }
+}
+function drawGenAI(c,index,value,bars){
+  const teal='#087e80',orange='#af5725',ink='#20343c',pale='#dce6e8';
+  const fixed=x=>x.toFixed(3);
+  const list=ids=>"["+ids.map(id=>"'"+id+"'").join(', ')+"]";
+  c.font=Math.max(18,Math.ceil(13*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  function label(text,x,y,width,color=ink){
+    c.fillStyle=color;c.fillText(text,x,y,width);
+  }
+  function rect(x,y,w,h,color){
+    c.fillStyle=color;c.fillRect(x,y,w,h);
+  }
+  switch(index){
+    case 26:{
+      const text='map maps map',vocab=[' ','m','a','p','s','ma','map'];
+      let parts=[...text];
+      for(const [left,right] of [['m','a'],['ma','p']]){
+        const merged=[];
+        for(let i=0;i<parts.length;i++){
+          if(parts[i]===left&&parts[i+1]===right){
+            merged.push(left+right);i++;
+          }else merged.push(parts[i]);
+        }
+        parts=merged;
+      }
+      const ids=parts.map(p=>vocab.indexOf(p)),kept=ids.slice(0,value);
+      label(text,320,52,550);
+      label('ID',41,233,70);
+      ids.forEach((id,j)=>{
+        const x=120+89*j;
+        rect(x-42,90,84,83,j<value?teal:pale);
+        label(id===0?'·':vocab[id],x,141,74,j<value?'white':ink);
+        label(id,x,233,74);
+      });
+      return [
+        local('Full IDs [','Tất cả ID [')+ids.join(', ')+']',
+        local('Kept IDs [','ID giữ lại [')+kept.join(', ')+']',
+        local('Dropped ','Số bị bỏ ')+(ids.length-kept.length),
+        local("Decoded '","Giải mã '")+kept.map(id=>vocab[id]).join('')+"'"
+      ].join('\n');
+    }
+    case 27:{
+      const docs=[[1,0],[0,1],[1,1]];
+      const scores=docs.map(([x,y])=>(x+value*y)/(Math.hypot(x,y)*Math.hypot(1,value)));
+      const order=[0,1,2].sort((i,j)=>scores[j]-scores[i]||i-j);
+      bars(scores,['A','B','C']);
+      return local('Cosines A B C ','Cosin A B C ')+scores.map(fixed).join(' ')+'\n'+
+        local('Ranking ','Xếp hạng ')+order.map(j=>'ABC'[j]).join(' ');
+    }
+    case 28:{
+      const sites=[[0,0],[1,2],[4,3]],q=[value,1];
+      const distances=sites.map(([x,y])=>Math.hypot(x-q[0],y-q[1]));
+      const top=[0,1,2].sort((i,j)=>distances[i]-distances[j]||i-j).slice(0,2);
+      // Use the same pixels per kilometre on both axes.
+      const point=([x,y])=>[188+62*x,229-62*y];
+      function dot(p,color){
+        c.beginPath();c.arc(...point(p),10,0,2*Math.PI);c.fillStyle=color;c.fill();
+      }
+      for(let x=0;x<=4;x++){
+        rect(point([x,0])[0]-1,43,2,186,pale);
+        label(x,point([x,0])[0],284,54);
+      }
+      for(let y=0;y<=3;y++){
+        rect(188,point([0,y])[1]-1,248,2,pale);
+        label(y,89,point([0,y])[1]+10,50);
+      }
+      label('km',89,284,75);
+      label('Q',142,177,45,orange);
+      for(const j of top){
+        c.beginPath();c.moveTo(...point(q));c.lineTo(...point(sites[j]));
+        c.lineWidth=5;c.strokeStyle=teal;c.stroke();
+      }
+      sites.forEach((p,j)=>dot(p,top.includes(j)?teal:ink));
+      label('A',145,240,44);label('B',250,71,44);label('C',480,55,44);
+      dot(q,orange);
+      return local('Distances A B C (km) ','Khoảng cách A B C (km) ')+distances.map(fixed).join(' ')+'\n'+
+        local('Top two ','Hai mốc gần nhất ')+top.map(j=>'ABC'[j]).join(' ');
+    }
+    case 29:{
+      const park='harbor park',query=new Set((park+' shade tree').split(' '));
+      const docs=[
+        ['A','harbor park','shade tree survey',null],
+        ['B','ridge park','shade tree','oak'],
+        ['C','harbor park','tree','elm'],
+        ['D','west lake','birds',null]
+      ].map(([id,place,description,species])=>{
+        const words=new Set([place,description,species].join(' ').split(' '));
+        const score=[...query].filter(w=>words.has(w)).length;
+        return {id,place,species,score};
+      });
+      const ranked=[...docs].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+      const context=ranked.slice(0,value);
+      const support=context.filter(d=>d.place===park&&d.species);
+      ranked.forEach((d,j)=>{
+        const y=14+70*j,color=j<value?teal:pale;
+        rect(42,y,62,52,color);label(d.id,73,y+37,55,j<value?'white':ink);
+        rect(120,y,92*d.score,52,color);
+        label(d.score,528,y+37,50);
+        if(support.includes(d))label('✓',588,y+37,52,teal);
+      });
+      const lines=[
+        local('Scores A B C D ','Điểm A B C D ')+docs.map(d=>d.score).join(' '),
+        local('Context ','Ngữ cảnh ')+list(context.map(d=>d.id))
+      ];
+      if(new Set(support.map(d=>d.species)).size===1){
+        lines.push(local('Species ','Loài ')+support[0].species,local('Sources ','Nguồn ')+list(support.map(d=>d.id)));
+      }else lines.push(local('Abstain','Từ chối trả lời'));
+      return lines.join('\n');
+    }
+    case 30:{
+      // The two factors retain the first r nonzero diagonal entries. α/r = 1.
+      const target=[4,3,2,1];
+      const delta=target.map((d,i)=>i<value?d:0);
+      const residual=Math.hypot(...target.map((d,i)=>d-delta[i]));
+      const base=target.length**2,adapter=2*target.length*value;
+      bars([base,adapter],[local('Full','Toàn bộ'),'LoRA']);
+      return [
+        local('Base parameters ','Tham số gốc ')+base,
+        local('Adapter parameters ','Tham số bộ điều hợp ')+adapter,
+        local('Update rank ','Hạng cập nhật ')+delta.filter(Boolean).length,
+        local('Output ','Đầu ra ')+delta.map(d=>(1+d).toFixed(1)).join(' '),
+        local('Residual norm ','Chuẩn phần dư ')+fixed(residual)
+      ].join('\n');
+    }
+    case 31:{
+      const cases=[
+        [.20,false,false],[.60,true,false],[.75,false,false],
+        [.80,true,false],[.90,false,false],[.95,true,true]
+      ];
+      let answered=0,supported=0,blocked=0;
+      cases.forEach(([score,grounded,block],j)=>{
+        const x=70+100*j,release=!block&&score>=value;
+        if(block)blocked++;
+        if(release){answered++;if(grounded)supported++}
+        const color=block?ink:release?(grounded?teal:orange):pale;
+        const status=block?local('Block','Chặn'):release?(grounded?'✓':'×'):'–';
+        label('ABCDEF'[j],x,34,88);
+        label(score.toFixed(2),x,75,89);
+        rect(x-33,233-135*score,66,135*score,color);
+        label(status,x,281,94);
+      });
+      rect(16,231-135*value,608,4,ink);
+      const rate=(n,d)=>d?(100*n/d).toFixed(2)+'%':'N/A';
+      return [
+        local('Answered / total ','Trả lời / tổng ')+answered+' / '+cases.length,
+        local('Policy blocks ','Chặn theo chính sách ')+blocked,
+        local('Unsupported answers ','Câu trả lời thiếu căn cứ ')+(answered-supported),
+        local('Coverage ','Độ bao phủ ')+rate(answered,cases.length),
+        local('Support among answers ','Tỉ lệ trả lời có căn cứ ')+rate(supported,answered)
+      ].join('\n');
+    }
+  }
+}
+function draw(){
+  const vi=projectOpen?viProject:viLessons[current],control=activeLesson()[5].control;
+  const c=$('chart').getContext('2d'),{width:w,height:h}=c.canvas;
+  c.clearRect(0,0,w,h);
+  let vals=[],labels=[];
   const bars=(v,l)=>{vals=v;labels=l};
-  const line=v=>{
-    const lo=Math.min(...v,0),hi=Math.max(...v,1);
-    c.strokeStyle='#087e80';c.lineWidth=3;c.beginPath();
-    v.forEach((a,i)=>{
-      const x=45+i*550/Math.max(1,v.length-1),y=250-210*(a-lo)/(hi-lo);
-      i?c.lineTo(x,y):c.moveTo(x,y);
-    });
-    c.stroke();
-  };
   const f=x=>x.toFixed(3);
-  const value=$('slider').valueAsNumber,t=value/100;
-  if(guide){
-    const vi=viLessons[current];
-    p=local(guide.control.name,vi.control)+': '+value+local(guide.control.unit,vi.unit??guide.control.unit);
-    msg=lessons[current].i===0?drawMath(c,current,value,bars):drawData(c,current,value,bars);
-  }else switch(current){
-case 12:{let a=4*t;p=local('Slope (intercept 1): ','Hệ số góc (tung độ gốc 1): ')+f(a);line([0,1,2,3,4].map(x=>a*x+1));msg=local('MSE: ','Sai số bình phương trung bình (MSE): ')+f([1,3,4,7,9].reduce((s,y,x)=>s+(y-a*x-1)**2,0)/5);break}
-case 13:{
-  const scores=[-3,-2,-1,0,1,2,3].map(x=>1/(1+Math.exp(-x)));
-  const count=scores.filter(score=>score>=t).length;
-  p=local('Threshold: ','Ngưỡng: ')+f(t);bars([count,scores.length-count],[local('Positive','Dương tính'),local('Negative','Âm tính')]);
-  msg=local('Predicted positives: ','Số dự đoán dương tính: ')+count;break
-}
-case 14:{let n=Math.round(t*8),y=[0,0,0,1,0,1,1,1];p=local('Split: ','Điểm chia: ')+n;bars([n,8-n],[local('Left','Trái'),local('Right','Phải')]);msg=local('Error: ','Tỉ lệ lỗi: ')+f(y.filter((v,i)=>v!==+(i>=n)).length/8);break}
-case 15:{let a=t*10;p=local('Centroid x (1D): ','Tọa độ x của tâm cụm (1D): ')+f(a);let n=[0,1,8,9].filter(x=>Math.abs(x-a)<Math.abs(x-9)).length;bars([n,4-n],[local('Cluster A','Cụm A'),local('Cluster B','Cụm B')]);msg=local('Nearest centroid assignments','Gán điểm cho tâm cụm gần nhất');break}
-case 16:{
-  const ps=[.1,.6,.4,.8,.9],ys=[0,0,1,1,1],pred=ps.map(x=>x>=t);
-  const count=pred.filter(Boolean).length,tp=pred.filter((v,i)=>v&&ys[i]).length;
-  p=local('Threshold: ','Ngưỡng: ')+f(t);bars([count?tp/count:null,tp/3],[local('Precision','Độ chính xác'),local('Recall','Độ bao phủ')]);
-  msg=local('Predicted positives: ','Số dự đoán dương tính: ')+count+(count?'':local(' (precision N/A)',' (precision không xác định)'));break
-}
-case 17:{
-  const a=4*t-2,z=a-0.2*2;
-  p=local('First weight: ','Trọng số thứ nhất: ')+f(a);bars([Math.max(0,z),1/(1+Math.exp(-z))],['ReLU','Sigmoid']);
-  msg=local('Weighted sum: ','Tổng có trọng số: ')+f(z);break
-}
-case 18:{let a=5*t;p=local('Weight: ','Trọng số: ')+f(a);bars([(3*a-9)**2,Math.abs(6*(3*a-9))],[local('Loss','Mất mát'),'|Gradient|']);msg=local('Signed gradient: ','Gradient có dấu: ')+f(6*(3*a-9));break}
-case 19:p=local('Kernel strength: ','Cường độ bộ lọc: ')+f(t*2);bars(Array(9).fill(6*t*2),['1','2','3','4','5','6','7','8','9']);msg=local('Horizontal gradient: ','Gradient theo chiều ngang: ')+f(12*t);break;
-case 20:{let a=[.1,.8,.6,.4],y=[0,1,1,0],m=a.map(v=>v>t);p=local('Mask threshold: ','Ngưỡng mặt nạ: ')+f(t);m.forEach((v,i)=>{c.fillStyle=v?'#087e80':'#dce6e8';c.fillRect(230+i%2*90,45+Math.floor(i/2)*90,85,85)});msg='IoU: '+f(m.filter((v,i)=>v&&y[i]).length/m.filter((v,i)=>v||y[i]).length);break}
-case 21:{let h=0;p=local('State retention: ','Tỉ lệ giữ trạng thái: ')+f(t);line([1,0,0,1,0].map(x=>h=t*h+x));msg=local('Final state: ','Trạng thái cuối: ')+f(h);break}
-case 22:{let q=4*t-2,a=[q,0,-q].map(x=>Math.exp(x/Math.sqrt(2))),s=a.reduce((x,y)=>x+y);p=local('Query strength: ','Cường độ truy vấn: ')+f(q);bars(a.map(x=>x/s),[local('Key A','Khóa A'),local('Key B','Khóa B'),local('Key C','Khóa C')]);msg=local('Attention weights sum to 1','Tổng các trọng số chú ý bằng 1');break}
-case 23:p=local('Feature: ','Đặc trưng: ')+f(t*10);bars([t*10,2*t*10+1],[local('Input','Đầu vào'),local('Prediction','Dự đoán')]);msg=local('Prediction: ','Dự đoán: ')+f(2*t*10+1);break;
-case 24:{let b=1+Math.round(t*63),l=10+2*b;p=local('Batch size: ','Kích thước lô: ')+b;bars([1000*b/l],[local('Items/sec','Phần tử/giây')]);msg=local('Batch latency: ','Độ trễ mỗi lô: ')+l+' ms';break}
-case 25:p=local('Candidate error: ','Sai số ứng viên: ')+f(t*.4);bars([.2,t*.4],[local('Current','Hiện tại'),local('Candidate','Ứng viên')]);msg=t*.4<.2?local('Promote candidate (toy rule)','Chọn mô hình ứng viên (quy tắc minh họa)'):local('Retain current','Giữ mô hình hiện tại');break;
-case 26:{let words='urban heat intelligence uses satellite data'.split(' '),n=Math.round(t*6);p=local('Token budget: ','Giới hạn token: ')+n;bars([n,6-n],[local('Retained','Giữ lại'),local('Dropped','Loại bỏ')]);msg=words.slice(0,n).join(' ')||local('(no tokens)','(không có token)');break}
-case 27:p=local('Query feature B: ','Đặc trưng B của truy vấn: ')+f(t);bars([1,t,(1+t)/Math.sqrt(2)].map(x=>x/Math.sqrt(1+t*t)),[local('Doc A','Tài liệu A'),local('Doc B','Tài liệu B'),local('Doc C','Tài liệu C')]);msg=local('Toy cosine similarities','Độ tương đồng cosin trong ví dụ minh họa');break;
-case 28:{let q=4*t;p=local('Query x: ','Tọa độ x của truy vấn: ')+f(q);let d=[[0,0],[1,2],[4,3]].map(([x,y])=>Math.hypot(x-q,y-1));bars(d,['A','B','C']);msg=local('Nearest: ','Gần nhất: ')+['A','B','C'][d.indexOf(Math.min(...d))];break}
-case 29:{let k=1+Math.round(t*2);p=local('Top k: ','Số kết quả k: ')+k;bars([2,1,0].slice(0,k),[local('Heat','Nhiệt'),local('Shade','Bóng râm'),local('Ocean','Đại dương')].slice(0,k));msg=['urban heat satellite data','tree shade reduces exposure','ocean salinity'].slice(0,k).join('\n');break}
-case 30:{let r=1+Math.round(t*3);p=local('Rank: ','Hạng: ')+r;bars([16,8*r],[local('Full','Toàn bộ'),'LoRA']);msg=local('Toy 4×4 matrix parameter counts','Số tham số của ma trận 4×4 minh họa');break}
-case 31:p=local('Acceptance threshold: ','Ngưỡng chấp nhận: ')+f(t);bars([[.2,.6,.8,.95].filter(x=>x>=t).length,[.2,.6,.8,.95].filter(x=>x<t).length],[local('Answer','Trả lời'),local('Abstain','Từ chối')]);msg=local('Toy evaluation scores','Điểm đánh giá giả lập');break;
-}
+  const value=$('slider').valueAsNumber;
+  const p=local(control.name,vi.control)+': '+value+local(control.unit,vi.unit??control.unit);
+  const drawGuide=[drawMath,drawData,drawML,drawDeep,drawBackend,drawGenAI][lessons[current].i];
+  const msg=projectOpen?drawProject(c,value):drawGuide(c,current,value,bars);
 if(vals.length){
   const max=Math.max(...vals,1),bw=480/vals.length;
   c.font=Math.max(16,Math.ceil(13*w/c.canvas.clientWidth))+'px system-ui';
@@ -1212,9 +2876,7 @@ if(vals.length){
     const x=65+i*bw,bh=200*(v??0)/max;
     c.fillStyle='#087e80';c.fillRect(x,245-bh,bw*.65,bh);
     c.fillStyle='#20343c';
-    // The CNN's nine equal responses share a readout below the plot.
-    if(current!==19 || c.measureText(values[i]).width<=bw-8)
-      c.fillText(values[i],x+bw*.325,238-bh,bw-4);
+    c.fillText(values[i],x+bw*.325,238-bh,bw-4);
     c.fillText(labels[i]||'',x+bw*.325,282,bw-4)
   })
 }else c.canvas.setAttribute('aria-label',p+' '+msg);
