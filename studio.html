@@ -11,46 +11,61 @@ article,.grid .panel{min-width:0;overflow-wrap:anywhere}
 #rangeHelp{display:block;color:#9c3c1a}
 #expected{margin-top:6px;min-height:0}
 #practice details details{margin-left:16px}
-</style><header><div><b>AI Learning Studio</b><br><small>Engineering curriculum / Modules 02–07</small></div><span id="status">Python: not loaded</span></header><main><aside><b>Your curriculum</b><p id="progressText"></p><progress id="progress" aria-labelledby="progressText" max="32" value="0"></progress><div id="nav"></div></aside><article><p id="storageWarning" role="alert" hidden></p><small id="crumb"></small><h1 id="title" tabindex="-1"></h1>
+header{gap:12px;flex-wrap:wrap}
+#status{margin-left:auto}
+#languages{display:flex;gap:3px;padding:3px;border:1px solid #80b6b9;border-radius:9px}
+#languages button{background:transparent;font-weight:600;padding:7px 12px}
+#languages button[aria-pressed=true]{background:#d9f1ee;color:#075e60}
+#languages button:focus-visible{outline:3px solid #ffcc79;outline-offset:2px}
+@media(max-width:620px){
+  header{padding:14px;gap:8px}
+  header>div:first-child{flex:1;min-width:145px}
+  #status{order:3;flex-basis:100%;font-size:14px}
+}
+</style><header><div><b>AI Learning Studio</b><br><small data-vi="Chương trình kỹ thuật / Học phần 02–07">Engineering curriculum / Modules 02–07</small></div><span id="status">Python: not loaded</span>
+<div id="languages" role="group" aria-label="Language">
+  <button type="button" lang="en" aria-label="English (EN)" aria-pressed="true" title="English">EN</button>
+  <button type="button" lang="vi" aria-label="Tiếng Việt (VI)" aria-pressed="false" title="Tiếng Việt">VI</button>
+</div></header><main><aside><b data-vi="Chương trình học">Your curriculum</b><p id="progressText"></p><progress id="progress" aria-labelledby="progressText" max="32" value="0"></progress><div id="nav"></div></aside><article><p id="storageWarning" role="alert" hidden data-vi="Không thể lưu, dữ liệu không hợp lệ hoặc đã thay đổi ở thẻ khác. Các thay đổi có thể chỉ được giữ tạm thời. Hãy sao chép nội dung đã sửa trước khi tải lại trang.">Storage unavailable, invalid or changed in another tab. Changes may be temporary. Copy your edits before reloading.</p><small id="crumb"></small><h1 id="title" tabindex="-1"></h1>
 <div id="overview" hidden>
-  <p><strong>Objective</strong> · <span id="goal"></span></p>
-  <p><strong>Prerequisites</strong> · <span id="needs"></span></p>
+  <p><strong data-vi="Mục tiêu">Objective</strong> · <span id="goal"></span></p>
+  <p><strong data-vi="Kiến thức cần có">Prerequisites</strong> · <span id="needs"></span></p>
 </div>
 <p id="theory"></p>
 <div id="study" hidden>
   <div id="formula"></div>
   <p id="analogy"></p>
   <details id="reasoning">
-    <summary>Derivation and further reading</summary>
+    <summary data-vi="Giải thích và tài liệu tham khảo">Derivation and further reading</summary>
     <p id="derivation"></p>
-    <a id="reading" href="https://mml-book.github.io/" target="_blank" rel="noreferrer"></a>
+    <div id="reading"></div>
   </details>
 </div>
-<div class="grid"><section class="panel"><h2>01 / Interactive lab</h2><p id="experiment"></p><canvas id="chart" width="640" height="300"></canvas><label id="param" for="slider"></label><input id="slider" type="range" min="0" max="100" value="50"><pre id="metric"></pre>
+<div class="grid"><section class="panel"><h2 data-vi="01 / Thực hành tương tác">01 / Interactive lab</h2><p id="experiment"></p><canvas id="chart" width="640" height="300"></canvas><label id="param" for="slider"></label><input id="slider" type="range" min="0" max="100" value="50"><pre id="metric"></pre>
 <div id="match" hidden>
   <label><code id="variable"></code> = <input id="exact" type="number" required aria-describedby="rangeHelp"></label>
   <span id="rangeHelp" role="status"></span>
-  <p>Set the same value in Python to compare results. Lab controls leave your code unchanged.</p>
-</div></section><section class="panel"><h2>02 / Python workspace</h2><textarea id="code" aria-label="Python code" spellcheck="false"></textarea><div class="toolbar"><button id="run">▶ Run Python</button><button class="secondary" id="reset">Reset code</button><button class="secondary" id="stop">Stop</button></div><small>First run downloads Python and required packages. Internet required.</small><pre id="output">Output appears here.</pre>
+  <p data-vi="Đặt cùng giá trị trong Python để so sánh kết quả. Các thao tác trên mô phỏng không làm thay đổi mã của bạn.">Set the same value in Python to compare results. Lab controls leave your code unchanged.</p>
+</div></section><section class="panel"><h2 data-vi="02 / Khu vực lập trình Python">02 / Python workspace</h2><textarea id="code" aria-label="Python code" spellcheck="false"></textarea><div class="toolbar"><button id="run" data-vi="▶ Chạy Python">▶ Run Python</button><button class="secondary" id="reset" data-vi="Khôi phục mã mẫu">Reset code</button><button class="secondary" id="stop" data-vi="Dừng">Stop</button></div><small data-vi="Lần chạy đầu tiên cần kết nối Internet để tải Python và các gói cần thiết.">First run downloads Python and required packages. Internet required.</small><pre id="output">Output appears here.</pre>
 <div id="reference" hidden>
-  <strong>Expected starter output</strong> · <code id="startValue"></code>
-  <pre id="expected"></pre>
+  <strong data-vi="Kết quả dự kiến của mã mẫu">Expected starter output</strong> · <code id="startValue"></code>
+  <pre id="expected" lang="en"></pre>
   <details id="starter" hidden>
-    <summary>View starter code without resetting your draft</summary>
-    <pre id="starterCode"></pre>
+    <summary data-vi="Xem mã mẫu và giữ nguyên bản nháp">View starter code without resetting your draft</summary>
+    <pre id="starterCode" lang="en"></pre>
   </details>
-</div></section></div><section class="panel"><h2>03 / Practice challenge</h2><p id="challenge"></p>
+</div></section></div><section class="panel"><h2 data-vi="03 / Bài tập thực hành">03 / Practice challenge</h2><p id="challenge"></p>
 <div id="practice" hidden>
-  <p><strong>Check your work</strong> · <span id="verify"></span></p>
+  <p><strong data-vi="Tự kiểm tra">Check your work</strong> · <span id="verify"></span></p>
   <details id="clue">
-    <summary>Hint</summary>
+    <summary data-vi="Gợi ý">Hint</summary>
     <p id="hint"></p>
     <details id="answer">
-      <summary>Worked answer</summary>
+      <summary data-vi="Lời giải chi tiết">Worked answer</summary>
       <p id="solution"></p>
     </details>
   </details>
-</div><label><input type="checkbox" id="done"> I completed the exercise and can explain the result.</label><p><button id="next">Next lesson →</button></p></section></article></main><script>
+</div><label><input type="checkbox" id="done"> <span data-vi="Tôi đã hoàn thành bài tập và có thể giải thích kết quả.">I completed the exercise and can explain the result.</span></label><p><button id="next" data-vi="Bài tiếp theo →">Next lesson →</button></p></section></article></main><script>
 const curriculum=[["Mathematics", [
   [
     "Vectors and dot products",
@@ -276,13 +291,518 @@ const curriculum=[["Mathematics", [
       "solution": "At 0.75 the multiplier is −0.5, x₁ = −2 m and L₁₀ ≈ 0.00001526 m². At 1 they are −1, −4 m and 16 m². At 1.1 they are −1.2, −4.8 m and about 613.402 m². Only 0.75 crosses and converges. At 0.5 the multiplier is zero."
     }
   ]
-]], ["Data Processing", [["NumPy and vectorization", "Array operations apply calculations to many observations.", "Change the threshold applied to a synthetic raster.", "import numpy as np\na=np.arange(25).reshape(5,5)\nprint(np.where(a>12,a,0))", "Normalize the raster to 0\u20131."], ["Pandas and data cleaning", "Missing values and duplicates affect downstream analysis.", "Change the imputation value in a sample series.", "import pandas as pd\ns=pd.Series([1,None,3,3,5])\nprint(s.fillna(s.median()).drop_duplicates())", "Compare mean and median imputation."], ["Feature engineering", "Scaling and derived features improve representation.", "Change the scale of a feature.", "import numpy as np\nx=np.array([10,20,30,40])\nprint((x-x.mean())/x.std())", "Implement min-max scaling."], ["Training data pipelines", "Split data before fitting transformations to prevent leakage.", "Change the train/test split.", "import numpy as np\nx=np.arange(20)\ntrain,test=x[:15],x[15:]\nprint(train,test)\nprint((test-train.mean())/train.std())", "Use a chronological split for temperature data."]]], ["Machine Learning", [["Linear regression", "Regression predicts continuous targets by minimizing error.", "Adjust slope and observe residual error.", "import numpy as np\nx=np.arange(5)\ny=np.array([1,3,4,7,9])\na,b=np.polyfit(x,y,1)\nprint(a,b,np.mean((y-(a*x+b))**2))", "Fit a quadratic and compare error."], ["Logistic regression", "The sigmoid maps a score to a probability.", "Change the classification threshold.", "import numpy as np\nx=np.arange(-3,4)\np=1/(1+np.exp(-x))\nprint(p,p>=.5)", "Compare thresholds .3 and .7."], ["Decision trees and ensembles", "Trees partition features using decision rules; ensembles combine trees.", "Move a decision stump split.", "import numpy as np\nx=np.arange(8)\ny=np.array([0,0,0,1,0,1,1,1])\nfor t in range(1,8):\n print(t,np.mean((x>=t)!=y))", "Find the best split by error."], ["Clustering and PCA", "Clustering groups observations; PCA projects onto high variance directions.", "Move a cluster centroid and observe assignments.", "import numpy as np\nx=np.array([[0,1],[1,0],[8,9],[9,8]])\nc=np.array([[0,0],[9,9]])\nprint(((x[:,None]-c)**2).sum(2).argmin(1))\nprint(np.linalg.svd(x-x.mean(0))[1])", "Update centroids from assigned points."], ["Model evaluation", "Precision and recall capture different classification errors.", "Change threshold and compare precision and recall.", "import numpy as np\ny=np.array([0,0,1,1,1])\np=np.array([.1,.6,.4,.8,.9])>=.5\ntp=sum(p & (y==1))\nprint(tp/sum(p),tp/sum(y))", "Calculate F1 score."]]], ["Deep Learning", [["Neural networks", "Neurons combine weighted inputs with nonlinear activations.", "Change a neuron weight to observe activation.", "import numpy as np\nx=np.array([1.,2.])\nw=np.array([.5,-.2])\nprint(max(0,x@w))", "Compare ReLU and sigmoid."], ["Backpropagation", "Chain rule propagates loss gradients through layers.", "Change a weight and observe loss.", "w=2.; x=3.; y=9.\np=w*x\nprint((p-y)**2,2*(p-y)*x)", "Update weight using the gradient."], ["CNN", "Convolution applies a shared kernel to local neighborhoods.", "Change edge kernel strength on a synthetic image.", "import numpy as np\na=np.arange(25).reshape(5,5)\nk=np.array([[-1,0,1]]*3)\nprint([[np.sum(a[i:i+3,j:j+3]*k) for j in range(3)] for i in range(3)])", "Try a blur kernel."], ["Image segmentation", "Segmentation assigns a class to each pixel.", "Change a pixel classification threshold.", "import numpy as np\np=np.array([[.1,.8],[.6,.4]])\ny=np.array([[0,1],[1,0]])\nm=p>.5\nprint(m, (m & y.astype(bool)).sum()/(m | y.astype(bool)).sum())", "Compute IoU at another threshold."], ["RNN and LSTM", "Recurrent state summarizes earlier sequence inputs; LSTM uses gates.", "Change the retained state fraction.", "h=0\nfor x in [1,0,0,1,0]:\n h=.8*h+x\n print(h)", "Compare short and long memory."], ["Transformer and attention", "Attention weights values using query-key similarity.", "Change query strength and inspect attention weights.", "import numpy as np\nq=np.array([1.,0.]); k=np.array([[1.,0.],[0.,1.],[-1.,0.]])\ns=k@q/np.sqrt(2)\na=np.exp(s-s.max()); print(a/a.sum())", "Change the query direction."]]], ["AI Backend", [["Model serving", "Inference services validate inputs and return predictions.", "Change input to a toy inference function.", "def predict(payload):\n x=float(payload[\"feature\"])\n return {\"prediction\":2*x+1,\"model_version\":\"1\"}\nprint(predict({\"feature\":3}))", "Reject invalid input."], ["Inference optimization", "Batching amortizes fixed request overhead.", "Change batch size to compare estimated throughput.", "for b in [1,4,16,32]:\n latency=10+2*b\n print(b,1000*b/latency)", "Compare throughput and latency tradeoffs."], ["Model versioning", "Versioned artifacts and metrics support reproducibility.", "Change candidate model error to decide whether to promote it.", "models={\"v1\":.2,\"v2\":.15}\nprint(min(models,key=models.get))", "Add a latency acceptance gate."]]], ["Generative AI", [["LLM and tokenization", "Tokenizers convert text into discrete IDs. This example uses toy whitespace tokens, not a production tokenizer.", "Change token budget and inspect retained tokens.", "text=\"urban heat intelligence uses satellite data\"\nvocab={w:i for i,w in enumerate(dict.fromkeys(text.split()))}\nprint([vocab[w] for w in text.split()])", "Encode and decode another sentence."], ["Embeddings", "Embeddings represent meaning as vectors; this lab uses hand-built toy features.", "Change query feature weights.", "import numpy as np\nd=np.array([[1,0],[0,1],[1,1]])\nq=np.array([1.,.2])\nprint(d@q/(np.linalg.norm(d,axis=1)*np.linalg.norm(q)))", "Rank documents by cosine similarity."], ["Vector search", "Nearest neighbor search ranks vectors by distance.", "Move query position to change nearest neighbor.", "import numpy as np\nd=np.array([[0,0],[1,2],[4,3]])\nq=np.array([1,1])\nprint(np.argsort(np.linalg.norm(d-q,axis=1)))", "Return top two neighbors."], ["RAG", "Retrieval supplies relevant evidence to a generator. This lab demonstrates retrieval only, not live LLM generation.", "Change top-k to inspect selected evidence.", "docs=[\"urban heat satellite data\",\"tree shade reduces exposure\",\"ocean salinity\"]\nq=set(\"urban heat shade\".split())\nprint(sorted(docs,key=lambda d:len(q & set(d.split())),reverse=True)[:2])", "Add source IDs to retrieved evidence."], ["Fine-tuning and LoRA", "LoRA adds a low-rank update to frozen weights.", "Change update rank and compare parameter counts.", "import numpy as np\nW=np.eye(4); A=np.ones((4,1)); B=np.ones((1,4))*.1\nprint(W+A@B)\nprint(A.size+B.size,W.size)", "Compare rank one and rank two."], ["Evaluation and safety", "Evaluate groundedness and abstention separately from fluency.", "Change acceptance threshold on toy evaluation scores.", "scores=[.2,.6,.8,.95]\nprint([\"answer\" if s>=.8 else \"abstain\" for s in scores])", "Measure coverage at different thresholds."]]]];const lessons=curriculum.flatMap(([m,ls],i)=>ls.map((l,j)=>({m,i,j,l})));const $=id=>document.getElementById(id);let current=0,worker;
+]], ["Data Processing", [
+  [
+    "NumPy and vectorization",
+    "A raster is a grid of measurements. This synthetic 5 × 5 array holds daily rainfall in millimeters. Each cell covers 10 m × 10 m. NumPy compares the whole array with one threshold by broadcasting the scalar. A Boolean mask has the same shape as the grid. Combining masks with & selects cells that satisfy both conditions.",
+    "Move the cutoff. Teal cells are above it, gray cells are at or below it and × marks missing data. Readings are in mm. Compare the count with the area in m².",
+    "import numpy as np\ncutoff_mm = 12\nrain = np.arange(25, dtype=float).reshape(5, 5)\nrain[1, 1] = rain[3, 3] = np.nan\nvalid = np.isfinite(rain)\nif not valid.any() or not np.isfinite(cutoff_mm):\n    raise ValueError(\"Need data and a finite cutoff\")\nmask = valid & (rain > cutoff_mm)\nwet = rain[mask]\nprint(\"Valid cells\", valid.sum())\nprint(\"Selected cells\", wet.size)\nprint(\"Area (m²)\", wet.size * 100)\nprint(f\"Valid area share {100*wet.size/valid.sum():.2f}%\")\nmean = f\"{wet.mean():.2f}\" if wet.size else \"N/A\"\nprint(\"Selected mean (mm)\", mean)",
+    "A survey requests cells with at least 12 mm of rain. Edit the comparison in Python to include the boundary. Then restore the strict rule and test 24 mm.",
+    {
+      "goal": "Build a Boolean mask in NumPy and estimate the area above a rainfall threshold.",
+      "needs": "Python arrays, comparisons, percentages and square meters.",
+      "formula": "V = finite readings     M = V & (rain > cutoff)\nArea = count(M) × 100 m²\nShare of valid area = 100 × count(M) / count(V) %",
+      "derivation": "The values run from 0 to 24 in row order, with 6 and 18 replaced by missing readings. A measured zero still counts in the denominator. The mask skips values equal to the cutoff. Raising the cutoff can only remove selected cells. The percentage uses the observed area because the two missing cells could be wet or dry. With no valid cells the percentage has no value.",
+      "analogy": "Imagine laying a transparent stencil over a tiled courtyard. Open one window per wet tile and count the windows. Leave tiles hidden by a tarp out of the survey.",
+      "sources": [
+        [
+          "NumPy · Boolean array indexing",
+          "https://numpy.org/doc/stable/user/basics.indexing.html#boolean-array-indexing"
+        ]
+      ],
+      "control": {
+        "name": "Rainfall cutoff",
+        "key": "cutoff_mm",
+        "unit": " mm",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "start": 12
+      },
+      "expected": "Valid cells 23\nSelected cells 11\nArea (m²) 1100\nValid area share 47.83%\nSelected mean (mm) 18.55",
+      "verify": "Report the selected count and area for each rule. Keep the same denominator. Explain what the mean should show when no cells qualify.",
+      "hint": "Compare > with >=. Only one observed cell measures exactly 12 mm. Inspect wet.size before averaging.",
+      "solution": "Use mask = valid & (rain >= cutoff_mm). At 12 mm this selects 12 of 23 valid cells, or 1,200 m² (52.17%). With > 24 the area is 0 m² and the share is 0%. An empty selection has no mean, so the program prints N/A."
+    }
+  ],
+  [
+    "Pandas and data cleaning",
+    "A Pandas DataFrame holds named columns. Here each row should represent one synthetic station on a single date. Remove exact retransmissions first. If two different rows still claim the same station, pause for review. Separate stations can legitimately report the same rainfall. Keep a missing-value flag before filling a gap so the estimate remains identifiable.",
+    "Choose a fill value for B, marked B* in the chart. Compare the estimated bar with the four observed station totals. The observed mean stays fixed as the completed mean changes.",
+    "import pandas as pd\nfrom math import isfinite\nfill_mm = 6\nraw = pd.DataFrame({\n    \"station\": list(\"ABCCDE\"),\n    \"mm\": [2, None, 6, 6, 6, 18]\n})\ndf = raw.drop_duplicates().copy()\nif df.station.duplicated().any():\n    raise ValueError(\"Conflicting station reports\")\ndf[\"missing\"] = df.mm.isna()\nobserved = df.mm.dropna()\nif observed.empty or not isfinite(fill_mm) or fill_mm < 0:\n    raise ValueError(\"Check observations and fill\")\ndf[\"filled\"] = df.mm.fillna(fill_mm)\nprint(\"Duplicates removed\", len(raw) - len(df))\nprint(\"Missing before fill\", df.missing.sum())\nprint(f\"Observed mean (mm) {observed.mean():.2f}\")\nprint(f\"Completed mean (mm) {df.filled.mean():.2f}\")",
+    "Compare the observed median and mean as fills for B. Then change the second C report from 6 to 7 mm and rerun. Decide whether the station summary should be published.",
+    {
+      "goal": "Audit duplicate reports, preserve genuine repeated values and measure the effect of filling a missing observation.",
+      "needs": "Python dictionaries, the mean and the median.",
+      "formula": "Raw rows = 6     Unique stations = 5\nObserved rainfall = [2, 6, 6, 18] mm\nCompleted mean = (32 + fill) / 5 mm",
+      "derivation": "C sent the same report twice. D also recorded 6 mm and must stay. After removing the repeated row, B is the only gap. The four observed values sum to 32 mm. Increasing the fill by 1 mm therefore raises the five-station mean by 0.2 mm. This is a retrospective summary. For prediction, estimate any fill statistic from training rows alone.",
+      "analogy": "At roll call, two students can have the same score. A second copy of one student’s paper should count once. An absent student needs a separate marker even if you estimate their score.",
+      "sources": [
+        [
+          "Pandas · Removing duplicate rows",
+          "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html"
+        ],
+        [
+          "Pandas · Missing data",
+          "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+        ]
+      ],
+      "control": {
+        "name": "Fill for station B",
+        "key": "fill_mm",
+        "unit": " mm",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "start": 6
+      },
+      "expected": "Duplicates removed 1\nMissing before fill 1\nObserved mean (mm) 8.00\nCompleted mean (mm) 7.60",
+      "verify": "Give both fills and completed means. Confirm that C and D survive as separate stations. Check that the changed report triggers a conflict before any summary is printed.",
+      "hint": "Try print(observed.median(), observed.mean()) after creating observed. The second C is the fourth raw row. Removing duplicates by rainfall alone would merge unrelated stations.",
+      "solution": "The median fill of 6 gives 7.60 mm. The mean fill of 8 gives 8.00 mm. Both keep C and D. Changing the readings to [2, None, 6, 7, 6, 18] leaves two different C rows. The program raises ValueError. Verify the source reports before publishing."
+    }
+  ],
+  [
+    "Feature engineering",
+    "Feature engineering turns measurements into model inputs. A z-score measures signed distance from the training mean in standard deviations. Min–max scaling maps the training minimum and maximum to 0 and 1. Both outputs are unitless. Save the training statistics and apply the same transformation when a new reading arrives.",
+    "Move the orange marker for a new reading. The reference ticks show the training minimum, mean and maximum. Compare the signs of the z-score and the min–max value below 10 mm and above 40 mm.",
+    "import numpy as np\nreading_mm = 35\ntrain = np.array([10., 20., 30., 40.])\nif not train.size or not np.isfinite(train).all():\n    raise ValueError(\"Check the training data\")\nif not np.isfinite(reading_mm) or reading_mm < 0:\n    raise ValueError(\"Check the reading\")\nmu = train.mean()\nsigma = train.std(ddof=0)\nlow, high = train.min(), train.max()\nif sigma == 0 or high == low:\n    raise ValueError(\"Constant feature\")\nz = (reading_mm - mu) / sigma\nscaled = (reading_mm - low) / (high - low)\nprint(f\"Training mean (mm) {mu:.2f}\")\nprint(f\"Training SD (mm) {sigma:.4f}\")\nprint(f\"Z-score {z:.4f}\")\nprint(f\"Min-max {scaled:.4f}\")",
+    "A new station reports 55 mm. Compare its two transformed features with those at 25 mm. A teammate proposes adding 55 to the training array before scaling it. Test that proposal in Python.",
+    {
+      "goal": "Fit two feature transformations on training data and reuse them on a new rainfall reading.",
+      "needs": "Means, standard deviation and NumPy arrays.",
+      "formula": "μ = mean(train)     σ = √(Σᵢ(xᵢ − μ)² / n)\nz = (x − μ) / σ\ns = (x − min(train)) / (max(train) − min(train))",
+      "derivation": "The four synthetic training readings are 10, 20, 30 and 40 mm. Their mean is 25 mm. The squared deviations total 500, so σ = √125 mm using the population convention (ddof = 0). The range spans 30 mm. Each extra millimeter adds 1/√125 to z and 1/30 to s. A constant feature has zero spread. Flag it before dividing.",
+      "analogy": "Think of marking a measuring stick with last season’s low and high water levels. A new high can extend beyond the top mark. Moving the marks each day would change the meaning of earlier measurements.",
+      "sources": [
+        [
+          "NumPy · Standard deviation and ddof",
+          "https://numpy.org/doc/stable/reference/generated/numpy.std.html"
+        ],
+        [
+          "Scikit-learn · Consistent preprocessing",
+          "https://scikit-learn.org/stable/common_pitfalls.html#inconsistent-preprocessing"
+        ]
+      ],
+      "control": {
+        "name": "New rainfall",
+        "key": "reading_mm",
+        "unit": " mm",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "start": 35
+      },
+      "expected": "Training mean (mm) 25.00\nTraining SD (mm) 11.1803\nZ-score 0.8944\nMin-max 0.8333",
+      "verify": "Record both feature pairs, then the revised min–max value for 55. Explain why an output above 1 can be correct and which statistics to retain for future predictions.",
+      "hint": "The original scale spans 10 to 40 mm. Recompute the upper endpoint if you include 55. Consider whether the new observation was available when the model was fitted.",
+      "solution": "At 25 mm the pair (z, s) is (0, 0.5). At 55 mm it is (2.6833, 1.5). Adding 55 to train makes it the new maximum and s becomes 1. This changes the feature definition using held-out data. Keep the original mean, spread and endpoints. Flag unusual readings for review."
+    }
+  ],
+  [
+    "Training data pipelines",
+    "Training data determines preprocessing rules. A later test period checks how those rules transfer to unseen days. Here daily rainfall is an input feature with gaps on days 3 and 7. At the cutoff, freeze the mean from observed training days. Use it for the missing test feature on day 7. Computing the mean from all days leaks future information into the pipeline.",
+    "Move the last training day. Bars show daily rain in mm, with × for gaps. A divider separates training on the left from testing on the right. The dashed line marks the training mean. Python runs the editable SQL in memory. The chart computes the same summaries in JavaScript.",
+    "import sqlite3\nfrom contextlib import closing\ncutoff = 5\nif not 1 <= cutoff <= 6:\n    raise ValueError(\"Keep day 7 in the test set\")\nsql = \"\"\"\nWITH rain(day, mm) AS (VALUES\n  (1,2), (2,4), (3,NULL), (4,6),\n  (5,8), (6,10), (7,NULL), (8,26)\n)\nSELECT CASE WHEN day <= ? THEN 'train'\n            ELSE 'test' END AS part,\n       COUNT(*), COUNT(mm), AVG(mm)\nFROM rain GROUP BY part\n\"\"\"\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    rows = db.execute(sql, (cutoff,))\n    groups = {p: (n,k,m) for p,n,k,m in rows}\nn, k, fill = groups[\"train\"]\nt, j, test_mean = groups[\"test\"]\nif not k:\n    raise ValueError(\"No observed training days\")\nleaky = (k*fill + j*(test_mean or 0)) / (k+j)\nprint(\"Train days / observed\", n, \"/\", k)\nprint(\"Test days / observed\", t, \"/\", j)\nprint(f\"Day 7 fill (mm) {fill:.2f}\")\nprint(f\"Leaky fill (mm) {leaky:.2f}\")",
+    "Keep the cutoff at day 5. In the SQL VALUES list replace (8,26) with (8,56). Run the query again. Then restore the data and try a cutoff of 6. Which changes can legitimately affect the day 7 fill?",
+    {
+      "goal": "Build a chronological split with SQL and detect leakage in a feature imputation step.",
+      "needs": "Missing data, means and the distinction between training and test rows. The query starts from eight synthetic days.",
+      "formula": "Training days ≤ cutoff     Test days > cutoff\nMissing rows = COUNT(*) − COUNT(mm)\nDay 7 fill = AVG(mm) over training rows",
+      "derivation": "WITH names the eight input rows for one SQL statement. The bound ? supplies the cutoff. CASE labels each day and GROUP BY produces one summary per split. COUNT(*) includes every day. COUNT(mm) and AVG(mm) skip NULL readings. The all-day comparison weights each group mean by its observed count. It uses test data and is shown only to expose leakage.",
+      "analogy": "Seal a forecast notebook at the end of the training period. You can reuse statistics written inside it. If changing a later storm alters a number in the sealed notebook, information has crossed the cutoff.",
+      "sources": [
+        [
+          "SQLite · Aggregate functions",
+          "https://www.sqlite.org/lang_aggfunc.html"
+        ],
+        [
+          "SQLite · WITH clauses",
+          "https://www.sqlite.org/lang_with.html"
+        ],
+        [
+          "Scikit-learn · Data leakage",
+          "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+        ]
+      ],
+      "control": {
+        "name": "Last training day",
+        "key": "cutoff",
+        "unit": " of 8",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "start": 5
+      },
+      "expected": "Train days / observed 5 / 4\nTest days / observed 3 / 2\nDay 7 fill (mm) 5.00\nLeaky fill (mm) 9.33",
+      "verify": "Check the row and observation counts for each split. Compare both fills before and after the day 8 edit. Show that moving day 6 into training changes the permitted fill.",
+      "hint": "Only observed training days belong in the numerator and denominator of the permitted mean. Compare the day 8 edit with the effect of adding the 10 mm reading from day 6.",
+      "solution": "At day 5 there are 4 observations in 5 training rows and 2 in 3 test rows. The fill stays 20/4 = 5 mm after editing day 8. The leaky result jumps from 56/6 ≈ 9.33 to 86/6 ≈ 14.33 mm. At day 6 there are 5 observations in 6 training rows and 1 in 2 test rows. The new training fill is 30/5 = 6 mm."
+    }
+  ]
+]], ["Machine Learning", [["Linear regression", "Regression predicts continuous targets by minimizing error.", "Adjust slope and observe residual error.", "import numpy as np\nx=np.arange(5)\ny=np.array([1,3,4,7,9])\na,b=np.polyfit(x,y,1)\nprint(a,b,np.mean((y-(a*x+b))**2))", "Fit a quadratic and compare error."], ["Logistic regression", "The sigmoid maps a score to a probability.", "Change the classification threshold.", "import numpy as np\nx=np.arange(-3,4)\np=1/(1+np.exp(-x))\nprint(p,p>=.5)", "Compare thresholds .3 and .7."], ["Decision trees and ensembles", "Trees partition features using decision rules; ensembles combine trees.", "Move a decision stump split.", "import numpy as np\nx=np.arange(8)\ny=np.array([0,0,0,1,0,1,1,1])\nfor t in range(1,8):\n print(t,np.mean((x>=t)!=y))", "Find the best split by error."], ["Clustering and PCA", "Clustering groups observations; PCA projects onto high variance directions.", "Move a cluster centroid and observe assignments.", "import numpy as np\nx=np.array([[0,1],[1,0],[8,9],[9,8]])\nc=np.array([[0,0],[9,9]])\nprint(((x[:,None]-c)**2).sum(2).argmin(1))\nprint(np.linalg.svd(x-x.mean(0))[1])", "Update centroids from assigned points."], ["Model evaluation", "Precision and recall capture different classification errors.", "Change threshold and compare precision and recall.", "import numpy as np\ny=np.array([0,0,1,1,1])\np=np.array([.1,.6,.4,.8,.9])>=.5\ntp=sum(p & (y==1))\nprint(tp/sum(p),tp/sum(y))", "Calculate F1 score."]]], ["Deep Learning", [["Neural networks", "Neurons combine weighted inputs with nonlinear activations.", "Change a neuron weight to observe activation.", "import numpy as np\nx=np.array([1.,2.])\nw=np.array([.5,-.2])\nprint(max(0,x@w))", "Compare ReLU and sigmoid."], ["Backpropagation", "Chain rule propagates loss gradients through layers.", "Change a weight and observe loss.", "w=2.; x=3.; y=9.\np=w*x\nprint((p-y)**2,2*(p-y)*x)", "Update weight using the gradient."], ["CNN", "Convolution applies a shared kernel to local neighborhoods.", "Change edge kernel strength on a synthetic image.", "import numpy as np\na=np.arange(25).reshape(5,5)\nk=np.array([[-1,0,1]]*3)\nprint([[np.sum(a[i:i+3,j:j+3]*k) for j in range(3)] for i in range(3)])", "Try a blur kernel."], ["Image segmentation", "Segmentation assigns a class to each pixel.", "Change a pixel classification threshold.", "import numpy as np\np=np.array([[.1,.8],[.6,.4]])\ny=np.array([[0,1],[1,0]])\nm=p>.5\nprint(m, (m & y.astype(bool)).sum()/(m | y.astype(bool)).sum())", "Compute IoU at another threshold."], ["RNN and LSTM", "Recurrent state summarizes earlier sequence inputs; LSTM uses gates.", "Change the retained state fraction.", "h=0\nfor x in [1,0,0,1,0]:\n h=.8*h+x\n print(h)", "Compare short and long memory."], ["Transformer and attention", "Attention weights values using query-key similarity.", "Change query strength and inspect attention weights.", "import numpy as np\nq=np.array([1.,0.]); k=np.array([[1.,0.],[0.,1.],[-1.,0.]])\ns=k@q/np.sqrt(2)\na=np.exp(s-s.max()); print(a/a.sum())", "Change the query direction."]]], ["AI Backend", [["Model serving", "Inference services validate inputs and return predictions.", "Change input to a toy inference function.", "def predict(payload):\n x=float(payload[\"feature\"])\n return {\"prediction\":2*x+1,\"model_version\":\"1\"}\nprint(predict({\"feature\":3}))", "Reject invalid input."], ["Inference optimization", "Batching amortizes fixed request overhead.", "Change batch size to compare estimated throughput.", "for b in [1,4,16,32]:\n latency=10+2*b\n print(b,1000*b/latency)", "Compare throughput and latency tradeoffs."], ["Model versioning", "Versioned artifacts and metrics support reproducibility.", "Change candidate model error to decide whether to promote it.", "models={\"v1\":.2,\"v2\":.15}\nprint(min(models,key=models.get))", "Add a latency acceptance gate."]]], ["Generative AI", [["LLM and tokenization", "Tokenizers convert text into discrete IDs. This example uses toy whitespace tokens, not a production tokenizer.", "Change token budget and inspect retained tokens.", "text=\"urban heat intelligence uses satellite data\"\nvocab={w:i for i,w in enumerate(dict.fromkeys(text.split()))}\nprint([vocab[w] for w in text.split()])", "Encode and decode another sentence."], ["Embeddings", "Embeddings represent meaning as vectors; this lab uses hand-built toy features.", "Change query feature weights.", "import numpy as np\nd=np.array([[1,0],[0,1],[1,1]])\nq=np.array([1.,.2])\nprint(d@q/(np.linalg.norm(d,axis=1)*np.linalg.norm(q)))", "Rank documents by cosine similarity."], ["Vector search", "Nearest neighbor search ranks vectors by distance.", "Move query position to change nearest neighbor.", "import numpy as np\nd=np.array([[0,0],[1,2],[4,3]])\nq=np.array([1,1])\nprint(np.argsort(np.linalg.norm(d-q,axis=1)))", "Return top two neighbors."], ["RAG", "Retrieval supplies relevant evidence to a generator. This lab demonstrates retrieval only, not live LLM generation.", "Change top-k to inspect selected evidence.", "docs=[\"urban heat satellite data\",\"tree shade reduces exposure\",\"ocean salinity\"]\nq=set(\"urban heat shade\".split())\nprint(sorted(docs,key=lambda d:len(q & set(d.split())),reverse=True)[:2])", "Add source IDs to retrieved evidence."], ["Fine-tuning and LoRA", "LoRA adds a low-rank update to frozen weights.", "Change update rank and compare parameter counts.", "import numpy as np\nW=np.eye(4); A=np.ones((4,1)); B=np.ones((1,4))*.1\nprint(W+A@B)\nprint(A.size+B.size,W.size)", "Compare rank one and rank two."], ["Evaluation and safety", "Evaluate groundedness and abstention separately from fluency.", "Change acceptance threshold on toy evaluation scores.", "scores=[.2,.6,.8,.95]\nprint([\"answer\" if s>=.8 else \"abstain\" for s in scores])", "Measure coverage at different thresholds."]]]];const lessons=curriculum.flatMap(([m,ls],i)=>ls.map((l,j)=>({m,i,j,l})));const $=id=>document.getElementById(id);let current=0,worker;
+
+// Vietnamese follows the same stable order as the English curriculum.
+// Both languages share executable code, literal output, data and control ranges.
+const viModules=['Toán học','Xử lý dữ liệu','Học máy','Học sâu','Backend cho AI','AI tạo sinh'];
+const viLessons=[
+  {
+    title:'Vectơ và tích vô hướng',
+    goal:'Tính tích vô hướng và giải thích vì sao độ tương đồng cosin không đổi khi nhân vectơ với một số dương.',
+    needs:'Tọa độ, căn bậc hai và góc đo bằng độ.',
+    theory:'Vectơ gồm các thành phần có thứ tự. Để tính tích vô hướng, hãy nhân từng cặp thành phần tương ứng rồi cộng lại. Chia kết quả cho tích độ dài hai vectơ, ta được độ tương đồng về hướng, không có đơn vị và nằm trong khoảng từ −1 đến 1. Độ tương đồng cosin không xác định khi một trong hai vectơ có độ dài bằng 0.',
+    derivation:'Khai triển ‖a − b‖², ta được ‖a‖² + ‖b‖² − 2a · b. Theo định lý cosin áp dụng cho cùng tam giác, số hạng cuối là −2‖a‖‖b‖ cos θ. Cho hai biểu thức bằng nhau, ta thu được công thức trên. Với a = (1, 0) và b = (cos θ, sin θ), cả hai có độ dài 1. Chỉ thành phần theo hướng đông của b đóng góp vào tích vô hướng.',
+    analogy:'Hãy hình dung bạn đang nhìn về phía đông. Dù đi về phía bắc xa gấp đôi, bạn vẫn không tiến thêm chút nào về phía đông. Nếu đi về phía tây, độ dịch chuyển theo trục đông sẽ âm.',
+    chapter:'3 · Hình học giải tích',control:'Góc',
+    experiment:'Xoay vectơ đơn vị màu cam ngược chiều kim đồng hồ, bắt đầu từ vectơ xanh hướng đông. Hình chiếu lên trục ngang giảm về 0 ở góc 90° và hướng về phía tây ở góc 180°.',
+    challenge:'Một hệ thống đối chiếu lộ trình chỉ quan tâm đến hướng di chuyển. Đặt góc bằng 120°, rồi nhân đôi b trong Python trước khi tính dot. Dự đoán đại lượng nào sẽ thay đổi. Thử thêm góc 90°.',
+    verify:'Ghi lại cả hai giá trị trước và sau khi nhân đôi. Giải thích dấu của chúng và kiểm tra xem cả hai có bằng 0 khi làm tròn đến bốn chữ số thập phân ở góc vuông hay không.',
+    hint:'Khi nhân b với một số dương, độ dài của b và tử số trong công thức cosin cùng tăng theo một tỉ lệ.',
+    solution:'Ở 120°, tích vô hướng và cosin đều bằng −0.5. Thêm dòng b = 2 * b sau khi định nghĩa b. Tích vô hướng trở thành −1, còn cosin vẫn bằng −0.5. Ở 90°, cả hai bằng 0 trong giới hạn sai số của số thực dấu phẩy động.'
+  },
+  {
+    title:'Ma trận và phép biến đổi',
+    goal:'Áp dụng phép quay cho một điểm và kiểm tra tính bảo toàn khoảng cách.',
+    needs:'Vectơ, tích vô hướng, sin và cosin.',
+    theory:'Khi nhân ma trận với một vectơ cột, ta tính tích vô hướng của từng hàng với vectơ đó. Trong hệ trục đông–bắc, góc dương biểu thị phép quay ngược chiều kim đồng hồ quanh gốc tọa độ. Các hàm lượng giác trong Python nhận góc theo radian nên cần đổi đơn vị trước.',
+    formula:'θ = số độ × π / 180\nR(θ) = [[cos θ, −sin θ], [sin θ, cos θ]]\np′ = R(θ)p     RᵀR = I',
+    derivation:'Sau phép quay, hai vectơ đơn vị hướng đông và bắc lần lượt trở thành (cos θ, sin θ) và (−sin θ, cos θ). Đặt chúng vào hai cột của R. Chúng có độ dài 1 và tích vô hướng bằng 0 nên RᵀR là ma trận đơn vị I. Do đó ‖Rp‖² = pᵀRᵀRp = ‖p‖². Ma trận chuyển vị Rᵀ thực hiện phép quay ngược lại.',
+    analogy:'Ghim một tấm bản đồ trong suốt tại mốc khảo sát rồi xoay tấm bản đồ. Tọa độ các góc thay đổi nhưng khoảng cách từ mỗi góc tới chiếc ghim vẫn giữ nguyên.',
+    chapter:'3 · Hình học giải tích',control:'Góc quay',
+    experiment:'Xoay hình vuông màu xanh có cạnh 1 m quanh góc dưới bên trái ban đầu. Đường viền nét đứt đứng yên. Theo dõi điểm màu cam xuất phát tại (1, 0) m.',
+    challenge:'Một ô bản đồ được quay hai lần, mỗi lần 45°. Tính vị trí cuối của mốc phía đông, rồi đảo ngược cả hai phép quay. So sánh với một lần quay 90°.',
+    verify:'Kiểm tra tọa độ cuối và khoảng cách tới tâm quay. Dùng np.allclose để kiểm tra xem hai phép quay ngược có đưa điểm về p hay không.',
+    hint:'Giữ góc 45° trong mã mẫu. Áp dụng R lên q một lần nữa. Trong NumPy, toán tử @ dùng để nhân ma trận.',
+    solution:'Đặt end = R @ q. Kết quả xấp xỉ (0, 1) m, giống như quay một lần 90°. Độ dài vẫn là 1 m. Biểu thức np.allclose(R.T @ R.T @ end, p) trả về True.'
+  },
+  {
+    title:'Vectơ riêng và phân rã SVD',
+    goal:'Liên hệ vectơ riêng với các hướng suy biến và tính sai số của phép xấp xỉ hạng thấp.',
+    needs:'Phép nhân ma trận, phép chuyển vị và độ dài vectơ.',
+    theory:'Vectơ riêng v là một vectơ khác 0 mà khi nhân với ma trận vuông A, ta được λv. Phân rã giá trị suy biến (SVD) dùng hai hệ vectơ trực chuẩn trong U và V cùng ma trận đường chéo Σ chứa các hệ số co giãn. SVD áp dụng được cả cho ma trận chữ nhật. Ta biểu diễn ma trận bằng tổng các lớp hạng một, sắp theo giá trị suy biến không âm từ lớn đến nhỏ. Giữ r lớp đầu cho ta xấp xỉ có hạng tối đa là r.',
+    formula:'Av = λv     A = UΣVᵀ\nAᵣ = σ₁u₁v₁ᵀ + … + σᵣuᵣvᵣᵀ\n‖A − Aᵣ‖²_F = tổng các σᵢ² bị loại',
+    derivation:'Nhân A = [[3, 2], [2, 3]] với (1, 1) và (1, −1), ta lần lượt được 5 và 1 lần các vectơ ban đầu. A đối xứng và có các trị riêng dương. Chia từng vectơ cho √2, ta được các hướng suy biến cho cả hai phía. Lớp đầu bằng 5/2 nhân với ma trận toàn số 1. Các lớp trực giao nên tổng bình phương các giá trị bị loại bằng bình phương sai số Frobenius, tức tổng bình phương sai số của từng phần tử.',
+    analogy:'Một ô ảnh xám nhỏ có một lớp độ sáng chung và một hoa văn theo đường chéo. Lớp đầu giữ độ sáng tổng thể. Lớp thứ hai khôi phục độ tương phản giữa các điểm ảnh kề nhau.',
+    chapter:'4 · Phân rã ma trận',control:'Hạng giữ lại',
+    experiment:'Tái tạo ô ảnh giả lập [[3, 2], [2, 3]]. Các cột biểu diễn phần được giữ lại của từng giá trị suy biến. Bỏ lớp nhỏ hơn sẽ làm mất chi tiết theo đường chéo.',
+    challenge:'Ảnh xem trước cần giữ ít nhất 95% tổng bình phương giá trị điểm ảnh và có sai số Frobenius dưới 0.5. Hạng nhỏ nhất đáp ứng cả hai yêu cầu là bao nhiêu?',
+    verify:'Chạy thử cả hai hạng. Ghi lại ma trận tái tạo, phần năng lượng giữ lại và sai số. Giải thích vì sao chỉ xét năng lượng lại dẫn đến lựa chọn khác.',
+    hint:'Năng lượng ở đây là tổng bình phương các giá trị suy biến. Bình phương sai số đo phần năng lượng bị loại.',
+    solution:'Hạng 1 giữ 25/26 = 96.15% năng lượng nhưng sai số là 1. Cả bốn phần tử đều bằng 2.5. Hạng 2 khôi phục [[3, 2], [2, 3]], giữ 100% năng lượng và có sai số bằng 0 sau khi làm tròn. Chỉ hạng 2 đạt cả hai yêu cầu.'
+  },
+  {
+    title:'Xác suất và phân phối',
+    goal:'Chuẩn hóa một ngưỡng và diễn giải xác suất ở đuôi phân phối chuẩn bằng diện tích.',
+    needs:'Phân số, bất đẳng thức và khái niệm giá trị trung bình.',
+    theory:'Phân phối chuẩn mô tả một biến liên tục có trung bình μ và độ lệch chuẩn σ > 0. Trong ví dụ giả lập này, sai số X của cảm biến nhiệt độ tuân theo phân phối chuẩn với μ = 0 °C và σ = 1 °C. Mật độ xác suất có đơn vị 1/°C. Tích phân của mật độ trên một khoảng cho ta xác suất không có đơn vị.',
+    derivation:'Trừ μ để đưa trung bình về 0 rồi chia cho σ để đo khoảng cách theo số độ lệch chuẩn. Đổi biến u = (x − μ)/σ trong tích phân diện tích, ta được mật độ chuẩn tắc φ. Đặt tiếp u = √2 t để đưa về hàm sai số bù erfc. Do tính đối xứng, một nửa xác suất nằm phía trên trung bình. Dịch ngưỡng sang phải làm giảm diện tích phần đuôi phải.',
+    analogy:'Sắp xếp một loạt sai số đo nhiệt độ từ thấp đến cao. Ngưỡng giúp bạn chọn phần các phép đo vượt quá nó, ngay cả khi đường cong tại ngưỡng đó đã xuống rất thấp.',
+    chapter:'6 · Xác suất và phân phối',control:'Ngưỡng',
+    experiment:'Di chuyển ngưỡng trên đường cong hình chuông. Phần tô màu bên phải biểu diễn các sai số vượt ngưỡng. Đồ thị hiển thị từ −4 đến 4 °C. Phép tính còn bao gồm phần đuôi ngoài đồ thị.',
+    challenge:'Một nhóm giám sát đánh dấu các phép đo có sai số lớn hơn 2 °C về độ lớn theo cả hai chiều. Theo mô hình này, trong 1 000 lần đo, số lần bị đánh dấu kỳ vọng là bao nhiêu?',
+    verify:'Thử ngưỡng 2 và −2. Kiểm tra tổng hai xác suất đuôi phải bằng 1 với sai số tối đa 0.00002. Sau đó tính xác suất hai đuôi và số lần bị đánh dấu kỳ vọng.',
+    hint:'Ở ngưỡng −2, phần tô màu vẫn nằm bên phải. Lấy 1 trừ đi xác suất đó để tìm xác suất đuôi trái.',
+    solution:'Hai xác suất đuôi phải là 0.02275 và 0.97725. Do đối xứng, xác suất dưới −2 cũng bằng 0.02275. Xác suất hai đuôi xấp xỉ 0.04550, tương ứng trung bình 45.5 lần bị đánh dấu trên 1 000 lần đo. Số lần thực tế có thể khác.'
+  },
+  {
+    title:'Xác suất Bayes',
+    goal:'Dùng tỉ lệ ngập ban đầu và các tỉ lệ phát hiện để ước tính xác suất một cảnh báo là đúng.',
+    needs:'Phần trăm, xác suất có điều kiện và biến cố đối.',
+    theory:'Xét hệ thống phát hiện ngập giả lập. Gọi F là biến cố một ô bị ngập và + là biến cố có cảnh báo. Độ nhạy P(+|F) bằng 0.90. Tỉ lệ dương tính giả P(+|khô) bằng 0.05. Xác suất tiên nghiệm p là tỉ lệ ô ngập trước khi biết kết quả cảnh báo. Xác suất hậu nghiệm P(F|+) là tỉ lệ ô thực sự ngập trong các ô có cảnh báo.',
+    derivation:'Cảnh báo có thể xuất hiện trong hai trường hợp loại trừ nhau. Cảnh báo đúng chiếm 0.90p trên tổng số ô. Cảnh báo sai chiếm 0.05(1 − p). Chia số cảnh báo đúng cho tổng số cảnh báo để tính tỉ lệ trong nhóm được cảnh báo. Nếu không có cảnh báo nào, xác suất có điều kiện này không xác định. Hai tỉ lệ cố định ở đây giữ cho mẫu số luôn dương.',
+    analogy:'Hãy xếp các phiếu khảo sát có cảnh báo vào một khay. Càng nhiều ô khô thì càng có nhiều cơ hội xuất hiện cảnh báo sai, ngay cả khi hệ thống phát hiện vẫn hoạt động như cũ.',
+    chapter:'6 · Xác suất và phân phối',control:'Tỉ lệ ô ngập',
+    experiment:'Thay đổi tỉ lệ ô ngập nhưng giữ nguyên độ nhạy và tỉ lệ dương tính giả. Hai cột so sánh xác suất tiên nghiệm và hậu nghiệm trên cùng thang từ 0 đến 1.',
+    challenge:'So sánh hai cuộc khảo sát giả lập, mỗi cuộc có 10 000 ô, với tỉ lệ ngập lần lượt là 1% và 10%. Trong từng trường hợp, có thể kỳ vọng phần lớn ô được cảnh báo thực sự bị ngập không?',
+    verify:'Tính số cảnh báo đúng, số cảnh báo sai và tỉ lệ cảnh báo đúng trong cả hai khảo sát. Giải thích sự thay đổi khi các thông số của bộ phát hiện giữ nguyên.',
+    hint:'Nhân số ô ngập và số ô khô với tỉ lệ phát cảnh báo tương ứng. Chia số cảnh báo đúng cho tổng hai kết quả.',
+    solution:'Ở mức 1%, dự kiến có 90 cảnh báo đúng và 495 cảnh báo sai. Tỉ lệ đúng chỉ là 90/585 ≈ 15.38%. Ở mức 10%, dự kiến có 900 cảnh báo đúng và 450 cảnh báo sai, tức 66.67% đúng. Chỉ trong khảo sát thứ hai, cảnh báo đúng mới chiếm đa số.'
+  },
+  {
+    title:'Thống kê và tương quan',
+    goal:'Tính hệ số tương quan Pearson và nhận biết khi nào hệ số này không xác định.',
+    needs:'Giá trị trung bình, tích vô hướng và độ dài vectơ.',
+    theory:'Hệ số Pearson r đo mức độ liên hệ tuyến tính giữa các cặp quan sát. Trừ trung bình của từng dãy để đưa tâm về 0. Chuẩn hóa độ dài giúp loại bỏ đơn vị. Khi đó r là cosin của góc giữa hai vectơ đã trừ trung bình. Giá trị gần 0 vẫn có thể đi kèm quan hệ phi tuyến. Chỉ dựa vào tương quan thì chưa thể kết luận về quan hệ nhân quả.',
+    derivation:'Chia hiệp phương sai mẫu (u · v)/(n − 1) cho tích hai độ lệch chuẩn mẫu. Các thừa số n − 1 triệt tiêu. Dãy hằng tạo ra vectơ có độ dài 0 nên r không xác định. Ở đây y = 10 + 2x + Ae. Mẫu sai lệch e có trung bình 0 và u · e = 0. Tăng A làm v dài hơn nhưng không làm tăng u · v, vì vậy r giảm.',
+    analogy:'Ca làm việc dài hơn thường cho phép giao nhiều đơn hơn. Đi đường vòng hoặc gặp tuyến đường thuận lợi có thể làm thay đổi số đơn trong một ca. Nhiều thay đổi như vậy có thể che khuất xu hướng chung.',
+    chapter:'6 · Xác suất và phân phối',control:'Biên độ sai lệch A',unit:' đơn hàng',
+    experiment:'Tám ca giả lập kéo dài từ 1 đến 8 giờ. Đường thẳng xuất phát từ mức 10 đơn và tăng 2 đơn mỗi giờ. Các điểm lệch theo mẫu cố định (+, −, −, +, +, −, −, +). Hãy tăng biên độ sai lệch.',
+    challenge:'So sánh tuyến giao hàng ổn định (A = 0) với tuyến hay gặp trở ngại (A = 8). Sau đó thay biểu thức gán cho y bằng np.full_like(x, 19) để mô phỏng chỉ tiêu cố định.',
+    verify:'Ghi hai hệ số tương quan đến bốn chữ số thập phân. Kiểm tra xem trung bình có giữ nguyên không. Giải thích vì sao không thể gán hệ số tương quan bằng 0 cho trường hợp chỉ tiêu cố định.',
+    hint:'Các sai lệch dương và âm bù trừ khi tính trung bình. Hãy xem độ dài của vectơ chỉ tiêu sau khi trừ trung bình.',
+    solution:'Cả hai trung bình đều là 19. Tuyến ổn định có r = 1.0000, tuyến gặp trở ngại có r = 0.4971. Chỉ tiêu cố định không biến thiên nên vectơ sau khi trừ trung bình có độ dài 0. Python báo ValueError trước khi thực hiện phép chia.'
+  },
+  {
+    title:'Đạo hàm và gradient',
+    goal:'Suy ra độ dốc của hàm mất mát bậc hai và kiểm tra bằng sai phân trung tâm.',
+    needs:'Số có dấu, lũy thừa và độ dốc của đường thẳng.',
+    theory:'Gọi x là sai số vị trí có dấu, tính bằng mét. Hàm mất mát f(x) = x² có đơn vị m². Đạo hàm của nó đo tốc độ thay đổi cục bộ của mất mát theo từng mét dịch chuyển. Khi có nhiều tọa độ, gradient ∇f là vectơ gồm các đạo hàm riêng. Khi lấy đạo hàm theo một tọa độ, ta giữ các tọa độ khác cố định.',
+    formula:'[f(x + h) − f(x)] / h = 2x + h\nf′(x) = limₕ→₀ (2x + h) = 2x\n∇(x² + y²) = (2x, 2y)',
+    derivation:'Với h ≠ 0, khai triển (x + h)² − x² = 2xh + h², rồi chia cho h. Cho h tiến về 0 để tìm đạo hàm. Để kiểm tra bằng số, dùng [f(x + h) − f(x − h)]/(2h). Với hàm bậc hai này, các số hạng h² triệt tiêu chính xác về mặt đại số. Khi tính bằng số thực dấu phẩy động, h quá nhỏ có thể làm mất độ chính xác khi trừ hai số gần bằng nhau.',
+    analogy:'Hãy điều chỉnh vị trí một điểm ghim trên bản đồ. Nếu ghim nằm về phía tây của đích, dịch nhẹ sang đông sẽ giảm bình phương sai số. Nếu ghim đã ở phía đông, cùng một dịch chuyển sẽ làm sai số tăng.',
+    chapter:'5 · Giải tích vectơ',control:'Sai số vị trí x',
+    experiment:'Di chuyển trên đồ thị x² từ −4 đến 4 m. Nhìn từ trái sang phải, tiếp tuyến màu cam đi xuống khi x âm và đi lên khi x dương. So sánh độ dốc với sai phân hữu hạn tại h = 0.00001 m.',
+    challenge:'Một điểm ghim nằm cách đích 2 m về phía tây. Đặt x = −2 và dự đoán tác động của việc dịch sang đông 0.1 m. So sánh ước lượng bằng tiếp tuyến với thay đổi thực tế của hàm mất mát.',
+    verify:'Kiểm tra chênh lệch giữa đạo hàm giải tích và kết quả tính gần đúng không quá 0.0001 m. Tính hai mức thay đổi của mất mát theo m² và giải thích độ chênh lệch.',
+    hint:'Ước lượng thay đổi bằng độ dốc nhân với bước dịch chuyển. Để biết thay đổi thực tế, lấy f(x + 0.1) trừ f(x).',
+    solution:'Độ dốc là −4 m. Tiếp tuyến dự đoán mức thay đổi −0.40 m². Mất mát mới là 3.61 m² nên thay đổi thực tế bằng −0.39 m². Số hạng bậc hai bị bỏ qua là 0.1² = 0.01 m².'
+  },
+  {
+    title:'Hạ gradient',
+    goal:'Dự đoán khi nào phương pháp hạ gradient với tốc độ học cố định sẽ hội tụ, dao động hoặc phân kỳ trên hàm bậc hai.',
+    needs:'Đạo hàm, số âm và lũy thừa.',
+    theory:'Phương pháp hạ gradient cập nhật tham số bằng cách trừ đi đạo hàm nhân với tốc độ học để giảm mất mát. Ở đây x là sai số vị trí tính bằng mét, L = x² là mất mát bình phương và η là tốc độ học không có đơn vị. Mỗi bước trong 10 bước sử dụng vị trí vừa tính ở bước trước.',
+    derivation:'Đặt x làm nhân tử chung trong công thức cập nhật. Lặp lại phép nhân này tạo thành một cấp số nhân. Độ lớn giảm khi |1 − 2η| < 1, tức 0 < η < 1. Với η = 0.5, ta về 0 sau một bước. Với tốc độ lớn hơn, dấu đổi sau mỗi bước. Tại η = 1, độ lớn giữ nguyên. Trên 1, độ lớn tăng dần. Giới hạn này phụ thuộc vào độ cong của hàm mất mát đang xét.',
+    analogy:'Hãy đi tới một mốc bằng cách điều chỉnh một phần khoảng cách còn lại. Bước dài hơn khoảng cách một chút sẽ đưa bạn qua mốc nhưng vẫn gần mốc hơn trước. Bước dài hơn hai lần khoảng cách sẽ khiến bạn đi xa mốc hơn.',
+    chapter:'7 · Tối ưu hóa liên tục',control:'Tốc độ học η',unit:' (không đơn vị)',
+    experiment:'Theo dõi mất mát bình phương từ bước 0 đến bước 10, bắt đầu ở 16 m². Trục dọc tự điều chỉnh theo giá trị lớn nhất. Xem dấu của vị trí sau bước đầu và mất mát cuối để nhận biết khi nào ta đi quá đích.',
+    challenge:'Điều chỉnh vòng lặp hiệu chỉnh vị trí. Thử η = 0.75, 1 và 1.1. Tốc độ nào khiến ta vượt qua đích ở mỗi bước nhưng vẫn tiến gần hơn? Tìm tốc độ đưa ta tới đích sau đúng một bước.',
+    verify:'Với mỗi lần thử, ghi lại x₁, L₁₀ và hệ số 1 − 2η. Giải thích tại sao đường mất mát giảm dần có thể che khuất việc đổi dấu.',
+    hint:'Hệ số âm làm đổi hướng. Hãy so sánh giá trị tuyệt đối của hệ số với 1. Phép bình phương làm mất dấu.',
+    solution:'Với 0.75, hệ số là −0.5, x₁ = −2 m và L₁₀ ≈ 0.00001526 m². Với 1, các giá trị lần lượt là −1, −4 m và 16 m². Với 1.1, ta có −1.2, −4.8 m và khoảng 613.402 m². Trong ba trường hợp, chỉ 0.75 vừa vượt đích vừa hội tụ. Với tốc độ 0.5, hệ số bằng 0.'
+  },
+  {
+    title:'NumPy và vectơ hóa',
+    goal:'Tạo mặt nạ Boolean trong NumPy để ước tính diện tích có lượng mưa vượt ngưỡng.',
+    needs:'Mảng trong Python, phép so sánh, tỉ lệ phần trăm và mét vuông.',
+    theory:'Dữ liệu raster là một lưới các giá trị đo. Mảng giả lập 5 × 5 này chứa lượng mưa ngày tính bằng milimét. Mỗi ô đại diện cho khu vực 10 m × 10 m. Nhờ cơ chế broadcasting, NumPy so sánh toàn bộ mảng với cùng một ngưỡng vô hướng. Mặt nạ Boolean có cùng kích thước với lưới. Kết hợp hai mặt nạ bằng & để chọn các ô thỏa mãn cả hai điều kiện.',
+    formula:'V = mặt nạ giá trị hữu hạn     M = V & (rain > cutoff)\nDiện tích = số ô đúng trong M × 100 m²\nTỉ lệ trên diện tích hợp lệ = 100 × count(M) / count(V) %',
+    derivation:'Các giá trị từ 0 đến 24 được xếp theo từng hàng, trong đó 6 và 18 được thay bằng dữ liệu thiếu. Giá trị đo bằng 0 vẫn được tính vào mẫu số. Phép so sánh bỏ qua các ô bằng đúng ngưỡng. Tăng ngưỡng chỉ có thể làm giảm hoặc giữ nguyên số ô được chọn. Ta tính tỉ lệ trên diện tích có quan sát vì chưa biết hai ô bị thiếu có mưa hay không. Nếu không có ô hợp lệ, tỉ lệ này không xác định.',
+    analogy:'Hãy tưởng tượng đặt một tấm khuôn trong suốt lên sân lát gạch. Mỗi viên gạch ướt tương ứng với một ô cửa mở trên khuôn. Đếm các ô cửa và loại những viên gạch bị che bởi tấm bạt ra khỏi khảo sát.',
+    sources:['NumPy · Lập chỉ mục bằng mảng Boolean'],control:'Ngưỡng lượng mưa',
+    experiment:'Di chuyển ngưỡng. Các ô xanh có lượng mưa vượt ngưỡng, ô xám có giá trị bằng hoặc dưới ngưỡng và dấu × chỉ dữ liệu thiếu. Các số đo có đơn vị mm. So sánh số ô với diện tích tính bằng m².',
+    challenge:'Một khảo sát cần tìm các ô có lượng mưa ít nhất 12 mm. Sửa phép so sánh trong Python để lấy cả giá trị bằng ngưỡng. Sau đó khôi phục điều kiện lớn hơn và thử ngưỡng 24 mm.',
+    verify:'Báo cáo số ô được chọn và diện tích cho từng quy tắc. Giữ nguyên mẫu số. Giải thích cách hiển thị trung bình khi không có ô nào thỏa điều kiện.',
+    hint:'So sánh > và >=. Chỉ một ô có số đo đúng bằng 12 mm. Kiểm tra wet.size trước khi lấy trung bình.',
+    solution:'Dùng mask = valid & (rain >= cutoff_mm). Ở ngưỡng 12 mm, ta chọn 12 trong 23 ô hợp lệ, tương ứng 1 200 m² (52.17%). Với điều kiện > 24, diện tích bằng 0 m² và tỉ lệ bằng 0%. Tập rỗng không có giá trị trung bình nên chương trình in N/A.'
+  },
+  {
+    title:'Pandas và làm sạch dữ liệu',
+    goal:'Phát hiện báo cáo trùng, giữ các giá trị bằng nhau hợp lệ và đo tác động của việc điền dữ liệu thiếu.',
+    needs:'Kiểu từ điển trong Python, trung bình cộng và trung vị.',
+    theory:'DataFrame của Pandas có các cột được đặt tên. Mỗi hàng ở đây đại diện cho một trạm giả lập trong cùng một ngày. Trước tiên, xóa những báo cáo gửi lại giống hệt nhau. Nếu một trạm vẫn có hai hàng khác nhau, hãy dừng để kiểm tra. Các trạm khác nhau có thể đo được cùng lượng mưa. Đánh dấu dữ liệu thiếu trước khi điền để sau này nhận ra các giá trị ước tính.',
+    formula:'Số hàng ban đầu = 6     Số trạm phân biệt = 5\nLượng mưa quan sát = [2, 6, 6, 18] mm\nTrung bình sau khi điền = (32 + giá trị điền) / 5 mm',
+    derivation:'Trạm C gửi cùng một báo cáo hai lần. Trạm D cũng ghi nhận 6 mm và cần được giữ lại. Sau khi xóa hàng trùng, chỉ trạm B thiếu số đo. Bốn giá trị quan sát có tổng 32 mm. Mỗi khi tăng giá trị điền thêm 1 mm, trung bình của năm trạm tăng 0.2 mm. Đây là thống kê hồi cứu. Khi dự đoán, chỉ dùng dữ liệu huấn luyện để ước lượng các tham số điền khuyết.',
+    analogy:'Hai học sinh có thể đạt cùng điểm. Hai bản sao của một bài làm chỉ được tính một lần. Nếu ước lượng điểm cho học sinh vắng mặt, vẫn cần đánh dấu trường hợp này.',
+    sources:['Pandas · Loại bỏ hàng trùng','Pandas · Dữ liệu thiếu'],control:'Giá trị điền cho trạm B',
+    experiment:'Chọn giá trị điền cho trạm B, ký hiệu B* trên biểu đồ. So sánh cột ước tính với lượng mưa đo được tại bốn trạm còn lại. Trung bình các giá trị đo giữ nguyên khi trung bình sau khi điền thay đổi.',
+    challenge:'Thử điền cho B bằng trung vị và trung bình của các số đo. Sau đó đổi báo cáo thứ hai của C từ 6 thành 7 mm rồi chạy lại. Có nên công bố bảng tổng hợp này không?',
+    verify:'Ghi lại hai giá trị điền và hai trung bình tương ứng. Xác nhận C và D vẫn là hai trạm riêng biệt. Kiểm tra xem chương trình có báo xung đột trước khi in kết quả tổng hợp hay không.',
+    hint:'Thử thêm print(observed.median(), observed.mean()) sau khi tạo observed. Báo cáo thứ hai của C nằm ở hàng dữ liệu thứ tư. Nếu chỉ dựa vào lượng mưa để loại trùng, bạn sẽ gộp nhầm các trạm khác nhau.',
+    solution:'Điền trung vị 6 cho trung bình 7.60 mm. Điền trung bình 8 cho kết quả 8.00 mm. Cả hai cách đều giữ C và D. Thay dãy bằng [2, None, 6, 7, 6, 18] khiến C có hai hàng khác nhau. Chương trình báo ValueError. Hãy kiểm tra báo cáo gốc trước khi công bố.'
+  },
+  {
+    title:'Kỹ thuật tạo đặc trưng',
+    goal:'Xác định tham số của hai phép biến đổi từ dữ liệu huấn luyện rồi áp dụng cho một số đo lượng mưa mới.',
+    needs:'Trung bình, độ lệch chuẩn và mảng NumPy.',
+    theory:'Kỹ thuật tạo đặc trưng chuyển số đo thành đầu vào cho mô hình. Điểm z biểu thị khoảng cách có dấu từ số đo đến trung bình huấn luyện, tính theo số độ lệch chuẩn. Phép biến đổi min–max đưa giá trị nhỏ nhất và lớn nhất trong tập huấn luyện về 0 và 1. Cả hai kết quả đều không có đơn vị. Hãy lưu các thống kê huấn luyện và dùng lại cùng phép biến đổi khi có số đo mới.',
+    derivation:'Bốn số đo giả lập dùng để huấn luyện là 10, 20, 30 và 40 mm. Trung bình bằng 25 mm. Tổng bình phương độ lệch là 500 nên σ = √125 mm theo quy ước độ lệch chuẩn tổng thể (ddof = 0). Khoảng biến thiên là 30 mm. Mỗi milimét tăng thêm làm z tăng 1/√125 và s tăng 1/30. Đặc trưng hằng có độ phân tán bằng 0. Hãy phát hiện trường hợp này trước khi chia.',
+    analogy:'Hình dung một thước đo có đánh dấu mực nước thấp nhất và cao nhất mùa trước. Mực nước mới có thể vượt quá vạch trên. Nếu dịch các vạch mỗi ngày, ý nghĩa của những số đo cũ cũng thay đổi.',
+    sources:['NumPy · Độ lệch chuẩn và ddof','Scikit-learn · Tiền xử lý nhất quán'],control:'Lượng mưa mới',
+    experiment:'Di chuyển dấu màu cam để chọn số đo mới. Các vạch tham chiếu chỉ giá trị nhỏ nhất, trung bình và lớn nhất của tập huấn luyện. So sánh dấu của điểm z và giá trị min–max khi lượng mưa dưới 10 mm và trên 40 mm.',
+    challenge:'Một trạm mới báo 55 mm. So sánh hai đặc trưng sau biến đổi với kết quả ở 25 mm. Một đồng nghiệp đề xuất thêm 55 vào mảng huấn luyện trước khi chuẩn hóa. Hãy thử đề xuất này trong Python.',
+    verify:'Ghi lại cả hai cặp đặc trưng và giá trị min–max mới của 55. Giải thích vì sao kết quả lớn hơn 1 có thể đúng và cần giữ lại thống kê nào cho những lần dự đoán sau.',
+    hint:'Thang đo ban đầu trải từ 10 đến 40 mm. Nếu thêm 55 thì đầu trên của thang đo sẽ là bao nhiêu? Khi huấn luyện mô hình, ta đã có số đo mới này chưa?',
+    solution:'Tại 25 mm, cặp (z, s) bằng (0, 0.5). Tại 55 mm, ta có (2.6833, 1.5). Thêm 55 vào train làm nó trở thành giá trị lớn nhất và s bằng 1. Cách này dùng dữ liệu kiểm tra để thay đổi định nghĩa đặc trưng. Hãy giữ nguyên trung bình, độ lệch chuẩn và hai đầu mút ban đầu. Đánh dấu các số đo bất thường để xem xét.'
+  },
+  {
+    title:'Quy trình xử lý dữ liệu huấn luyện',
+    goal:'Dùng SQL chia dữ liệu theo thời gian và phát hiện rò rỉ dữ liệu khi điền giá trị thiếu cho một đặc trưng.',
+    needs:'Dữ liệu thiếu, giá trị trung bình và sự khác biệt giữa các hàng huấn luyện và kiểm tra. Truy vấn sử dụng tám ngày giả lập.',
+    theory:'Dữ liệu huấn luyện quyết định các quy tắc tiền xử lý. Giai đoạn kiểm tra sau đó giúp đánh giá các quy tắc này trên những ngày chưa từng thấy. Ở đây, đặc trưng lượng mưa ngày bị thiếu vào ngày 3 và 7. Tại mốc chia, cố định giá trị trung bình của những ngày huấn luyện có số đo. Dùng giá trị này để điền cho ngày 7 trong tập kiểm tra. Tính trung bình trên tất cả các ngày sẽ làm rò rỉ thông tin từ tương lai.',
+    formula:'Ngày huấn luyện ≤ mốc chia     Ngày kiểm tra > mốc chia\nSố hàng thiếu = COUNT(*) − COUNT(mm)\nGiá trị điền ngày 7 = AVG(mm) trên các hàng huấn luyện',
+    derivation:'WITH đặt tên cho tập tám hàng đầu vào trong một câu lệnh SQL. Dấu ? nhận tham số mốc chia. CASE gán nhãn cho từng ngày và GROUP BY tổng hợp từng nhóm. COUNT(*) đếm tất cả các ngày. COUNT(mm) và AVG(mm) bỏ qua các giá trị NULL. Trung bình chung được tính bằng cách lấy trung bình mỗi nhóm với trọng số là số quan sát thực tế. Kết quả này dùng cả dữ liệu kiểm tra nên chỉ dùng để minh họa rò rỉ.',
+    analogy:'Hãy niêm phong sổ dự báo vào ngày huấn luyện cuối cùng. Bạn có thể dùng lại các thống kê đã ghi trong sổ. Nếu thay đổi lượng mưa của một cơn bão sau đó mà số liệu trong sổ cũng thay đổi, thông tin đã vượt qua mốc chia.',
+    sources:['SQLite · Hàm tổng hợp','SQLite · Mệnh đề WITH','Scikit-learn · Rò rỉ dữ liệu'],control:'Ngày huấn luyện cuối',unit:' trên 8',
+    experiment:'Thay đổi ngày huấn luyện cuối cùng. Các cột biểu diễn lượng mưa theo ngày (mm), dấu × chỉ dữ liệu thiếu. Vạch dọc chia tập huấn luyện bên trái và tập kiểm tra bên phải. Nét đứt chỉ trung bình huấn luyện. Python chạy câu lệnh SQL có thể chỉnh sửa trong bộ nhớ. Biểu đồ tính các thống kê tương ứng bằng JavaScript.',
+    challenge:'Giữ mốc chia ở ngày 5. Trong danh sách VALUES của SQL, đổi (8,26) thành (8,56) rồi chạy lại. Sau đó khôi phục dữ liệu và thử mốc ngày 6. Thay đổi nào có thể ảnh hưởng hợp lệ đến giá trị điền cho ngày 7?',
+    verify:'Kiểm tra số hàng và số giá trị quan sát của mỗi tập. So sánh hai cách điền trước và sau khi sửa ngày 8. Chứng minh rằng đưa ngày 6 vào tập huấn luyện làm thay đổi giá trị điền hợp lệ.',
+    hint:'Chỉ những ngày huấn luyện có số đo mới được tính vào tử số và mẫu số của trung bình hợp lệ. So sánh việc sửa ngày 8 với việc thêm số đo 10 mm của ngày 6.',
+    solution:'Với mốc ngày 5, tập huấn luyện có 4 số đo trong 5 hàng và tập kiểm tra có 2 số đo trong 3 hàng. Sau khi sửa ngày 8, giá trị điền vẫn là 20/4 = 5 mm. Kết quả bị rò rỉ tăng từ 56/6 ≈ 9.33 lên 86/6 ≈ 14.33 mm. Với mốc ngày 6, tập huấn luyện có 5 số đo trong 6 hàng, tập kiểm tra có 1 số đo trong 2 hàng. Giá trị điền mới là 30/5 = 6 mm.'
+  },
+  {
+    title:'Hồi quy tuyến tính',
+    theory:'Hồi quy dự đoán giá trị liên tục bằng cách giảm thiểu sai số.',
+    experiment:'Điều chỉnh hệ số góc và quan sát sai số giữa dự đoán và giá trị thực.',
+    challenge:'Khớp một hàm bậc hai với dữ liệu và so sánh sai số.'
+  },
+  {
+    title:'Hồi quy logistic',
+    theory:'Hàm sigmoid chuyển một điểm số thành xác suất.',
+    experiment:'Thay đổi ngưỡng phân loại.',
+    challenge:'So sánh kết quả ở hai ngưỡng 0.3 và 0.7.'
+  },
+  {
+    title:'Cây quyết định và mô hình tổ hợp',
+    theory:'Cây quyết định phân chia không gian đặc trưng theo các quy tắc. Mô hình tổ hợp kết hợp kết quả của nhiều cây.',
+    experiment:'Di chuyển điểm chia của cây quyết định chỉ có một lần phân nhánh.',
+    challenge:'Tìm điểm chia có tỉ lệ dự đoán sai thấp nhất.'
+  },
+  {
+    title:'Phân cụm và PCA',
+    theory:'Phân cụm nhóm các quan sát tương tự nhau. Phân tích thành phần chính (PCA) chiếu dữ liệu lên những hướng có phương sai lớn.',
+    experiment:'Di chuyển tâm cụm và quan sát cách gán các điểm vào cụm.',
+    challenge:'Cập nhật từng tâm cụm từ các điểm được gán cho cụm đó.'
+  },
+  {
+    title:'Đánh giá mô hình',
+    theory:'Độ chính xác của dự đoán dương tính (precision) và độ bao phủ (recall) phản ánh các loại lỗi phân loại khác nhau.',
+    experiment:'Thay đổi ngưỡng để so sánh precision và recall.',
+    challenge:'Tính điểm F1.'
+  },
+  {
+    title:'Mạng nơ-ron',
+    theory:'Nơ-ron kết hợp các đầu vào có trọng số rồi áp dụng hàm kích hoạt phi tuyến.',
+    experiment:'Thay đổi một trọng số để quan sát đầu ra của hàm kích hoạt.',
+    challenge:'So sánh ReLU và sigmoid.'
+  },
+  {
+    title:'Lan truyền ngược',
+    theory:'Quy tắc đạo hàm hàm hợp cho phép lan truyền gradient của hàm mất mát ngược qua các lớp.',
+    experiment:'Thay đổi trọng số và quan sát giá trị mất mát.',
+    challenge:'Dùng gradient để cập nhật trọng số.'
+  },
+  {
+    title:'Mạng nơ-ron tích chập (CNN)',
+    theory:'Phép tích chập áp dụng cùng một bộ lọc cho từng vùng lân cận trên ảnh.',
+    experiment:'Thay đổi cường độ bộ lọc phát hiện biên trên ảnh giả lập.',
+    challenge:'Thử dùng bộ lọc làm mờ.'
+  },
+  {
+    title:'Phân đoạn ảnh',
+    theory:'Phân đoạn ngữ nghĩa gán một nhãn lớp cho từng điểm ảnh.',
+    experiment:'Thay đổi ngưỡng phân loại điểm ảnh.',
+    challenge:'Tính lại tỉ số diện tích giao trên diện tích hợp (IoU) ở một ngưỡng khác.'
+  },
+  {
+    title:'Mạng nơ-ron hồi tiếp (RNN) và LSTM',
+    theory:'Trạng thái hồi tiếp tóm tắt những đầu vào trước đó trong chuỗi. LSTM dùng các cổng để điều khiển luồng thông tin.',
+    experiment:'Thay đổi tỉ lệ giữ lại trạng thái trước đó.',
+    challenge:'So sánh khả năng ghi nhớ ngắn hạn và dài hạn.'
+  },
+  {
+    title:'Transformer và cơ chế chú ý',
+    theory:'Cơ chế chú ý gán trọng số cho các giá trị dựa trên độ tương đồng giữa truy vấn và các khóa.',
+    experiment:'Thay đổi cường độ truy vấn và quan sát các trọng số chú ý.',
+    challenge:'Đổi hướng của vectơ truy vấn.'
+  },
+  {
+    title:'Triển khai dịch vụ dự đoán',
+    theory:'Dịch vụ suy luận kiểm tra tính hợp lệ của đầu vào rồi trả về dự đoán.',
+    experiment:'Thay đổi đầu vào của hàm suy luận minh họa.',
+    challenge:'Bổ sung bước từ chối đầu vào không hợp lệ.'
+  },
+  {
+    title:'Tối ưu hóa suy luận',
+    theory:'Xử lý theo lô giúp phân bổ chi phí cố định của mỗi yêu cầu cho nhiều phần tử.',
+    experiment:'Thay đổi kích thước lô để so sánh thông lượng ước tính.',
+    challenge:'Phân tích sự đánh đổi giữa thông lượng và độ trễ.'
+  },
+  {
+    title:'Quản lý phiên bản mô hình',
+    theory:'Lưu phiên bản mô hình và các chỉ số đi kèm giúp tái lập kết quả.',
+    experiment:'Thay đổi sai số của mô hình ứng viên để quyết định có đưa vào sử dụng hay không.',
+    challenge:'Thêm điều kiện về độ trễ khi xét duyệt mô hình.'
+  },
+  {
+    title:'LLM và cách tách token',
+    theory:'Bộ tách token chuyển văn bản thành các mã số rời rạc. Ví dụ đơn giản này chỉ tách theo khoảng trắng, khác với cách các bộ tách token của LLM thực tế xử lý văn bản.',
+    experiment:'Thay đổi giới hạn số token và xem các từ tiếng Anh được giữ lại.',
+    challenge:'Mã hóa rồi giải mã một câu khác.'
+  },
+  {
+    title:'Vectơ nhúng (embedding)',
+    theory:'Vectơ nhúng biểu diễn ý nghĩa dưới dạng vectơ. Bài thực hành này dùng các đặc trưng minh họa được tạo thủ công.',
+    experiment:'Thay đổi trọng số đặc trưng của truy vấn.',
+    challenge:'Xếp hạng tài liệu theo độ tương đồng cosin.'
+  },
+  {
+    title:'Tìm kiếm vectơ',
+    theory:'Phương pháp tìm láng giềng gần nhất xếp hạng các vectơ theo khoảng cách đến truy vấn.',
+    experiment:'Di chuyển điểm truy vấn để thay đổi láng giềng gần nhất.',
+    challenge:'Trả về hai láng giềng gần nhất.'
+  },
+  {
+    title:'Truy xuất trong RAG',
+    theory:'Trong RAG, bước truy xuất cung cấp thông tin liên quan cho mô hình sinh. Bài này chỉ minh họa bước truy xuất và không chạy LLM để sinh câu trả lời.',
+    experiment:'Thay đổi k để xem các đoạn văn tiếng Anh được chọn trong nhóm k kết quả đầu.',
+    challenge:'Thêm mã định danh của tài liệu nguồn vào từng đoạn được truy xuất.'
+  },
+  {
+    title:'Tinh chỉnh mô hình và LoRA',
+    theory:'LoRA bổ sung một ma trận cập nhật hạng thấp trong khi giữ nguyên các trọng số gốc.',
+    experiment:'Thay đổi hạng của ma trận cập nhật và so sánh số tham số.',
+    challenge:'So sánh trường hợp hạng một và hạng hai.'
+  },
+  {
+    title:'Đánh giá và an toàn',
+    theory:'Đánh giá riêng mức độ bám sát bằng chứng, khả năng từ chối trả lời khi thiếu căn cứ và độ trôi chảy của câu trả lời.',
+    experiment:'Thay đổi ngưỡng chấp nhận trên tập điểm đánh giá giả lập.',
+    challenge:'Đo tỉ lệ câu hỏi được trả lời ở các ngưỡng khác nhau.'
+  }
+];
+const languageKey='ai-studio-language';
+let language='en';
+try{if(localStorage.getItem(languageKey)==='vi')language='vi'}catch{}
+const local=(en,vi)=>language==='vi'?vi:en;
+const staticCopy=[...document.querySelectorAll('[data-vi]')].map(el=>[el,el.textContent]);
+
+// Only translate notices generated by the application. Actual output stays verbatim.
+const notices={
+  'Python: not loaded':'Python: chưa tải',
+  'Downloading Python…':'Đang tải Python…',
+  'Loading packages / running…':'Đang tải gói và chạy mã…',
+  'Python ready':'Python sẵn sàng',
+  'Python stopped':'Đã dừng Python',
+  'Python error':'Lỗi Python',
+  'Runtime error':'Lỗi môi trường thực thi',
+  'Output appears here.':'Kết quả sẽ hiển thị ở đây.',
+  'Running…':'Đang chạy…',
+  'Execution stopped.':'Đã dừng thực thi.',
+  'Completed (no printed output).':'Đã chạy xong (không có nội dung được in).',
+  'Could not load Python. Check access to cdn.jsdelivr.net and retry.':'Không tải được Python. Hãy kiểm tra kết nối tới cdn.jsdelivr.net rồi thử lại.',
+  'Runtime failed. Check internet access and try again.':'Môi trường thực thi gặp lỗi. Hãy kiểm tra kết nối Internet rồi thử lại.'
+};
+function notice(id,key,detail=''){
+  const el=$(id);
+  el.dataset.notice=key;
+  el.dataset.detail=detail;
+  el.textContent=local(key,notices[key])+detail;
+}
+function displayOutput(value){
+  delete $('output').dataset.notice;
+  delete $('output').dataset.detail;
+  $('output').textContent=value;
+}
+function renderLanguage(){
+  document.documentElement.lang=language;
+  for(const [el,en] of staticCopy)el.textContent=local(en,el.dataset.vi);
+  for(const button of $('languages').querySelectorAll('button'))
+    button.setAttribute('aria-pressed',String(button.lang===language));
+  $('languages').setAttribute('aria-label',local('Language','Ngôn ngữ'));
+  $('code').setAttribute('aria-label',local('Python code','Mã Python'));
+  for(const id of ['status','output']){
+    const {notice:key,detail}=$(id).dataset;
+    if(key)notice(id,key,detail);
+  }
+}
+for(const button of $('languages').querySelectorAll('button')){
+  button.onclick=()=>{
+    if(button.lang===language)return;
+    language=button.lang;
+    try{localStorage.setItem(languageKey,language)}catch{warnStorage(languageKey)}
+    renderLanguage();
+    renderLesson();
+    if($('rangeHelp').textContent)rangeWarning($('exact'));
+    nav(true);
+    draw();
+  };
+}
 const doneKey='ai-studio-done', draftKey='ai-studio-drafts';
 const unsaved=new Set();
 function warnStorage(key){
   unsaved.add(key);
   $('storageWarning').hidden=false;
-  $('storageWarning').textContent='Storage unavailable, invalid or changed in another tab. Changes may be temporary. Copy your edits before reloading.';
 }
 function read(key,fallback){
   if(unsaved.has(key))return fallback;
@@ -310,36 +830,78 @@ function editDraft(reset=false){
   else drafts[current]=$('code').value;
   save(draftKey,drafts);
 }
-function nav(){const refocus=$('nav').contains(document.activeElement);let k=0;$('nav').replaceChildren();curriculum.forEach(([m,ls],i)=>{let d=document.createElement('details');d.open=i===lessons[current].i;let s=document.createElement('summary');s.textContent=`0${i+2} / ${m}`;d.append(s);ls.forEach(l=>{let n=k++,b=document.createElement('button');b.textContent=(completed.includes(n)?'✓ ':'')+l[0];b.className=n===current?'active':'';b.onclick=()=>load(n);d.append(b)});$('nav').append(d)});$('progress').max=lessons.length;$('progress').value=completed.length;$('progressText').textContent=`${completed.length} / ${lessons.length} lessons completed`;if(refocus)$('nav').querySelector('.active').focus()}
-// Mathematics adds an optional guide to the existing five lesson fields.
+function nav(keepOpen=false){
+  const refocus=$('nav').contains(document.activeElement);
+  const groups=[...$('nav').children];
+  let k=0;
+  $('nav').replaceChildren();
+  curriculum.forEach(([m,ls],i)=>{
+    const d=document.createElement('details'),s=document.createElement('summary');
+    d.open=keepOpen?groups[i].open:i===lessons[current].i;
+    s.textContent=`0${i+2} / ${local(m,viModules[i])}`;
+    d.append(s);
+    ls.forEach(l=>{
+      const n=k++,b=document.createElement('button');
+      b.textContent=(completed.includes(n)?'✓ ':'')+local(l[0],viLessons[n].title);
+      b.className=n===current?'active':'';
+      b.onclick=()=>load(n);
+      d.append(b);
+    });
+    $('nav').append(d);
+  });
+  $('progress').max=lessons.length;
+  $('progress').value=completed.length;
+  $('progressText').textContent=local(
+    `${completed.length} / ${lessons.length} lessons completed`,
+    `Đã hoàn thành ${completed.length} / ${lessons.length} bài học`
+  );
+  if(refocus)$('nav').querySelector('.active').focus();
+}
+// Rendering a translation must never initialize the editor or the lab.
+function renderLesson(){
+  const {m,i,l}=lessons[current],vi=viLessons[current],guide=l[5];
+  $('crumb').textContent=local(`MODULE ${i+2} / ${m}`,`HỌC PHẦN ${i+2} / ${viModules[i]}`);
+  $('title').textContent=local(l[0],vi.title);
+  $('theory').textContent=local(l[1],vi.theory);
+  $('experiment').textContent=local(l[2],vi.experiment);
+  $('challenge').textContent=local(l[4],vi.challenge);
+  if(!guide)return;
+  for(const id of ['goal','needs','formula','derivation','analogy','verify','hint','solution'])
+    $(id).textContent=local(guide[id],vi[id]??guide[id]);
+  const sources=guide.sources??[['Mathematics for Machine Learning, chapter '+guide.chapter,'https://mml-book.github.io/']];
+  $('reading').replaceChildren();
+  sources.forEach(([label,url],n)=>{
+    const link=document.createElement('a');
+    link.href=url;link.target='_blank';link.rel='noreferrer';
+    link.textContent=local(label,vi.sources?.[n]??'Mathematics for Machine Learning, chương '+vi.chapter);
+    if(n)$('reading').append(document.createElement('br'));
+    $('reading').append(link);
+  });
+}
 function showGuide(guide){
   for(const id of ['overview','study','match','reference','practice'])$(id).hidden=!guide;
   for(const id of ['reasoning','clue','answer','starter'])$(id).open=false;
   const {min,max,step,start}=guide?.control??{min:0,max:100,step:1,start:50};
   Object.assign($('slider'),{min,max,step,value:start});
+  $('rangeHelp').textContent='';
   if(!guide)return;
-  for(const id of ['goal','needs','formula','derivation','analogy','expected','verify','hint','solution'])
-    $(id).textContent=guide[id];
-  $('reading').textContent='Mathematics for Machine Learning, chapter '+guide.chapter;
   $('variable').textContent=guide.control.key;
+  $('expected').textContent=guide.expected;
   $('startValue').textContent=guide.control.key+' = '+start;
   $('starterCode').textContent=lessons[current].l[3];
   $('starter').hidden=$('code').value===lessons[current].l[3];
   Object.assign($('exact'),{min,max,step,value:start});
-  $('rangeHelp').textContent='';
 }
 function load(n){
   if($('run').disabled)stopPython();
   current=n;
-  const {m,i,l}=lessons[n];
-  $('crumb').textContent=`MODULE ${i+2} / ${m}`;
-  ['title','theory','experiment'].forEach((id,j)=>$(id).textContent=l[j]);
+  const {l}=lessons[n];
   $('code').rows=l[5]?l[3].split('\n').length:2;
   $('code').value=drafts[n]??l[3];
-  $('challenge').textContent=l[4];
   $('done').checked=completed.includes(n);
-  $('output').textContent='Output appears here.';
+  notice('output','Output appears here.');
   showGuide(l[5]);
+  renderLesson();
   nav();
   draw();
 }
@@ -371,9 +933,15 @@ function syncExactValue(){
 }
 $('slider').onfocus=syncExactValue;
 $('slider').oninput=()=>{syncExactValue();draw()};
+function rangeWarning({min,max,step}){
+  $('rangeHelp').textContent=local(
+    `Use ${min} to ${max} in steps of ${step}. The plot keeps the last valid value.`,
+    `Nhập giá trị từ ${min} đến ${max} với bước ${step}. Biểu đồ giữ giá trị hợp lệ gần nhất.`
+  );
+}
 $('exact').oninput=({target})=>{
   if(!target.validity.valid){
-    $('rangeHelp').textContent=`Use ${target.min} to ${target.max} in steps of ${target.step}. The plot keeps the last valid value.`;
+    rangeWarning(target);
     return;
   }
   $('rangeHelp').textContent='';
@@ -429,14 +997,14 @@ function drawMath(c,index,value,bars){
         c.setLineDash([6,5]);stroke([end,point(x,0)],gray);c.setLineDash([]);
         stroke([origin,point(1,0)],teal,7);
         stroke([origin,end],orange,4);dot(end,orange);
-        return 'Dot product '+x.toFixed(4)+'\nCosine '+x.toFixed(4);
+        return local('Dot product ','Tích vô hướng ')+x.toFixed(4)+'\n'+local('Cosine ','Cosin ')+x.toFixed(4);
       }
       c.setLineDash([7,5]);
       stroke([origin,point(1,0),point(1,1),point(0,1),origin],gray);
       c.setLineDash([]);
       stroke([origin,end,point(x-y,y+x),point(-y,x),origin],teal,4);
       dot(end,orange);
-      return `Point (m) [${x.toFixed(4)} ${y.toFixed(4)}]\nLength (m) ${Math.hypot(x,y).toFixed(1)}`;
+      return `${local('Point (m)','Điểm (m)')} [${x.toFixed(4)} ${y.toFixed(4)}]\n${local('Length (m)','Độ dài (m)')} ${Math.hypot(x,y).toFixed(1)}`;
     }
     case 2:{
       // A = 5 uuᵀ + vvᵀ for normalized u ∝ (1,1) and v ∝ (1,−1).
@@ -444,8 +1012,8 @@ function drawMath(c,index,value,bars){
       const diagonal=(5+second)/2,off=(5-second)/2;
       const error=Math.hypot(3-diagonal,2-off,2-off,3-diagonal);
       const energy=100*(25+second**2)/26;
-      bars([5,second],['σ₁ kept','σ₂ kept']);
-      return `Reconstruction [[${diagonal} ${off}]\n [${off} ${diagonal}]]\nError ${error.toFixed(1)}\nEnergy ${energy.toFixed(2)}%`;
+      bars([5,second],[local('σ₁ kept','Giữ σ₁'),local('σ₂ kept','Giữ σ₂')]);
+      return `${local('Reconstruction','Ma trận tái tạo')} [[${diagonal} ${off}]\n [${off} ${diagonal}]]\n${local('Error','Sai số')} ${error.toFixed(1)}\n${local('Energy','Năng lượng')} ${energy.toFixed(2)}%`;
     }
     case 3:{
       const point=axes(-4,4,.4);
@@ -456,13 +1024,13 @@ function drawMath(c,index,value,bars){
       c.lineTo(...point(4,0));c.fillStyle='#aadfda';c.fill();
       stroke(curve.map(density),teal,4);
       stroke([point(value,0),point(value,.4)],orange,3);
-      return `z ${value.toFixed(2)}\nRight tail ${rightTail(value).toFixed(5)}`;
+      return `z ${value.toFixed(2)}\n${local('Right tail','Xác suất đuôi phải')} ${rightTail(value).toFixed(5)}`;
     }
     case 4:{
       const prior=value/100,trueFlags=.9*prior,flags=trueFlags+.05*(1-prior);
       const posterior=trueFlags/flags; // Both rates are positive for all allowed priors.
-      bars([prior,posterior],['Prior','Posterior']);
-      return `Flagged share ${flags.toFixed(4)}\nPosterior ${posterior.toFixed(4)}`;
+      bars([prior,posterior],[local('Prior','Tiên nghiệm'),local('Posterior','Hậu nghiệm')]);
+      return `${local('Flagged share','Tỉ lệ cảnh báo')} ${flags.toFixed(4)}\n${local('Posterior','Xác suất hậu nghiệm')} ${posterior.toFixed(4)}`;
     }
     case 5:{
       const point=axes(0,9,36);
@@ -476,7 +1044,7 @@ function drawMath(c,index,value,bars){
         uv+=u*v;uu+=u*u;vv+=v*v;
       });
       const scale=Math.sqrt(uu*vv);
-      return 'Mean deliveries '+mean.toFixed(1)+'\nPearson r '+(scale?(uv/scale).toFixed(4):'N/A');
+      return local('Mean deliveries ','Số đơn trung bình ')+mean.toFixed(1)+'\n'+local('Pearson r ','Hệ số r Pearson ')+(scale?(uv/scale).toFixed(4):'N/A');
     }
     case 6:{
       const point=axes(-4,4,16),x=value,h=1e-5;
@@ -486,7 +1054,7 @@ function drawMath(c,index,value,bars){
       stroke(Array.from({length:81},(_,i)=>point(i/10-4,square(i/10-4))),teal,4);
       stroke([tangent(Math.max(-4,x-1)),tangent(Math.min(4,x+1))],orange,4);
       dot(point(x,x*x),orange);
-      return `Loss (m²) ${square(x).toFixed(2)}\nAnalytic slope (m) ${(2*x).toFixed(4)}\nNumerical slope (m) ${numerical.toFixed(4)}`;
+      return `${local('Loss (m²)','Mất mát (m²)')} ${square(x).toFixed(2)}\n${local('Analytic slope (m)','Độ dốc giải tích (m)')} ${(2*x).toFixed(4)}\n${local('Numerical slope (m)','Độ dốc gần đúng (m)')} ${numerical.toFixed(4)}`;
     }
     case 7:{
       let x=4;
@@ -497,7 +1065,77 @@ function drawMath(c,index,value,bars){
       stroke(steps,teal,4);
       for(const step of steps)dot(step,orange);
       const significant=n=>Number(n.toPrecision(6));
-      return `First position (m) ${(4-8*value).toFixed(2)}\nFinal position (m) ${significant(x)}\nFinal loss (m²) ${significant(x*x)}`;
+      return `${local('First position (m)','Vị trí sau bước đầu (m)')} ${(4-8*value).toFixed(2)}\n${local('Final position (m)','Vị trí cuối (m)')} ${significant(x)}\n${local('Final loss (m²)','Mất mát cuối (m²)')} ${significant(x*x)}`;
+    }
+  }
+}
+function drawData(c,index,value,bars){
+  const teal='#087e80',orange='#af5725',ink='#20343c',pale='#dce6e8';
+  const mean=xs=>xs.reduce((sum,x)=>sum+x,0)/xs.length;
+  c.font=Math.max(18,Math.ceil(12*640/c.canvas.clientWidth))+'px system-ui';
+  c.textAlign='center';
+  switch(index){
+    case 8:{
+      const grid=Array.from({length:25},(_,i)=>i===6||i===18?null:i);
+      const valid=grid.filter(Number.isFinite);
+      const wet=valid.filter(mm=>mm>value);
+      grid.forEach((mm,i)=>{
+        const x=183+(i%5)*55,y=13+Math.floor(i/5)*55;
+        const selected=Number.isFinite(mm)&&mm>value;
+        c.fillStyle=selected?teal:pale;
+        c.fillRect(x,y,52,52);
+        c.fillStyle=selected?'white':mm===null?orange:ink;
+        c.fillText(mm??'×',x+26,y+35,48);
+      });
+      const share=100*wet.length/valid.length;
+      const average=wet.length?mean(wet).toFixed(2):'N/A';
+      return `${local('Valid cells','Số ô hợp lệ')} ${valid.length}\n${local('Selected cells','Số ô đã chọn')} ${wet.length}\n${local('Area (m²)','Diện tích (m²)')} ${100*wet.length}\n${local('Valid area share','Tỉ lệ trên diện tích hợp lệ')} ${share.toFixed(2)}%\n${local('Selected mean (mm)','Trung bình các ô đã chọn (mm)')} ${average}`;
+    }
+    case 9:{
+      // The two reports for C are identical. D is a different station.
+      const raw=[['A',2],['B',null],['C',6],['C',6],['D',6],['E',18]];
+      const stations=new Map(raw);
+      const observed=[...stations.values()].filter(Number.isFinite);
+      const filled=[...stations.values()].map(mm=>mm??value);
+      bars(filled,[...stations].map(([id,mm])=>mm===null?id+'*':id));
+      return `${local('Duplicates removed','Số hàng trùng đã xóa')} ${raw.length-stations.size}\n${local('Missing before fill','Số giá trị thiếu trước khi điền')} ${stations.size-observed.length}\n${local('Observed mean (mm)','Trung bình quan sát (mm)')} ${mean(observed).toFixed(2)}\n${local('Completed mean (mm)','Trung bình sau khi điền (mm)')} ${mean(filled).toFixed(2)}`;
+    }
+    case 10:{
+      const train=[10,20,30,40],mu=mean(train);
+      const sd=Math.sqrt(mean(train.map(x=>(x-mu)**2)));
+      const low=Math.min(...train),high=Math.max(...train);
+      const z=x=>(x-mu)/sd,scale=x=>(x-low)/(high-low);
+      // All three rulers use the same physical positions and different units.
+      const pos=x=>150+7.5*x;
+      const rulers=[['mm',x=>x],['z',z],['Min–max',scale]];
+      rulers.forEach(([label,convert],i)=>{
+        const y=36+96*i;
+        c.fillStyle=ink;c.fillText(label,74,y+10,134);
+        c.fillStyle=pale;c.fillRect(pos(0),y-3,450,6);
+        c.fillStyle=teal;c.fillRect(pos(low),y-3,pos(high)-pos(low),6);
+        for(const x of [low,mu,high]){
+          c.fillStyle=ink;c.fillRect(pos(x)-2,y-10,4,20);
+          c.fillText(Number(convert(x).toFixed(2)),pos(x),y+48,105);
+        }
+        c.beginPath();c.arc(pos(value),y,11,0,2*Math.PI);c.fillStyle=orange;c.fill();
+      });
+      return `${local('Training mean (mm)','Trung bình huấn luyện (mm)')} ${mu.toFixed(2)}\n${local('Training SD (mm)','Độ lệch chuẩn huấn luyện (mm)')} ${sd.toFixed(4)}\n${local('Z-score','Điểm z')} ${z(value).toFixed(4)}\nMin-max ${scale(value).toFixed(4)}`;
+    }
+    case 11:{
+      const rain=[2,4,null,6,8,10,null,26];
+      const train=rain.slice(0,value).filter(Number.isFinite);
+      const test=rain.slice(value).filter(Number.isFinite);
+      const fill=mean(train),leaky=mean([...train,...test]);
+      c.fillStyle=ink;c.fillText('mm',47,37,80);c.fillText(local('Day','Ngày'),47,280,80);
+      rain.forEach((mm,i)=>{
+        const x=123+66*i;
+        c.fillStyle=ink;c.fillText(mm??'×',x,37);c.fillText(i+1,x,280);
+        c.fillStyle=i<value?teal:orange;
+        if(mm!==null)c.fillRect(x-19,232-6.5*mm,38,6.5*mm);
+      });
+      c.fillStyle=ink;c.fillRect(90+value*66,4,3,286);
+      for(let x=90;x<618;x+=18)c.fillRect(x,232-6.5*fill,11,4);
+      return `${local('Train days / observed','Số ngày huấn luyện / có số đo')} ${value} / ${train.length}\n${local('Test days / observed','Số ngày kiểm tra / có số đo')} ${rain.length-value} / ${test.length}\n${local('Day 7 fill (mm)','Giá trị điền ngày 7 (mm)')} ${fill.toFixed(2)}\n${local('Leaky fill (mm)','Giá trị điền bị rò rỉ dữ liệu (mm)')} ${leaky.toFixed(2)}`;
     }
   }
 }
@@ -525,47 +1163,44 @@ function draw(){
   const f=x=>x.toFixed(3);
   const value=$('slider').valueAsNumber,t=value/100;
   if(guide){
-    p=guide.control.name+': '+value+guide.control.unit;
-    msg=drawMath(c,current,value,bars);
+    const vi=viLessons[current];
+    p=local(guide.control.name,vi.control)+': '+value+local(guide.control.unit,vi.unit??guide.control.unit);
+    msg=lessons[current].i===0?drawMath(c,current,value,bars):drawData(c,current,value,bars);
   }else switch(current){
-case 8:{let q=Math.round(t*24);p='Raster threshold: '+q;for(let i=0;i<25;i++){c.fillStyle=i>q?'#087e80':'#dce6e8';c.fillRect(210+i%5*43,25+Math.floor(i/5)*43,40,40)}msg='Retained pixels: '+(24-q);break}
-case 9:p='Imputation: '+f(t*5);bars([1,t*5,3,3,5],['1','missing','3','4','5']);msg='Missing value replaced';break;
-case 10:p='Scale: '+f(t*3);bars([10,20,30,40].map(x=>x*t*3),['A','B','C','D']);msg='Feature values multiplied by scale';break;
-case 11:{let n=1+Math.floor(t*18);p='Training samples: '+n;bars([n,20-n],['Train','Test']);msg=n===1?'One training value has zero standard deviation. Do not divide by it.':'Fit preprocessing only on train.';break}
-case 12:{let a=4*t;p='Slope (intercept 1): '+f(a);line([0,1,2,3,4].map(x=>a*x+1));msg='MSE: '+f([1,3,4,7,9].reduce((s,y,x)=>s+(y-a*x-1)**2,0)/5);break}
+case 12:{let a=4*t;p=local('Slope (intercept 1): ','Hệ số góc (tung độ gốc 1): ')+f(a);line([0,1,2,3,4].map(x=>a*x+1));msg=local('MSE: ','Sai số bình phương trung bình (MSE): ')+f([1,3,4,7,9].reduce((s,y,x)=>s+(y-a*x-1)**2,0)/5);break}
 case 13:{
   const scores=[-3,-2,-1,0,1,2,3].map(x=>1/(1+Math.exp(-x)));
   const count=scores.filter(score=>score>=t).length;
-  p='Threshold: '+f(t);bars([count,scores.length-count],['Positive','Negative']);
-  msg='Predicted positives: '+count;break
+  p=local('Threshold: ','Ngưỡng: ')+f(t);bars([count,scores.length-count],[local('Positive','Dương tính'),local('Negative','Âm tính')]);
+  msg=local('Predicted positives: ','Số dự đoán dương tính: ')+count;break
 }
-case 14:{let n=Math.round(t*8),y=[0,0,0,1,0,1,1,1];p='Split: '+n;bars([n,8-n],['Left','Right']);msg='Error: '+f(y.filter((v,i)=>v!==+(i>=n)).length/8);break}
-case 15:{let a=t*10;p='Centroid x (1D): '+f(a);let n=[0,1,8,9].filter(x=>Math.abs(x-a)<Math.abs(x-9)).length;bars([n,4-n],['Cluster A','Cluster B']);msg='Nearest centroid assignments';break}
+case 14:{let n=Math.round(t*8),y=[0,0,0,1,0,1,1,1];p=local('Split: ','Điểm chia: ')+n;bars([n,8-n],[local('Left','Trái'),local('Right','Phải')]);msg=local('Error: ','Tỉ lệ lỗi: ')+f(y.filter((v,i)=>v!==+(i>=n)).length/8);break}
+case 15:{let a=t*10;p=local('Centroid x (1D): ','Tọa độ x của tâm cụm (1D): ')+f(a);let n=[0,1,8,9].filter(x=>Math.abs(x-a)<Math.abs(x-9)).length;bars([n,4-n],[local('Cluster A','Cụm A'),local('Cluster B','Cụm B')]);msg=local('Nearest centroid assignments','Gán điểm cho tâm cụm gần nhất');break}
 case 16:{
   const ps=[.1,.6,.4,.8,.9],ys=[0,0,1,1,1],pred=ps.map(x=>x>=t);
   const count=pred.filter(Boolean).length,tp=pred.filter((v,i)=>v&&ys[i]).length;
-  p='Threshold: '+f(t);bars([count?tp/count:null,tp/3],['Precision','Recall']);
-  msg='Predicted positives: '+count+(count?'':' (precision N/A)');break
+  p=local('Threshold: ','Ngưỡng: ')+f(t);bars([count?tp/count:null,tp/3],[local('Precision','Độ chính xác'),local('Recall','Độ bao phủ')]);
+  msg=local('Predicted positives: ','Số dự đoán dương tính: ')+count+(count?'':local(' (precision N/A)',' (precision không xác định)'));break
 }
 case 17:{
   const a=4*t-2,z=a-0.2*2;
-  p='First weight: '+f(a);bars([Math.max(0,z),1/(1+Math.exp(-z))],['ReLU','Sigmoid']);
-  msg='Weighted sum: '+f(z);break
+  p=local('First weight: ','Trọng số thứ nhất: ')+f(a);bars([Math.max(0,z),1/(1+Math.exp(-z))],['ReLU','Sigmoid']);
+  msg=local('Weighted sum: ','Tổng có trọng số: ')+f(z);break
 }
-case 18:{let a=5*t;p='Weight: '+f(a);bars([(3*a-9)**2,Math.abs(6*(3*a-9))],['Loss','|Gradient|']);msg='Signed gradient: '+f(6*(3*a-9));break}
-case 19:p='Kernel strength: '+f(t*2);bars(Array(9).fill(6*t*2),['1','2','3','4','5','6','7','8','9']);msg='Horizontal gradient: '+f(12*t);break;
-case 20:{let a=[.1,.8,.6,.4],y=[0,1,1,0],m=a.map(v=>v>t);p='Mask threshold: '+f(t);m.forEach((v,i)=>{c.fillStyle=v?'#087e80':'#dce6e8';c.fillRect(230+i%2*90,45+Math.floor(i/2)*90,85,85)});msg='IoU: '+f(m.filter((v,i)=>v&&y[i]).length/m.filter((v,i)=>v||y[i]).length);break}
-case 21:{let h=0;p='State retention: '+f(t);line([1,0,0,1,0].map(x=>h=t*h+x));msg='Final state: '+f(h);break}
-case 22:{let q=4*t-2,a=[q,0,-q].map(x=>Math.exp(x/Math.sqrt(2))),s=a.reduce((x,y)=>x+y);p='Query strength: '+f(q);bars(a.map(x=>x/s),['Key A','Key B','Key C']);msg='Attention weights sum to 1';break}
-case 23:p='Feature: '+f(t*10);bars([t*10,2*t*10+1],['Input','Prediction']);msg='Prediction: '+f(2*t*10+1);break;
-case 24:{let b=1+Math.round(t*63),l=10+2*b;p='Batch size: '+b;bars([1000*b/l],['Items/sec']);msg='Batch latency: '+l+' ms';break}
-case 25:p='Candidate error: '+f(t*.4);bars([.2,t*.4],['Current','Candidate']);msg=t*.4<.2?'Promote candidate (toy rule)':'Retain current';break;
-case 26:{let words='urban heat intelligence uses satellite data'.split(' '),n=Math.round(t*6);p='Token budget: '+n;bars([n,6-n],['Retained','Dropped']);msg=words.slice(0,n).join(' ')||'(no tokens)';break}
-case 27:p='Query feature B: '+f(t);bars([1,t,(1+t)/Math.sqrt(2)].map(x=>x/Math.sqrt(1+t*t)),['Doc A','Doc B','Doc C']);msg='Toy cosine similarities';break;
-case 28:{let q=4*t;p='Query x: '+f(q);let d=[[0,0],[1,2],[4,3]].map(([x,y])=>Math.hypot(x-q,y-1));bars(d,['A','B','C']);msg='Nearest: '+['A','B','C'][d.indexOf(Math.min(...d))];break}
-case 29:{let k=1+Math.round(t*2);p='Top k: '+k;bars([2,1,0].slice(0,k),['Heat','Shade','Ocean'].slice(0,k));msg=['urban heat satellite data','tree shade reduces exposure','ocean salinity'].slice(0,k).join('\n');break}
-case 30:{let r=1+Math.round(t*3);p='Rank: '+r;bars([16,8*r],['Full','LoRA']);msg='Toy 4×4 matrix parameter counts';break}
-case 31:p='Acceptance threshold: '+f(t);bars([[.2,.6,.8,.95].filter(x=>x>=t).length,[.2,.6,.8,.95].filter(x=>x<t).length],['Answer','Abstain']);msg='Toy evaluation scores';break;
+case 18:{let a=5*t;p=local('Weight: ','Trọng số: ')+f(a);bars([(3*a-9)**2,Math.abs(6*(3*a-9))],[local('Loss','Mất mát'),'|Gradient|']);msg=local('Signed gradient: ','Gradient có dấu: ')+f(6*(3*a-9));break}
+case 19:p=local('Kernel strength: ','Cường độ bộ lọc: ')+f(t*2);bars(Array(9).fill(6*t*2),['1','2','3','4','5','6','7','8','9']);msg=local('Horizontal gradient: ','Gradient theo chiều ngang: ')+f(12*t);break;
+case 20:{let a=[.1,.8,.6,.4],y=[0,1,1,0],m=a.map(v=>v>t);p=local('Mask threshold: ','Ngưỡng mặt nạ: ')+f(t);m.forEach((v,i)=>{c.fillStyle=v?'#087e80':'#dce6e8';c.fillRect(230+i%2*90,45+Math.floor(i/2)*90,85,85)});msg='IoU: '+f(m.filter((v,i)=>v&&y[i]).length/m.filter((v,i)=>v||y[i]).length);break}
+case 21:{let h=0;p=local('State retention: ','Tỉ lệ giữ trạng thái: ')+f(t);line([1,0,0,1,0].map(x=>h=t*h+x));msg=local('Final state: ','Trạng thái cuối: ')+f(h);break}
+case 22:{let q=4*t-2,a=[q,0,-q].map(x=>Math.exp(x/Math.sqrt(2))),s=a.reduce((x,y)=>x+y);p=local('Query strength: ','Cường độ truy vấn: ')+f(q);bars(a.map(x=>x/s),[local('Key A','Khóa A'),local('Key B','Khóa B'),local('Key C','Khóa C')]);msg=local('Attention weights sum to 1','Tổng các trọng số chú ý bằng 1');break}
+case 23:p=local('Feature: ','Đặc trưng: ')+f(t*10);bars([t*10,2*t*10+1],[local('Input','Đầu vào'),local('Prediction','Dự đoán')]);msg=local('Prediction: ','Dự đoán: ')+f(2*t*10+1);break;
+case 24:{let b=1+Math.round(t*63),l=10+2*b;p=local('Batch size: ','Kích thước lô: ')+b;bars([1000*b/l],[local('Items/sec','Phần tử/giây')]);msg=local('Batch latency: ','Độ trễ mỗi lô: ')+l+' ms';break}
+case 25:p=local('Candidate error: ','Sai số ứng viên: ')+f(t*.4);bars([.2,t*.4],[local('Current','Hiện tại'),local('Candidate','Ứng viên')]);msg=t*.4<.2?local('Promote candidate (toy rule)','Chọn mô hình ứng viên (quy tắc minh họa)'):local('Retain current','Giữ mô hình hiện tại');break;
+case 26:{let words='urban heat intelligence uses satellite data'.split(' '),n=Math.round(t*6);p=local('Token budget: ','Giới hạn token: ')+n;bars([n,6-n],[local('Retained','Giữ lại'),local('Dropped','Loại bỏ')]);msg=words.slice(0,n).join(' ')||local('(no tokens)','(không có token)');break}
+case 27:p=local('Query feature B: ','Đặc trưng B của truy vấn: ')+f(t);bars([1,t,(1+t)/Math.sqrt(2)].map(x=>x/Math.sqrt(1+t*t)),[local('Doc A','Tài liệu A'),local('Doc B','Tài liệu B'),local('Doc C','Tài liệu C')]);msg=local('Toy cosine similarities','Độ tương đồng cosin trong ví dụ minh họa');break;
+case 28:{let q=4*t;p=local('Query x: ','Tọa độ x của truy vấn: ')+f(q);let d=[[0,0],[1,2],[4,3]].map(([x,y])=>Math.hypot(x-q,y-1));bars(d,['A','B','C']);msg=local('Nearest: ','Gần nhất: ')+['A','B','C'][d.indexOf(Math.min(...d))];break}
+case 29:{let k=1+Math.round(t*2);p=local('Top k: ','Số kết quả k: ')+k;bars([2,1,0].slice(0,k),[local('Heat','Nhiệt'),local('Shade','Bóng râm'),local('Ocean','Đại dương')].slice(0,k));msg=['urban heat satellite data','tree shade reduces exposure','ocean salinity'].slice(0,k).join('\n');break}
+case 30:{let r=1+Math.round(t*3);p=local('Rank: ','Hạng: ')+r;bars([16,8*r],[local('Full','Toàn bộ'),'LoRA']);msg=local('Toy 4×4 matrix parameter counts','Số tham số của ma trận 4×4 minh họa');break}
+case 31:p=local('Acceptance threshold: ','Ngưỡng chấp nhận: ')+f(t);bars([[.2,.6,.8,.95].filter(x=>x>=t).length,[.2,.6,.8,.95].filter(x=>x<t).length],[local('Answer','Trả lời'),local('Abstain','Từ chối')]);msg=local('Toy evaluation scores','Điểm đánh giá giả lập');break;
 }
 if(vals.length){
   const max=Math.max(...vals,1),bw=480/vals.length;
@@ -597,7 +1232,7 @@ onmessage=async e=>{
       importScripts(indexURL+'pyodide.js');
       py=await loadPyodide({indexURL});
     }catch(err){
-      postMessage({fatal:'Could not load Python. Check access to cdn.jsdelivr.net and retry.\n'+err});
+      postMessage({fatal:String(err)});
       return;
     }
   }
@@ -625,7 +1260,7 @@ onmessage=async e=>{
     if(result!=null){
       try{out+=String(result)}finally{result.destroy?.()}
     }
-    postMessage({out:out.replace(/\n$/,'')||'Completed (no printed output).'});
+    postMessage({out:out.replace(/\n$/,'')});
   }catch(err){
     postMessage({out:out+(out&&!out.endsWith('\n')?'\n':'')+err, error:true});
   }
@@ -637,36 +1272,41 @@ function stopPython(){
     worker=null;
   }
   $('run').disabled=false;
-  $('status').textContent='Python stopped';
-  $('output').textContent='Execution stopped.';
+  notice('status','Python stopped');
+  notice('output','Execution stopped.');
 }
-function runtimeFailed(message){
+function runtimeFailed(message,heading){
   stopPython();
-  $('status').textContent='Runtime error';
-  $('output').textContent=message;
+  notice('status','Runtime error');
+  if(heading)notice('output',heading,message?'\n'+message:'');
+  else displayOutput(message);
 }
 $('run').onclick=()=>{
   $('run').disabled=true;
-  $('output').textContent='Running…';
+  notice('output','Running…');
   try{
     if(!worker){
       const url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));
       try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
       worker.onmessage=({data})=>{
-        if(data.fatal){runtimeFailed(data.fatal);return}
-        if(data.status){$('status').textContent=data.status;return}
-        $('output').textContent=data.out;
-        $('status').textContent=data.error?'Python error':'Python ready';
+        if(data.fatal){runtimeFailed(data.fatal,'Could not load Python. Check access to cdn.jsdelivr.net and retry.');return}
+        if(data.status){notice('status',data.status);return}
+        if(data.out)displayOutput(data.out);
+        else notice('output','Completed (no printed output).');
+        notice('status',data.error?'Python error':'Python ready');
         $('run').disabled=false;
       };
       worker.onerror=e=>{
         e.preventDefault();
-        runtimeFailed(e.message||'Runtime failed. Check internet access and try again.');
+        if(e.message)runtimeFailed(e.message);
+        else runtimeFailed('','Runtime failed. Check internet access and try again.');
       };
     }
     worker.postMessage($('code').value);
   }catch(err){runtimeFailed(String(err))}
 };
 $('stop').onclick=stopPython;
+notice('status','Python: not loaded');
+renderLanguage();
 load(0);
 </script></html>
