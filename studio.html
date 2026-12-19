@@ -16,6 +16,7 @@ article,.grid .panel{min-width:0;overflow-wrap:anywhere}
 #question{display:block;font-weight:600}
 #precision{display:block;margin:3px 0 10px;color:#40545d}
 #response{width:10em;max-width:100%;padding:8px;font:inherit;font-size:16px;color:inherit;border:1px solid #637981;border-radius:6px}
+#checkScope{display:block;margin-top:7px}
 #feedback:not(:empty){margin-top:10px;color:#075e60}
 #exerciseCheck:has([aria-invalid=true]) #feedback{color:#903713}
 #response[aria-invalid=true]{border-color:#903713}
@@ -51,7 +52,7 @@ header{gap:12px;flex-wrap:wrap}
     <div id="reading"></div>
   </details>
 </div>
-<div class="grid"><section class="panel"><h2 data-vi="01 / Thực hành tương tác">01 / Interactive lab</h2><p id="experiment"></p><canvas id="chart" width="640" height="300"></canvas><label id="param" for="slider"></label><input id="slider" type="range" min="0" max="100" value="50"><pre id="metric"></pre>
+<div class="grid"><section class="panel"><h2 data-vi="01 / Thực hành tương tác">01 / Interactive lab</h2><p id="experiment"></p><canvas id="chart" role="img" width="640" height="300"></canvas><label id="param" for="slider"></label><input id="slider" type="range" min="0" max="100" value="50"><pre id="metric"></pre>
 <div id="match" hidden>
   <label><code id="variable"></code> = <input id="exact" type="number" required aria-describedby="rangeHelp"></label>
   <span id="rangeHelp" role="status"></span>
@@ -71,11 +72,12 @@ header{gap:12px;flex-wrap:wrap}
     <label id="question" for="response"></label>
     <small id="precision"></small>
     <div class="toolbar">
-      <input id="response" type="text" maxlength="32" spellcheck="false" aria-describedby="precision feedback">
+      <input id="response" type="text" maxlength="32" spellcheck="false" aria-describedby="precision checkScope feedback">
       <button type="submit" id="check" data-vi="Kiểm tra kết quả">Check answer</button>
       <button type="button" id="clearCheck" class="secondary" data-vi="Xóa câu trả lời">Reset answer</button>
     </div>
     <div id="feedback" role="status" aria-atomic="true"></div>
+    <small id="checkScope" data-vi="Chỉ kiểm tra con số này. Tải lại trang sẽ xóa câu trả lời.">Only this number is checked. Reloading clears the answer.</small>
   </form>
   <details id="clue">
     <summary data-vi="Gợi ý">Hint</summary>
@@ -1685,27 +1687,31 @@ const staticCopy=[...document.querySelectorAll('[data-vi]')].map(el=>[el,el.text
 // The capstone uses the same guided workspace but has no numeric lesson ID.
 let projectOpen=false;
 const projectCheck=[1,'At cutoff 11, what is the cost if a false alarm costs 1 and a missed long visit costs 2?','Ở ngưỡng 11, tổng chi phí là bao nhiêu nếu mỗi báo động nhầm tốn 1 và mỗi lượt dài bị bỏ sót tốn 2?'];
+// Use the same synthetic reports for the map and the editable starter.
+const parkReports=[
+  ['A',0,1,1,5],  ['B',1,1,2,8],  ['C',2,1,2,10], ['D',3,1,4,11],
+  ['E',0,0,3,11], ['F',1,0,4,14], ['G',2,0,3,12], ['H',3,0,5,15],
+  ['B',1,1,2,8]
+];
+const parks=[...new Map(parkReports.map(r=>[r[0],r])).values()];
 const project=[
   'Planning park visits',
   'A coordinator reserves longer slots for park visits expected to take at least the chosen cutoff. A visit actually counts as long at 12 minutes or more. Keep this definition fixed. Fit a line on western parks only, then use eastern parks to compare its mean absolute error (MAE) with always predicting the western mean. The eight parks are synthetic. The result is exploratory and cannot validate a scheduling policy.',
-  'Each point shows a site ID, area in hectares and observed minutes. Easting increases to the right, northing upwards, in km. A + marks an eastern site flagged by the model. Adjust the cutoff for the original data. Keep the Python cutoff in sync manually.',
+  'The map shows each park’s ID, area in hectares and observed minutes. Coordinates increase east and north in km. A + marks a flagged site. The results below give predicted minutes for C, D, G and H. Adjust the cutoff for the original data, then match it in Python.',
   `from math import isfinite
 
 cutoff_min = 12
 # ID, east km, north km, area ha, observed visit min
 reports = [
-    ("A", 0, 1, 1, 5), ("B", 1, 1, 2, 8),
-    ("C", 2, 1, 2, 10), ("D", 3, 1, 4, 11),
-    ("E", 0, 0, 3, 11), ("F", 1, 0, 4, 14),
-    ("G", 2, 0, 3, 12), ("H", 3, 0, 5, 15),
-    ("B", 1, 1, 2, 8),
+${parkReports.map(([id,...values])=>'    ("'+id+'", '+values.join(', ')+'),').join('\n')}
 ]
 if type(cutoff_min) is not int or not 8 <= cutoff_min <= 18:
     raise ValueError("Choose a whole minute from 8 to 18")
 sites = {}
 for key, x, y, area, minutes in reports:
     row = x, y, area, minutes
-    if not all(isfinite(v) for v in row) or min(area, minutes) <= 0:
+    valid = all(type(v) in (int, float) and isfinite(v) for v in row)
+    if not valid or min(area, minutes) <= 0:
         raise ValueError("Invalid report for " + key)
     if key in sites and sites[key] != row:
         raise ValueError("Conflicting reports for " + key)
@@ -1718,12 +1724,14 @@ if not west or not east:
 mean_a = sum(a for a, t in west) / len(west)
 mean_t = sum(t for a, t in west) / len(west)
 spread = sum((a - mean_a)**2 for a, t in west)
-if not spread:
+if not spread or not isfinite(spread):
     raise ValueError("Training areas need variation")
 slope = sum((a-mean_a)*(t-mean_t) for a, t in west) / spread
 bias = mean_t - slope * mean_a
 
 pred = {k: bias + slope * a for k, a, t in east}
+if not all(isfinite(v) for v in pred.values()):
+    raise ValueError("Check prediction inputs")
 mae = sum(abs(pred[k] - t) for k, a, t in east) / len(east)
 base = sum(abs(mean_t - t) for k, a, t in east) / len(east)
 flag = {k for k in pred if pred[k] >= cutoff_min}
@@ -1762,7 +1770,7 @@ Missed ['G']`,
 const viProject={
   title:'Lập kế hoạch khảo sát công viên',
   theory:'Điều phối viên dành thêm thời gian cho lượt khảo sát có thời lượng dự đoán đạt ngưỡng đã chọn. Một lượt thực tế được coi là dài khi kéo dài ít nhất 12 phút. Giữ nguyên định nghĩa này. Chỉ dùng công viên phía tây để khớp đường thẳng. Dùng các công viên phía đông để so sánh sai số tuyệt đối trung bình (MAE) của mô hình với cách luôn dự đoán bằng trung bình phía tây. Cả tám công viên đều là giả lập. Kết quả chỉ để thăm dò và chưa đủ để xác nhận quy tắc xếp lịch.',
-  experiment:'Mỗi điểm cho biết mã công viên, diện tích theo ha và thời gian quan sát theo phút. Tọa độ đông tăng sang phải, tọa độ bắc tăng lên trên, đơn vị km. Dấu + chỉ điểm phía đông được mô hình đánh dấu. Thay đổi ngưỡng trên dữ liệu ban đầu rồi tự đặt cùng ngưỡng trong Python.',
+  experiment:'Bản đồ cho biết mã công viên, diện tích theo ha và thời gian quan sát theo phút. Tọa độ tăng về phía đông và phía bắc, đơn vị km. Dấu + chỉ điểm được đánh dấu. Kết quả bên dưới cho biết số phút dự đoán cho C, D, G và H. Thay đổi ngưỡng trên dữ liệu ban đầu rồi tự đặt cùng ngưỡng trong Python.',
   challenge:'Viết ghi chú ngắn cho điều phối viên. Giải thích cách xử lý bản ghi trùng và lý do chia theo vị trí. So sánh đường hồi quy với mốc trung bình. Liệt kê các điểm được đánh dấu, báo động nhầm và lượt dài bị bỏ sót ở ngưỡng 12 và 11. Sau đó đặt lại ngưỡng 12 và chỉ đổi thời gian quan sát của D từ 11 thành 16 phút trong Python. Đại lượng nào phải giữ nguyên? Nêu một hạn chế và một bước kiểm tra cần làm trước khi dùng dữ liệu thật.',
   goal:'Khớp mô hình trên một vùng, đánh giá ở vùng khác và giải thích chi phí của quyết định đánh dấu.',
   needs:'Làm sạch dữ liệu, hồi quy tuyến tính, MAE, dương tính giả và âm tính giả.',
@@ -1777,36 +1785,40 @@ const viProject={
 function activeLesson(){return projectOpen?project:lessons[current].l}
 
 function drawProject(c,cutoff){
-  // The unique west rows have an exact fit of 2 + 3 × area.
-  const areas=[1,2,2,4,3,4,3,5],times=[5,8,10,11,11,14,12,15];
+  const west=parks.filter(r=>r[1]<2),east=parks.filter(r=>r[1]>=2);
+  const mean=(rows,f)=>rows.reduce((sum,r)=>sum+f(r),0)/rows.length;
+  const area=mean(west,r=>r[3]),time=mean(west,r=>r[4]);
+  const slope=mean(west,r=>(r[3]-area)*(r[4]-time))/mean(west,r=>(r[3]-area)**2);
+  const bias=time-slope*area;
+  const mae=mean(east,r=>Math.abs(bias+slope*r[3]-r[4]));
+  const base=mean(east,r=>Math.abs(time-r[4]));
   const flags=[],falseAlarms=[],misses=[],predictions=[];
-  c.font=Math.max(19,Math.ceil(12*640/c.canvas.clientWidth))+'px system-ui';
+  c.font=Math.max(19,Math.ceil(13*640/c.canvas.clientWidth))+'px system-ui';
   c.textAlign='center';
-  for(let j=0;j<8;j++){
-    const id='ABCDEFGH'[j],col=j%4,row=Math.floor(j/4);
-    const x=119+144*col,y=12+117*row;
-    const pred=2+3*areas[j],flag=col>=2&&pred>=cutoff;
+  for(const [id,col,north,ha,minutes] of parks){
+    const x=119+144*col,y=12+117*(1-north);
+    const pred=bias+slope*ha,flag=col>=2&&pred>=cutoff;
     if(col>=2){
       predictions.push(id+' '+pred.toFixed(1));
       if(flag)flags.push(id);
-      if(flag&&times[j]<12)falseAlarms.push(id);
-      if(!flag&&times[j]>=12)misses.push(id);
+      if(flag&&minutes<12)falseAlarms.push(id);
+      if(!flag&&minutes>=12)misses.push(id);
     }
     c.fillStyle=flag?'#087e80':col<2?'#e6edf0':'#d9f1ee';
     c.fillRect(x-69,y,138,110);
     c.fillStyle=flag?'white':'#20343c';
-    c.fillText(id+(flag?'+ ':' ')+areas[j]+' ha',x,y+43,131);
-    c.fillText(times[j]+local(' min',' phút'),x,y+88,131);
+    c.fillText(id+(flag?'+ ':' ')+ha+' ha',x,y+43,131);
+    c.fillText(minutes+local(' min',' phút'),x,y+88,131);
     c.fillStyle='#20343c';
-    if(col===0)c.fillText(1-row,23,y+65);
-    if(!row)c.fillText(col,x,279);
+    if(col===0)c.fillText(north,23,y+65);
+    if(north===0)c.fillText(col,x,279);
   }
   const ids=ls=>"["+ls.map(id=>"'"+id+"'").join(', ')+"]";
   return [
-    local('West / east 4 4','Tây / đông 4 4'),
-    local('Slope / intercept 3.0 2.0','Hệ số góc / hệ số chặn 3.0 2.0'),
+    local('West / east ','Tây / đông ')+west.length+' '+east.length,
+    local('Slope / intercept ','Hệ số góc / hệ số chặn ')+slope.toFixed(1)+' '+bias.toFixed(1),
     ...predictions,
-    local('MAE / baseline (min) 2.00 2.50','MAE / mốc trung bình (phút) 2.00 2.50'),
+    local('MAE / baseline (min) ','MAE / mốc trung bình (phút) ')+mae.toFixed(2)+' '+base.toFixed(2),
     local('Flagged ','Đánh dấu ')+ids(flags),
     local('False alarms ','Báo nhầm ')+ids(falseAlarms),
     local('Missed ','Bỏ sót ')+ids(misses)
@@ -1819,7 +1831,7 @@ const checks=[
   [-1,'At 120°, what is the dot product after doubling b?','Ở góc 120°, tích vô hướng bằng bao nhiêu sau khi nhân đôi b?'],
   [1,'What is the north coordinate after two 45° turns (m)?','Sau hai lần quay 45°, tọa độ theo hướng bắc là bao nhiêu mét?'],
   [2,'What is the smallest rank that meets both preview requirements?','Hạng nhỏ nhất thỏa cả hai yêu cầu của ảnh xem trước là bao nhiêu?'],
-  [45.5002638963584,'How many flags do you expect per 1,000 readings, counting both tails?','Tính cả hai đuôi, dự kiến có bao nhiêu lần cảnh báo trên 1 000 lần đo?',0.05],
+  [2000*rightTail(2),'How many flags do you expect per 1,000 readings, counting both tails?','Tính cả hai đuôi, dự kiến có bao nhiêu lần cảnh báo trên 1 000 lần đo?',0.05],
   [100*90/585,'With 1% flooded, what percentage of flagged tiles are flooded?','Khi 1% số ô bị ngập, bao nhiêu phần trăm số ô được báo động thực sự bị ngập?',0.005],
   [84/Math.sqrt(42*680),'What is Pearson r for A = 8?','Hệ số tương quan Pearson r bằng bao nhiêu khi A = 8?',0.00005],
   [-0.39,'What is the actual signed change in loss from −2 to −1.9 m (m²)?','Khi đi từ −2 đến −1,9 m, độ thay đổi thực tế của hàm mất mát, có tính dấu, là bao nhiêu m²?',0.00001],
@@ -2035,11 +2047,14 @@ function renderLesson(){
     $(id).textContent=local(guide[id],vi[id]??guide[id]);
   renderCheck();
   if(projectOpen){
+    $('chart').setAttribute('aria-description',local('East and north in km, area, observed minutes. ','Tọa độ đông và bắc theo km, diện tích, số phút quan sát. ')+
+      parks.map(([id,x,y,ha,t])=>id+' ('+x+', '+y+'), '+ha+' ha, '+t).join('. '));
     $('reading').textContent=local(
       'Review Data cleaning, Linear regression and Model evaluation. All reports are synthetic and included in the starter.',
       'Ôn lại các bài làm sạch dữ liệu, hồi quy tuyến tính và đánh giá mô hình. Mã mẫu chứa toàn bộ báo cáo giả lập.');
     return;
   }
+  $('chart').removeAttribute('aria-description');
   const sources=guide.sources??[['Mathematics for Machine Learning, chapter '+guide.chapter,'https://mml-book.github.io/']];
   $('reading').replaceChildren();
   sources.forEach(([label,url],n)=>{
